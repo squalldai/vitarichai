@@ -152,3 +152,9 @@ ROUTES=/cases/invoice-intake-shared-services ONLY_VIEWPORT=mobile-390 SKIP_SHOT=
 Workflow: change files, commit and push to `main` on GitHub. Cloudflare Pages picks up the push automatically, runs `npm run build`, and publishes `dist` to production. No manual upload step is needed; pull requests get preview deployments.
 
 DNS note: the zone `vitarichai.com` is on Cloudflare nameservers (`anna`/`julian.ns.cloudflare.com`). Web traffic uses two proxied CNAME records; mail records (Zoho MX, SPF, DKIM, DMARC, MTA-STS) are left untouched.
+
+Build notes:
+
+- `astro.config.mjs` includes a small `astro:build:done` integration that rewrites internal links, `canonical` and `og:url` to trailing-slash URLs, because Cloudflare Pages answers `/path` with a 308 redirect to `/path/`. Internal navigation and canonicals therefore point straight at the final URL.
+- `src/pages/404.astro` builds to `dist/404.html`; Cloudflare Pages serves it with an HTTP 404 status and `noindex`.
+- A zone redirect rule sends `www.vitarichai.com/*` to `https://vitarichai.com/*` with a 301, preserving path and query string.
