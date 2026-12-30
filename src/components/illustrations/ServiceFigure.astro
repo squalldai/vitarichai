@@ -1,0 +1,218 @@
+---
+interface Props {
+  variant: 'consulting' | 'custom-development' | 'cloud-infrastructure' | 'integration' | 'advisory';
+}
+const { variant } = Astro.props;
+const tag: Record<Props['variant'], string> = {
+  consulting: 'OPPORTUNITY MAP · IMPACT VS FEASIBILITY',
+  'custom-development': 'A NARROW FIRST RELEASE',
+  'cloud-infrastructure': 'RIGHT-SIZED AI TOPOLOGY',
+  integration: 'READ → PREPARE → APPROVED WRITE',
+  advisory: 'OPTIONS REVIEWED AGAINST AGREED CRITERIA',
+};
+---
+<div class="service-figure">
+  <svg viewBox="0 0 640 360" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" font-family="Inter, 'Segoe UI', sans-serif">
+    <rect width="640" height="360" fill="#F5F7FC"/>
+    <path d="M0 90H640M0 180H640M0 270H640M160 0V360M320 0V360M480 0V360" stroke="#101B3D" stroke-opacity="0.035"/>
+    <text x="26" y="32" fill="#7A88A6" font-size="11" font-weight="700" letter-spacing="1.6">{tag[variant]}</text>
+
+    {variant === 'consulting' && (
+      <g>
+        <rect x="34" y="58" width="336" height="232" rx="8" fill="#FFFFFF" stroke="#D5DDF0"/>
+        <rect x="202" y="58" width="168" height="116" rx="0" fill="#EAF0FE"/>
+        <rect x="34" y="174" width="168" height="116" fill="#F7F9FD"/>
+        <path d="M202 58V290M34 174H370" stroke="#D5DDF0"/>
+        <text x="214" y="78" fill="#7A88A6" font-size="10.5" font-weight="700" letter-spacing="1">SHORTLIST</text>
+        <text x="46" y="276" fill="#9AA8C6" font-size="10.5" font-weight="700" letter-spacing="1">NOT NOW</text>
+        <text x="46" y="84" fill="#9AA8C6" font-size="10.5" font-weight="700" letter-spacing="1">EXPLORE LATER</text>
+        <path d="M40 300H366M40 300V66" stroke="#9FB0D2" stroke-width="1.2"/>
+        <text x="284" y="316" fill="#6B7280" font-size="11">Feasibility →</text>
+        <text x="20" y="70" fill="#6B7280" font-size="11" transform="rotate(-90 20 70)">Impact →</text>
+
+        <circle cx="290" cy="110" r="7" fill="#3568F5"/><text x="302" y="114" fill="#101B3D" font-size="11" font-weight="600">Invoice intake</text>
+        <circle cx="252" cy="150" r="7" fill="#7958E8"/><text x="226" y="172" fill="#101B3D" font-size="11" font-weight="600">Policy desk</text>
+        <circle cx="310" cy="160" r="5" fill="#3568F5" fill-opacity="0.55"/><text x="320" y="164" fill="#6B7280" font-size="10.5">Ops digest</text>
+        <circle cx="324" cy="212" r="5" fill="#7958E8" fill-opacity="0.55"/><text x="252" y="232" fill="#6B7280" font-size="10.5">Contract review</text>
+        <circle cx="124" cy="102" r="5" fill="#B6C2DC"/><text x="134" y="106" fill="#9AA8C6" font-size="10.5">Demand forecast</text>
+        <circle cx="114" cy="230" r="5" fill="#B6C2DC"/><text x="124" y="234" fill="#9AA8C6" font-size="10.5">Open-ended chatbot</text>
+
+        <rect x="386" y="58" width="230" height="232" rx="9" fill="#101B3D"/>
+        <text x="404" y="84" fill="#8FB2FF" font-size="10.5" font-weight="700" letter-spacing="1.2">SEQUENCE</text>
+        <text x="404" y="114" fill="#FFFFFF" font-size="13" font-weight="700">01 · Invoice intake</text>
+        <text x="404" y="131" fill="#9BB2E8" font-size="11">First release · one entity</text>
+        <path d="M404 146H598" stroke="#FFFFFF" stroke-opacity="0.12"/>
+        <text x="404" y="170" fill="#FFFFFF" font-size="13" font-weight="700">02 · Policy desk</text>
+        <text x="404" y="187" fill="#9BB2E8" font-size="11">After corpus owners are named</text>
+        <path d="M404 202H598" stroke="#FFFFFF" stroke-opacity="0.12"/>
+        <text x="404" y="226" fill="#FFFFFF" font-size="13" font-weight="700">03 · Ops digest</text>
+        <text x="404" y="243" fill="#9BB2E8" font-size="11">After metric definitions agree</text>
+        <path d="M404 258H598" stroke="#FFFFFF" stroke-opacity="0.12"/>
+        <text x="404" y="279" fill="#9BB2E8" font-size="11">Held: forecasting, open-ended chat</text>
+      </g>
+    )}
+
+    {variant === 'custom-development' && (
+      <g>
+        <rect x="34" y="54" width="572" height="262" rx="12" fill="#FFFFFF" stroke="#D5DDF0"/>
+        <rect x="34" y="54" width="572" height="34" rx="12" fill="#101B3D"/>
+        <rect x="34" y="74" width="572" height="14" fill="#101B3D"/>
+        <circle cx="56" cy="71" r="4" fill="#6E9BFF"/><circle cx="72" cy="71" r="4" fill="#B6A2FF"/><circle cx="88" cy="71" r="4" fill="#41527F"/>
+        <text x="210" y="76" fill="#C7D4F2" font-size="11">Review desk · invoice #INV-20418</text>
+
+        <rect x="34" y="88" width="108" height="228" fill="#F7F9FD"/>
+        <path d="M142 88V316" stroke="#E5E9F2"/>
+        <text x="50" y="112" fill="#7A88A6" font-size="10" font-weight="700" letter-spacing="1">QUEUE</text>
+        <rect x="46" y="124" width="84" height="26" rx="5" fill="#EAF0FE"/>
+        <text x="56" y="141" fill="#2454E0" font-size="11" font-weight="600">Needs review · 6</text>
+        <text x="50" y="176" fill="#6B7280" font-size="11">Auto-posted · 31</text>
+        <text x="50" y="202" fill="#6B7280" font-size="11">Returned · 4</text>
+
+        <text x="158" y="116" fill="#7A88A6" font-size="10" font-weight="700" letter-spacing="1">SOURCE DOCUMENT</text>
+        <rect x="158" y="126" width="154" height="160" rx="5" fill="#F5F7FC" stroke="#D5DDF0"/>
+        <path d="M172 150H286M172 168H270M172 186H292M172 204H254M172 222H282M172 240H244M172 258H276" stroke="#B6C4E2" stroke-width="5" stroke-linecap="round"/>
+        <rect x="172" y="270" width="40" height="7" rx="3" fill="#3568F5" fill-opacity="0.5"/>
+
+        <text x="328" y="116" fill="#7A88A6" font-size="10" font-weight="700" letter-spacing="1">PREPARED BY ASSISTANT</text>
+        <rect x="328" y="126" width="262" height="124" rx="7" fill="#F0EDFE" stroke="#D9D0FB"/>
+        <text x="342" y="148" fill="#4D37A8" font-size="11" font-weight="700">Vendor · PO · total</text>
+        <rect x="342" y="158" width="108" height="24" rx="4" fill="#FFFFFF"/><text x="350" y="174" fill="#30384B" font-size="11">Northwind Supply</text>
+        <rect x="458" y="158" width="118" height="24" rx="4" fill="#FFFFFF"/><text x="466" y="174" fill="#30384B" font-size="11">PO-8841 · matched</text>
+        <rect x="342" y="190" width="108" height="24" rx="4" fill="#FFFFFF"/><text x="350" y="206" fill="#30384B" font-size="11">$12,480.00</text>
+        <rect x="458" y="190" width="118" height="24" rx="4" fill="#FFF3E4"/><text x="466" y="206" fill="#9A5B13" font-size="11">Tax line · check</text>
+        <text x="342" y="238" fill="#6B7280" font-size="10.5">Confidence 0.86 · source p.2</text>
+
+        <rect x="328" y="262" width="262" height="42" rx="7" fill="#FFFFFF" stroke="#D5DDF0"/>
+        <rect x="338" y="272" width="72" height="22" rx="5" fill="#3568F5"/><text x="354" y="287" fill="#FFFFFF" font-size="11" font-weight="600">Approve</text>
+        <rect x="418" y="272" width="72" height="22" rx="5" fill="#FFFFFF" stroke="#D5DDF0"/><text x="436" y="287" fill="#30384B" font-size="11" font-weight="600">Correct</text>
+        <rect x="498" y="272" width="82" height="22" rx="5" fill="#FFFFFF" stroke="#D5DDF0"/><text x="514" y="287" fill="#30384B" font-size="11" font-weight="600">Return</text>
+        <text x="34" y="338" fill="#6B7280" font-size="11">Every correction becomes a labelled example in the evaluation set.</text>
+      </g>
+    )}
+
+    {variant === 'cloud-infrastructure' && (
+      <g>
+        <rect x="24" y="58" width="122" height="54" rx="8" fill="#FFFFFF" stroke="#D5DDF0"/>
+        <text x="40" y="82" fill="#101B3D" font-size="13" font-weight="700">Users &amp; SSO</text>
+        <text x="40" y="99" fill="#6B7280" font-size="11">existing identity</text>
+        <path d="M146 85H176" stroke="#3568F5" stroke-width="1.6"/><circle cx="180" cy="85" r="3" fill="#3568F5"/>
+
+        <rect x="184" y="58" width="150" height="54" rx="8" fill="#101B3D"/>
+        <text x="200" y="82" fill="#FFFFFF" font-size="13" font-weight="700">Application</text>
+        <text x="200" y="99" fill="#9BB2E8" font-size="11">web · worker jobs</text>
+        <path d="M334 85H366" stroke="#3568F5" stroke-width="1.6"/><circle cx="370" cy="85" r="3" fill="#3568F5"/>
+
+        <rect x="374" y="48" width="138" height="74" rx="9" fill="#3568F5"/>
+        <text x="390" y="76" fill="#FFFFFF" font-size="14" font-weight="700">AI gateway</text>
+        <text x="390" y="96" fill="#D9E5FF" font-size="11">keys · routing · limits</text>
+        <path d="M512 72H542V62H564M542 72V110H564" stroke="#3568F5" stroke-width="1.6"/>
+        <rect x="568" y="50" width="54" height="32" rx="6" fill="#FFFFFF" stroke="#D5DDF0"/><text x="578" y="70" fill="#101B3D" font-size="11" font-weight="600">Model A</text>
+        <rect x="568" y="98" width="54" height="32" rx="6" fill="#FFFFFF" stroke="#D5DDF0"/><text x="578" y="118" fill="#101B3D" font-size="11" font-weight="600">Model B</text>
+
+        <text x="24" y="158" fill="#7A88A6" font-size="10.5" font-weight="700" letter-spacing="1.2">DATA &amp; STATE</text>
+        <rect x="24" y="170" width="142" height="64" rx="8" fill="#FFFFFF" stroke="#D5DDF0"/>
+        <text x="40" y="194" fill="#101B3D" font-size="13" font-weight="700">Object storage</text>
+        <text x="40" y="212" fill="#6B7280" font-size="11">documents · backups</text>
+        <rect x="180" y="170" width="142" height="64" rx="8" fill="#FFFFFF" stroke="#D5DDF0"/>
+        <text x="196" y="194" fill="#101B3D" font-size="13" font-weight="700">Vector index</text>
+        <text x="196" y="212" fill="#6B7280" font-size="11">retrieval · rebuildable</text>
+        <rect x="374" y="170" width="138" height="64" rx="8" fill="#FFFFFF" stroke="#D5DDF0"/>
+        <text x="390" y="194" fill="#101B3D" font-size="13" font-weight="700">Secrets manager</text>
+        <text x="390" y="212" fill="#6B7280" font-size="11">scoped, rotated keys</text>
+        <rect x="526" y="170" width="96" height="64" rx="8" fill="#FFFFFF" stroke="#D5DDF0"/>
+        <text x="540" y="194" fill="#101B3D" font-size="13" font-weight="700">Logs</text>
+        <text x="540" y="212" fill="#6B7280" font-size="11">&amp; cost alerts</text>
+        <path d="M259 122V154H95V166M259 154H437V166M259 154H574V166" stroke="#9FB0D2" stroke-width="1.2" stroke-dasharray="3 4"/>
+
+        <rect x="24" y="262" width="360" height="52" rx="8" fill="#F0EDFE" stroke="#D5CAFA"/>
+        <text x="42" y="284" fill="#4D37A8" font-size="12" font-weight="700">Prod / staging / dev separated</text>
+        <text x="42" y="300" fill="#6B7280" font-size="11">Same deployment path in every environment</text>
+        <rect x="400" y="262" width="222" height="52" rx="8" fill="#FFFFFF" stroke="#D5DDF0"/>
+        <text x="416" y="284" fill="#101B3D" font-size="12" font-weight="700">Spend ceiling per workflow</text>
+        <text x="416" y="300" fill="#6B7280" font-size="11">alerts before the invoice arrives</text>
+      </g>
+    )}
+
+    {variant === 'integration' && (
+      <g>
+        <rect x="24" y="60" width="128" height="40" rx="7" fill="#FFFFFF" stroke="#D5DDF0"/><text x="40" y="85" fill="#101B3D" font-size="13" font-weight="600">CRM</text>
+        <rect x="24" y="110" width="128" height="40" rx="7" fill="#FFFFFF" stroke="#D5DDF0"/><text x="40" y="135" fill="#101B3D" font-size="13" font-weight="600">ERP</text>
+        <rect x="24" y="160" width="128" height="40" rx="7" fill="#FFFFFF" stroke="#D5DDF0"/><text x="40" y="185" fill="#101B3D" font-size="13" font-weight="600">Service desk</text>
+        <path d="M152 80H184V210H152M152 130H184M152 180H184" stroke="#3568F5" stroke-width="1.4"/>
+
+        <rect x="190" y="112" width="150" height="96" rx="9" fill="#101B3D"/>
+        <text x="206" y="140" fill="#FFFFFF" font-size="14" font-weight="700">Integration layer</text>
+        <text x="206" y="162" fill="#9BB2E8" font-size="11">REST · webhooks</text>
+        <text x="206" y="180" fill="#9BB2E8" font-size="11">auth · retries · audit</text>
+
+        <path d="M340 160H372" stroke="#3568F5" stroke-width="1.6"/><circle cx="376" cy="160" r="3" fill="#3568F5"/>
+        <rect x="380" y="112" width="112" height="96" rx="9" fill="#FFFFFF" stroke="#7958E8" stroke-width="1.4"/>
+        <text x="394" y="140" fill="#101B3D" font-size="14" font-weight="700">AI service</text>
+        <text x="394" y="162" fill="#6B7280" font-size="11">draft · lookup</text>
+        <text x="394" y="180" fill="#6B7280" font-size="11">or extraction</text>
+
+        <path d="M492 160H524" stroke="#3568F5" stroke-width="1.6"/><circle cx="528" cy="160" r="3" fill="#3568F5"/>
+        <rect x="532" y="112" width="90" height="96" rx="9" fill="#3568F5"/>
+        <text x="546" y="140" fill="#FFFFFF" font-size="13" font-weight="700">Workflow</text>
+        <text x="546" y="162" fill="#D9E5FF" font-size="11">review step</text>
+        <text x="546" y="180" fill="#D9E5FF" font-size="11">then write</text>
+
+        <rect x="24" y="236" width="598" height="40" rx="8" fill="#F0EDFE" stroke="#D5CAFA"/>
+        <text x="42" y="261" fill="#4D37A8" font-size="12" font-weight="700">Write-back is gated: the model prepares, a reviewer approves, the integration executes, the audit log records.</text>
+
+        <rect x="24" y="292" width="292" height="42" rx="8" fill="#FFFFFF" stroke="#D5DDF0"/>
+        <text x="40" y="310" fill="#101B3D" font-size="11.5" font-weight="700">Failure path: queue, retry, then visible error</text>
+        <text x="40" y="325" fill="#6B7280" font-size="10.5">No silent drops; the case stays with the reviewer</text>
+        <rect x="330" y="292" width="292" height="42" rx="8" fill="#FFFFFF" stroke="#D5DDF0"/>
+        <text x="346" y="310" fill="#101B3D" font-size="11.5" font-weight="700">Versioned contract: additive changes, no surprises</text>
+        <text x="346" y="325" fill="#6B7280" font-size="10.5">One owner per integration documented in the runbook</text>
+      </g>
+    )}
+
+    {variant === 'advisory' && (
+      <g>
+        <rect x="24" y="54" width="376" height="84" rx="9" fill="#FFFFFF" stroke="#D5DDF0"/>
+        <text x="40" y="78" fill="#7A88A6" font-size="10.5" font-weight="700" letter-spacing="1.2">EVIDENCE READ BEFORE THE REVIEW</text>
+        <text x="40" y="102" fill="#30384B" font-size="12">Architecture note · vendor contract · API docs</text>
+        <text x="40" y="122" fill="#30384B" font-size="12">Two interviews: delivery lead, security reviewer</text>
+
+        <rect x="24" y="152" width="376" height="152" rx="9" fill="#FFFFFF" stroke="#D5DDF0"/>
+        <text x="40" y="176" fill="#7A88A6" font-size="10.5" font-weight="700" letter-spacing="1.2">OPTIONS AGAINST AGREED CRITERIA</text>
+        <text x="40" y="200" fill="#9AA8C6" font-size="10">OPTION</text><text x="152" y="200" fill="#9AA8C6" font-size="10">FIT</text><text x="214" y="200" fill="#9AA8C6" font-size="10">RISK</text><text x="278" y="200" fill="#9AA8C6" font-size="10">RUN COST</text><text x="352" y="200" fill="#9AA8C6" font-size="10">TIME</text>
+        <path d="M40 210H384M40 236H384M40 262H384M40 288H384" stroke="#EDF0F6"/>
+        <text x="40" y="228" fill="#101B3D" font-size="12" font-weight="600">Build</text>
+        <circle cx="160" cy="224" r="4.5" fill="#3568F5"/><circle cx="172" cy="224" r="4.5" fill="#3568F5"/><circle cx="184" cy="224" r="4.5" fill="#3568F5"/>
+        <circle cx="222" cy="224" r="4.5" fill="#3568F5"/><circle cx="234" cy="224" r="4.5" fill="#D5DDF0"/><circle cx="246" cy="224" r="4.5" fill="#D5DDF0"/>
+        <circle cx="286" cy="224" r="4.5" fill="#D5DDF0"/><circle cx="298" cy="224" r="4.5" fill="#D5DDF0"/>
+        <text x="352" y="228" fill="#6B7280" font-size="11">long</text>
+        <text x="40" y="254" fill="#101B3D" font-size="12" font-weight="600">Buy</text>
+        <circle cx="160" cy="250" r="4.5" fill="#3568F5"/><circle cx="172" cy="250" r="4.5" fill="#3568F5"/><circle cx="184" cy="250" r="4.5" fill="#D5DDF0"/>
+        <circle cx="222" cy="250" r="4.5" fill="#7958E8"/><circle cx="234" cy="250" r="4.5" fill="#7958E8"/><circle cx="246" cy="250" r="4.5" fill="#D5DDF0"/>
+        <circle cx="286" cy="250" r="4.5" fill="#3568F5"/><circle cx="298" cy="250" r="4.5" fill="#3568F5"/>
+        <text x="352" y="254" fill="#6B7280" font-size="11">short</text>
+        <text x="40" y="280" fill="#101B3D" font-size="12" font-weight="600">Extend</text>
+        <circle cx="160" cy="276" r="4.5" fill="#3568F5"/><circle cx="172" cy="276" r="4.5" fill="#3568F5"/><circle cx="184" cy="276" r="4.5" fill="#3568F5"/>
+        <circle cx="222" cy="276" r="4.5" fill="#3568F5"/><circle cx="234" cy="276" r="4.5" fill="#3568F5"/>
+        <circle cx="286" cy="276" r="4.5" fill="#3568F5"/><circle cx="298" cy="276" r="4.5" fill="#3568F5"/>
+        <text x="352" y="280" fill="#6B7280" font-size="11">medium</text>
+
+        <rect x="418" y="54" width="198" height="250" rx="9" fill="#101B3D"/>
+        <text x="436" y="82" fill="#8FB2FF" font-size="10.5" font-weight="700" letter-spacing="1.2">RECOMMENDATION</text>
+        <text x="436" y="112" fill="#FFFFFF" font-size="17" font-weight="700">Extend the</text>
+        <text x="436" y="134" fill="#FFFFFF" font-size="17" font-weight="700">existing platform</text>
+        <text x="436" y="162" fill="#9BB2E8" font-size="12">Keeps identity and audit</text>
+        <text x="436" y="180" fill="#9BB2E8" font-size="12">in place; one integration</text>
+        <text x="436" y="198" fill="#9BB2E8" font-size="12">contract to maintain.</text>
+        <rect x="436" y="218" width="162" height="1" fill="#FFFFFF" fill-opacity="0.14"/>
+        <text x="436" y="242" fill="#FFFFFF" font-size="12" font-weight="700">Review in 90 days</text>
+        <text x="436" y="260" fill="#9BB2E8" font-size="11">Criteria: latency, cost per</text>
+        <text x="436" y="276" fill="#9BB2E8" font-size="11">case, reviewer corrections</text>
+      </g>
+    )}
+  </svg>
+</div>
+
+<style>
+  .service-figure { width: 100%; }
+  .service-figure svg { display: block; width: 100%; height: auto; }
+</style>

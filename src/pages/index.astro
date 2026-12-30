@@ -1,0 +1,609 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Container from '../components/Container.astro';
+import Button from '../components/Button.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import CTASection from '../components/CTASection.astro';
+import Figure from '../components/Figure.astro';
+import HeroVisual from '../components/illustrations/HeroVisual.astro';
+import SolutionPlate from '../components/illustrations/SolutionPlate.astro';
+import EditorialFigure from '../components/illustrations/EditorialFigure.astro';
+import CaseFigure from '../components/illustrations/CaseFigure.astro';
+import IndustryCard from '../components/IndustryCard.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import { solutions } from '../data/solutions';
+import { industries } from '../data/industries';
+import { caseBySlug, CASE_DISCLAIMER } from '../data/cases';
+import { getCollection } from 'astro:content';
+
+const allArticles = (await getCollection('insights'))
+  .filter((a) => !a.data.draft)
+  .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
+const previewArticles = allArticles.slice(0, 3).map((a) => ({ slug: a.id, ...a.data }));
+const featuredCase = caseBySlug['invoice-intake-shared-services'];
+const secondCase = caseBySlug['service-desk-agent-approval'];
+
+const principles = [
+  {
+    number: '01',
+    title: 'Business-First Thinking',
+    body: 'We start with a number or a bottleneck, not a capability. Which queue is too long? Which report arrives too late? Which handoff causes rework? If nobody can name the cost of the current process, the project is not ready to automate.',
+    practice: 'We ask for the last twenty real examples of the work before we look at any tool.',
+  },
+  {
+    number: '02',
+    title: 'Practical Innovation',
+    body: 'We use the simplest method that clears the bar. Sometimes that is a rules engine and a better form, not a language model. AI earns its place when it handles variation that rules cannot — messy documents, ambiguous questions, unusual cases.',
+    practice: 'If a rules engine and a clean form solve it, we say so.',
+  },
+  {
+    number: '03',
+    title: 'Connected Intelligence',
+    body: 'Intelligence with no access to business context is a demo. We connect retrieval and actions to approved sources and existing systems, using the permission model your staff already live with rather than inventing a second one.',
+    practice: 'The assistant inherits the user’s permissions; there is no parallel access list.',
+  },
+  {
+    number: '04',
+    title: 'Built for Adaptability',
+    body: 'Models, prices, and providers change faster than business processes. We keep workflow logic independent of any single vendor, document the interfaces, and make it possible to swap a component without rebuilding the whole operation.',
+    practice: 'Provider calls go through one internal gateway; changing a model is a configuration change.',
+  },
+];
+
+const useCases = [
+  {
+    id: 'customer-ops',
+    number: '01',
+    title: 'Intelligent Customer Operations',
+    problem: 'A support queue where the same forty questions arrive in different words, and the account context lives across the help desk, billing, and the order system.',
+    capability: 'Request classification, retrieval over approved policies, and response drafting inside the console agents already use.',
+    fit: 'A request is classified on arrival, matched to the customer’s plan and order history, and turned into an editable draft with source links. Billing disputes go to a specialist queue; simple status questions come back with a template.',
+    change: 'Agents start from a draft instead of a blank reply, and supervisors can see which request types are slow or repeatedly escalated.',
+    caseSlug: 'saas-support-copilot',
+    caseLabel: 'Order-desk assistant',
+    visual: 'customer',
+    caption: 'A request is classified, matched to the order and policy record, and turned into a draft an agent can edit.',
+  },
+  {
+    id: 'process',
+    number: '02',
+    title: 'Business Process Optimization',
+    problem: 'Invoice, onboarding, and contract packets that arrive as PDFs, get keyed by hand, and wait in an inbox whenever a single field is missing.',
+    capability: 'Document extraction with confidence scores, matching against purchase orders or master records, and a review queue with clear ownership.',
+    fit: 'Documents are classified by type, fields are extracted and checked against the ERP, and only the exceptions reach a person — with the source page and the mismatch attached to the same screen.',
+    change: 'Routine packets post without touch. Exceptions become a short daily list with a named owner instead of a month-end pile.',
+    caseSlug: 'invoice-intake-shared-services',
+    caseLabel: 'Invoice intake',
+    visual: 'process',
+    caption: 'Three lanes keep routine documents moving and send only the uncertain ones to a reviewer, with the source page attached.',
+  },
+  {
+    id: 'knowledge',
+    number: '03',
+    title: 'Enterprise Knowledge Management',
+    problem: 'Policies, procedures, and prior proposals live in six places, versions drift, and the most common answer in the company is “ask someone senior.”',
+    capability: 'Permission-aware retrieval, answer-with-citation, and a “not found” path that routes the question to the document owner.',
+    fit: 'An analyst asks in plain language and receives a short answer linked to the exact section of an approved document. If the sources do not support an answer, the tool says so instead of improvising.',
+    change: 'New hires and cover teams find answers without interrupting senior staff, and every answer can be checked in one click.',
+    caseSlug: 'policy-desk-professional-services',
+    caseLabel: 'Policy desk',
+    visual: 'knowledge',
+    caption: 'A question is answered from permitted passages, cited to the exact section, or declined and routed to the document owner.',
+  },
+  {
+    id: 'data-ops',
+    number: '04',
+    title: 'Data-Driven Operations',
+    problem: 'Three systems define “on-time” three different ways; the weekly report takes a day to assemble and everyone brings their own spreadsheet to the meeting.',
+    capability: 'A signed-off metric dictionary, validation checks at ingestion, and a daily exception digest written in plain language.',
+    fit: 'Operational data is joined on shared keys, validated against agreed rules, and published as one set of numbers. A morning digest highlights what moved outside its normal range and links to the records behind it.',
+    change: 'One number per metric, a report that refreshes itself, and meetings that start with exceptions rather than definitions.',
+    caseSlug: 'plant-operations-reporting',
+    caseLabel: 'Plant reporting',
+    visual: 'data',
+    caption: 'One metric layer feeds a morning digest and the weekly pack, so every number traces back to its source records.',
+  },
+];
+
+const journey = [
+  { stage: 'DISCOVER', title: 'Find the work worth changing', detail: 'We sit with the team doing the work, collect recent examples, count the volume, and trace where each case stalls.', output: 'A one-page brief: baseline measures, friction points, a named owner.' },
+  { stage: 'DESIGN', title: 'Draw the boundary first', detail: 'We decide what stays manual, which systems are read or written, where approval is required, and how quality will be scored.', output: 'A solution sketch, interface list, and a test plan built from real cases.' },
+  { stage: 'IMPLEMENT', title: 'Ship one workflow, then the next', detail: 'We build in short increments against the test set, connect one system at a time, and keep a rollback path for every write.', output: 'A working workflow, a runbook, and a trained review team.' },
+  { stage: 'OPTIMIZE', title: 'Read the evidence and widen carefully', detail: 'We review touchless rate, exception reasons, and user corrections every month, then decide what to fix and what to try next.', output: 'A recurring review with a short backlog and the next candidate process.' },
+];
+---
+<BaseLayout
+  title="Make Intelligence Work for Your Business"
+  description="VITARICHAI helps mid-market and enterprise teams put AI to work in document-heavy operations, internal knowledge, service desks, and the data behind daily decisions."
+  canonical="/"
+>
+  <!-- 1 · HERO -->
+  <section class="hero">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <Container class="hero-container">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Enterprise AI &amp; Technology Solutions</span>
+          <h1>Make <span class="gradient-text">Intelligence</span> Work for Your Business.</h1>
+          <p class="hero-lead">VITARICHAI helps mid-market and enterprise teams put AI to work where it pays off first: document-heavy operations, internal knowledge, service desks, and the data behind daily decisions.</p>
+          <div class="hero-actions">
+            <Button href="/solutions" variant="primary" size="lg" class="btn-full-mobile">Explore Our Solutions</Button>
+            <Button href="/contact" variant="secondary" size="lg" class="btn-full-mobile">Talk to Our Team</Button>
+          </div>
+          <p class="hero-meta">Based in Newark, Delaware · Working with teams across the U.S. and international markets</p>
+          <div class="hero-anchors">
+            <span class="hero-anchors-label">Or start with a problem area</span>
+            <div class="hero-anchor-links">
+              <a href="/solutions/ai-automation">Documents &amp; approvals</a>
+              <a href="/solutions/generative-ai">Answers from internal knowledge</a>
+              <a href="/solutions/ai-agents">Multi-step service tasks</a>
+              <a href="/solutions/data-intelligence">Reporting &amp; metrics</a>
+              <a href="/solutions/enterprise-integration">Connecting existing systems</a>
+            </div>
+          </div>
+        </div>
+        <div class="hero-art">
+          <HeroVisual />
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <!-- 2 · OUR VIEW -->
+  <section class="intro section-space">
+    <Container>
+      <div class="intro-grid">
+        <div class="intro-copy" data-reveal>
+          <span class="eyebrow">Our View</span>
+          <h2>Technology That Moves Business Forward.</h2>
+          <p class="intro-lede">Most companies no longer have an AI access problem. They have an operating problem: requests arrive by email, context sits in three systems, approvals depend on someone remembering, and the weekly report is assembled by hand on Friday afternoon.</p>
+          <p>AI becomes useful when it is attached to those specifics. That means naming the business outcome, tracing how work actually moves, connecting the systems and data involved, choosing a method that fits the task, and building something people can review and correct. A model alone does not do any of that.</p>
+          <p>We work in the middle ground — after the strategy deck, before the enterprise-wide rollout. The first engagement is usually narrow enough to ship in weeks and specific enough to measure, with the next step decided by evidence rather than enthusiasm.</p>
+          <blockquote class="pull-quote">“A model is not a solution. A working process with a model inside it is.”</blockquote>
+          <Button href="/about" variant="text">How we run an engagement</Button>
+        </div>
+        <div class="intro-figure" data-reveal>
+          <Figure label="Fig. 01" caption="Pilots rarely fail on model quality. They stall in four places between a demo and daily work: workflow fit, data access, permissions, and ownership.">
+            <EditorialFigure variant="adoption-gaps" />
+          </Figure>
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <!-- 3 · CORE AI SOLUTIONS -->
+  <section class="capabilities section-space" id="capabilities">
+    <Container>
+      <SectionHeading
+        eyebrow="Core AI Solutions"
+        title="Intelligence Designed Around Your Business."
+        lead="Five capabilities. Each one starts with a process your business already runs — not with a model looking for a use case."
+      />
+      <div class="cap-list">
+        {solutions.map((solution, i) => (
+          <article class:list={['cap-row', { 'is-reversed': i % 2 === 1 }]} style={`--accent:${solution.accent}`} data-reveal>
+            <div class="cap-copy">
+              <span class="cap-index">{String(i + 1).padStart(2, '0')} <span aria-hidden="true">/</span> 05</span>
+              <span class="cap-cat">{solution.category}</span>
+              <h3>{solution.title}</h3>
+              <p class="cap-summary">{solution.summary}</p>
+              <div class="cap-fit">
+                <span>Where it fits</span>
+                <p>{solution.application}</p>
+              </div>
+              <a href={`/solutions/${solution.slug}`} class="text-link">Explore {solution.shortTitle.toLowerCase()} <span aria-hidden="true">→</span></a>
+            </div>
+            <div class="cap-figure">
+              <Figure label={`Fig. ${String(i + 2).padStart(2, '0')}`} caption={solution.figureCaption}>
+                <SolutionPlate variant={solution.diagram} />
+              </Figure>
+            </div>
+          </article>
+        ))}
+      </div>
+      <div class="cap-note" data-reveal>
+        <p>Most engagements combine two or three of these. A knowledge assistant usually needs integration and data work underneath it; an agent is only as good as the workflow it hands off to.</p>
+        <a href="/cases" class="text-link">See how the pieces fit in six scenarios <span aria-hidden="true">→</span></a>
+      </div>
+    </Container>
+  </section>
+
+  <!-- 4 · PRINCIPLES -->
+  <section class="principles section-space">
+    <div class="principles-bg" aria-hidden="true"></div>
+    <Container>
+      <div class="principles-head" data-reveal>
+        <span class="eyebrow eyebrow--light">How We Work</span>
+        <h2>Technology Should Create Real Business Value.</h2>
+        <p>Four rules we apply to every scope, design review, and build decision. They are less exciting than a technology roadmap, and they are why projects reach daily use.</p>
+      </div>
+      <div class="principles-layout">
+        <div class="principles-figure" data-reveal>
+          <Figure tone="dark" label="Fig. 07" caption="A working system is where business rules, data, access, and review overlap. We design for that overlap, not for the individual components.">
+            <EditorialFigure variant="principles-blueprint" />
+          </Figure>
+        </div>
+        <div class="principles-list">
+          {principles.map((p) => (
+            <div class="principle" data-reveal>
+              <div class="principle-head">
+                <span class="principle-num">{p.number}</span>
+                <h3>{p.title}</h3>
+              </div>
+              <p>{p.body}</p>
+              <p class="principle-practice"><span>In practice</span>{p.practice}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <!-- 5 · BUSINESS APPLICATIONS -->
+  <section class="applications section-space">
+    <Container>
+      <SectionHeading
+        eyebrow="Business Applications"
+        title="From AI Possibilities to Everyday Business Impact."
+        lead="Four places where the work is specific enough to assist or automate today. Each one names the problem, the mechanism, and the change a team should expect."
+      />
+      <div class="usecase-list">
+        {useCases.map((uc, idx) => (
+          <article class:list={['usecase', { 'is-reversed': idx % 2 === 1 }]} data-reveal>
+            <div class="usecase-art">
+              <Figure label={`Fig. ${String(idx + 8).padStart(2, '0')}`} caption={uc.caption}>
+                <svg viewBox="0 0 420 260" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" font-family="Inter, 'Segoe UI', sans-serif">
+                  <rect width="420" height="260" fill="#F5F7FC"/>
+                  <path d="M0 260L420 0" stroke="#3568F5" stroke-opacity="0.05" stroke-width="80"/>
+                  {uc.visual === 'customer' && (
+                    <g>
+                      <rect x="38" y="38" width="150" height="86" rx="8" fill="#FFFFFF" stroke="#D5DDF0"/>
+                      <path d="M56 64H158M56 82H136M56 100H146" stroke="#B6C4E2" stroke-width="3" stroke-linecap="round"/>
+                      <path d="M188 81H232" stroke="#3568F5" stroke-width="2" stroke-dasharray="4 5"/>
+                      <rect x="236" y="38" width="144" height="86" rx="8" fill="#101B3D"/>
+                      <circle cx="262" cy="64" r="7" fill="#3568F5" fill-opacity="0.5" stroke="#8FB2FF"/>
+                      <path d="M280 64H360M280 88H350M256 104H352" stroke="#9BB2E8" stroke-width="2.5" stroke-linecap="round"/>
+                      <rect x="92" y="154" width="236" height="64" rx="8" fill="#FFFFFF" stroke="#C9BCF7"/>
+                      <path d="M112 180L120 188L134 172" stroke="#7958E8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                      <text x="148" y="185" fill="#30384B" font-size="12" font-weight="700">Editable draft + sources</text>
+                      <text x="148" y="202" fill="#6B7280" font-size="10">Agent reviews before sending</text>
+                    </g>
+                  )}
+                  {uc.visual === 'process' && (
+                    <g>
+                      <rect x="30" y="56" width="96" height="60" rx="7" fill="#FFFFFF" stroke="#D5DDF0"/>
+                      <path d="M46 78H108M46 96H92" stroke="#B6C4E2" stroke-width="3" stroke-linecap="round"/>
+                      <path d="M126 86H162" stroke="#3568F5" stroke-width="2"/>
+                      <rect x="166" y="56" width="96" height="60" rx="7" fill="#3568F5"/>
+                      <text x="182" y="91" fill="#FFFFFF" font-size="12" font-weight="700">Extract</text>
+                      <path d="M262 86H298" stroke="#3568F5" stroke-width="2"/>
+                      <rect x="302" y="56" width="88" height="60" rx="7" fill="#FFFFFF" stroke="#C9BCF7"/>
+                      <text x="318" y="91" fill="#7958E8" font-size="12" font-weight="700">Review</text>
+                      <rect x="96" y="158" width="228" height="58" rx="7" fill="#101B3D"/>
+                      <circle cx="122" cy="187" r="6" fill="#6EA0FF"/>
+                      <text x="140" y="184" fill="#FFFFFF" font-size="12" font-weight="700">Visible queue with an owner</text>
+                      <text x="140" y="200" fill="#9BB2E8" font-size="10">Exceptions carry the source page</text>
+                    </g>
+                  )}
+                  {uc.visual === 'knowledge' && (
+                    <g>
+                      <rect x="40" y="44" width="110" height="34" rx="6" fill="#FFFFFF" stroke="#D5DDF0"/>
+                      <rect x="40" y="88" width="110" height="34" rx="6" fill="#FFFFFF" stroke="#D5DDF0"/>
+                      <rect x="40" y="132" width="110" height="34" rx="6" fill="#FFFFFF" stroke="#D5DDF0"/>
+                      <path d="M54 61H132M54 105H120M54 149H126" stroke="#B6C4E2" stroke-width="2.5" stroke-linecap="round"/>
+                      <path d="M150 61H192V105H220M150 105H220M150 149H192V105" stroke="#7958E8" stroke-width="2" stroke-dasharray="4 4"/>
+                      <rect x="224" y="58" width="156" height="142" rx="8" fill="#101B3D"/>
+                      <text x="242" y="86" fill="#FFFFFF" font-size="12" font-weight="700">Answer with citations</text>
+                      <rect x="242" y="100" width="120" height="8" rx="3" fill="#6E9BFF" fill-opacity="0.6"/>
+                      <rect x="242" y="116" width="98" height="8" rx="3" fill="#B6A2FF" fill-opacity="0.6"/>
+                      <rect x="242" y="144" width="120" height="28" rx="5" fill="#223870"/>
+                      <text x="252" y="162" fill="#B9CDFF" font-size="9">Policy §4.2 · reviewed Mar 2026</text>
+                      <rect x="242" y="178" width="120" height="14" rx="4" fill="#3A2F6E"/>
+                      <text x="250" y="188" fill="#D5CAFA" font-size="8.5">No coverage → owner, not a guess</text>
+                    </g>
+                  )}
+                  {uc.visual === 'data' && (
+                    <g>
+                      <rect x="38" y="48" width="344" height="160" rx="8" fill="#FFFFFF" stroke="#D5DDF0"/>
+                      <path d="M58 172H362M58 140H362M58 108H362M58 76H362" stroke="#E9EDF6"/>
+                      <path d="M74 162L122 138L170 148L218 108L266 122L314 84L350 94" stroke="#3568F5" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                      <path d="M74 176L122 166L170 170L218 152L266 158L314 142L350 148" stroke="#7958E8" stroke-width="2" stroke-dasharray="4 4"/>
+                      <circle cx="218" cy="108" r="5" fill="#3568F5"/>
+                      <circle cx="314" cy="84" r="5" fill="#7958E8"/>
+                      <rect x="232" y="162" width="130" height="30" rx="5" fill="#101B3D"/>
+                      <text x="244" y="181" fill="#FFFFFF" font-size="10" font-weight="700">Moved outside range</text>
+                    </g>
+                  )}
+                </svg>
+              </Figure>
+            </div>
+            <div class="usecase-body">
+              <span class="usecase-num">{uc.number} / Use Case</span>
+              <h3>{uc.title}</h3>
+              <dl class="usecase-details">
+                <div><dt>The problem</dt><dd>{uc.problem}</dd></div>
+                <div><dt>What AI does</dt><dd>{uc.capability}</dd></div>
+                <div><dt>How it fits</dt><dd>{uc.fit}</dd></div>
+                <div><dt>What changes</dt><dd>{uc.change}</dd></div>
+              </dl>
+              <a href={`/cases/${uc.caseSlug}`} class="text-link usecase-link">Illustrative scenario: {uc.caseLabel} <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </Container>
+  </section>
+
+  <!-- 6 · ILLUSTRATIVE SCENARIOS -->
+  <section class="scenarios section-space">
+    <Container>
+      <div class="scenarios-head" data-reveal>
+        <div>
+          <span class="eyebrow">Illustrative Scenarios</span>
+          <h2>How the Work Looks When It Ships.</h2>
+        </div>
+        <div class="scenarios-intro">
+          <span class="example-tag">Illustrative example · not client data</span>
+          <p>Six composite scenarios modeled on common operating patterns. They show the level of detail an engagement needs — background, design choices, guardrails, planning targets — not verified client results.</p>
+        </div>
+      </div>
+
+      {[featuredCase, secondCase].map((c, i) => (
+        <article class:list={['case-feature', { 'is-reversed': i % 2 === 1 }]} data-reveal>
+          <div class="case-art">
+            <Figure label={`Scenario ${c.number}`} caption={c.figureCaption}>
+              <CaseFigure variant={c.figure} />
+            </Figure>
+          </div>
+          <div class="case-copy">
+            <div class="case-meta">
+              <span>{c.sector}</span>
+              <span aria-hidden="true">·</span>
+              <span>{c.number} / 06</span>
+            </div>
+            <h3>{c.title}</h3>
+            <p class="case-summary">{c.summary}</p>
+            <div class="case-stats">
+              {c.highlights.slice(0, 3).map((h) => (
+                <div class="case-stat">
+                  <strong>{h.value}</strong>
+                  <span>{h.label}</span>
+                </div>
+              ))}
+            </div>
+            <p class="case-note">Figures are planning assumptions for this scenario, not measured client outcomes.</p>
+            <a href={`/cases/${c.slug}`} class="text-link">Read the full scenario <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+      ))}
+
+      <div class="scenarios-foot" data-reveal>
+        <p>{CASE_DISCLAIMER}</p>
+        <Button href="/cases" variant="secondary">View all six scenarios</Button>
+      </div>
+    </Container>
+  </section>
+
+  <!-- 7 · AI ADOPTION JOURNEY -->
+  <section class="journey section-space-sm">
+    <Container>
+      <div class="journey-head" data-reveal>
+        <div>
+          <span class="eyebrow">AI Adoption Journey</span>
+          <h2>Turn AI Ambition into Practical Execution.</h2>
+        </div>
+        <p>Four stages, each ending with a concrete artifact. The sequence keeps scope honest and gives everyone — sponsor, operator, reviewer — something they can read and challenge.</p>
+      </div>
+      <div class="journey-track">
+        <div class="journey-line" aria-hidden="true"></div>
+        {journey.map((step, i) => (
+          <div class="journey-step" data-reveal>
+            <div class="journey-marker"><span>0{i + 1}</span></div>
+            <span class="journey-stage">{step.stage}</span>
+            <h3>{step.title}</h3>
+            <p>{step.detail}</p>
+            <div class="journey-output"><span>Output</span>{step.output}</div>
+          </div>
+        ))}
+      </div>
+    </Container>
+  </section>
+
+  <!-- 8 · INDUSTRIES -->
+  <section class="industries-section section-space">
+    <Container>
+      <div class="industries-head" data-reveal>
+        <div>
+          <span class="eyebrow">Industries</span>
+          <h2>AI Applications Across Business Environments.</h2>
+        </div>
+        <div class="industries-side">
+          <p>The same five capabilities take different shapes in different sectors. These are the workflows, constraints, and boundary conditions we account for first.</p>
+          <Button href="/industries" variant="text">How we adapt to each industry</Button>
+        </div>
+      </div>
+      <div class="industry-grid">
+        {industries.map((industry, i) => <IndustryCard industry={industry} index={i} />)}
+      </div>
+    </Container>
+  </section>
+
+  <!-- 9 · INSIGHTS -->
+  <section class="insights-preview section-space-sm">
+    <Container>
+      <div class="insights-head" data-reveal>
+        <div>
+          <span class="eyebrow">Insights</span>
+          <h2>Perspectives on the Intelligent Enterprise.</h2>
+        </div>
+        <Button href="/insights" variant="text">All insights</Button>
+      </div>
+      <div class="insights-layout">
+        <ArticleCard article={previewArticles[0]} variant="featured" />
+        <div class="insights-secondary">
+          {previewArticles.slice(1).map((a) => <ArticleCard article={a} variant="compact" />)}
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <!-- 10 · FINAL CTA -->
+  <CTASection />
+</BaseLayout>
+
+<style>
+  /* 1 · HERO */
+  .hero { position: relative; overflow: hidden; padding-block: clamp(48px, 6vw, 92px) clamp(60px, 6.5vw, 104px); background: linear-gradient(180deg, #F8FAFF 0%, #FFFFFF 100%); }
+  .hero-bg { position: absolute; inset: 0; background-image: linear-gradient(rgba(53,104,245,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(53,104,245,0.035) 1px, transparent 1px); background-size: 44px 44px; mask-image: linear-gradient(90deg, transparent, black 35%, black 90%); pointer-events: none; }
+  .hero-container { position: relative; }
+  .hero-grid { display: grid; grid-template-columns: 1.06fr 0.94fr; gap: clamp(32px, 4.5vw, 60px); align-items: center; }
+  h1 { font-size: clamp(38px, 3.9vw, 56px); margin: 18px 0 0; letter-spacing: -0.035em; line-height: 1.09; }
+  .hero-lead { font-size: clamp(16px, 1.35vw, 18.5px); color: var(--color-muted); line-height: 1.72; margin: 22px 0 0; max-width: 56ch; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px; }
+  .hero-meta { margin: 18px 0 0; font-size: 12.5px; color: #7A88A6; line-height: 1.5; }
+  .hero-anchors { margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--color-line); }
+  .hero-anchors-label { display: block; font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #8B97B0; }
+  .hero-anchor-links { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 10px; }
+  .hero-anchor-links a { font-size: 13px; font-weight: 600; color: var(--color-ink); text-decoration: none; border-bottom: 1px solid transparent; transition: color 0.18s, border-color 0.18s; }
+  .hero-anchor-links a:hover { color: var(--color-blue); border-bottom-color: var(--color-blue); }
+  .hero-art { position: relative; }
+
+  /* 2 · INTRO */
+  .intro { background: #FFFFFF; border-top: 1px solid var(--color-line); }
+  .intro-grid { display: grid; grid-template-columns: 1.02fr 0.98fr; gap: clamp(36px, 5.5vw, 80px); align-items: center; }
+  .intro-copy h2 { font-size: clamp(30px, 3.3vw, 43px); margin: 14px 0 20px; }
+  .intro-copy p { font-size: 15.5px; line-height: 1.8; color: var(--color-muted); margin: 0 0 16px; max-width: 60ch; }
+  .intro-lede { color: var(--color-ink) !important; font-size: 16.5px !important; line-height: 1.75 !important; }
+  .intro-copy .pull-quote { margin: 26px 0 22px; padding-left: 20px; border-left: 2px solid var(--color-violet); max-width: 24ch; }
+  .intro-figure { min-width: 0; }
+
+  /* 3 · CAPABILITIES */
+  .capabilities { background: #F8FAFF; border-block: 1px solid var(--color-line); }
+  .cap-list { margin-top: 44px; display: flex; flex-direction: column; }
+  .cap-row { display: grid; grid-template-columns: 0.92fr 1.08fr; gap: clamp(28px, 4.5vw, 64px); align-items: center; padding-block: clamp(32px, 3.8vw, 52px); border-top: 1px solid var(--color-line); }
+  .cap-row:last-child { border-bottom: 1px solid var(--color-line); }
+  .cap-row.is-reversed { grid-template-columns: 1.08fr 0.92fr; }
+  .cap-row.is-reversed .cap-copy { order: 2; }
+  .cap-index { font-family: var(--font-display); font-size: 11px; font-weight: 800; letter-spacing: 0.1em; color: #8B97B0; }
+  .cap-index span { color: #C2CCE0; margin-inline: 2px; }
+  .cap-cat { display: block; margin-top: 14px; font-size: 10.5px; font-weight: 700; letter-spacing: 0.11em; text-transform: uppercase; color: var(--accent); }
+  .cap-copy h3 { font-size: clamp(23px, 2.4vw, 31px); margin: 8px 0 12px; }
+  .cap-summary { font-size: 15px; line-height: 1.75; color: var(--color-muted); margin: 0; max-width: 50ch; }
+  .cap-fit { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--color-line); }
+  .cap-fit span { display: block; font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #8B97B0; }
+  .cap-fit p { margin: 6px 0 0; font-size: 14px; line-height: 1.65; color: var(--color-ink); max-width: 52ch; }
+  .cap-copy .text-link { margin-top: 20px; }
+  .cap-figure { min-width: 0; }
+  .cap-note { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 32px; margin-top: 28px; }
+  .cap-note p { margin: 0; font-size: 14px; color: var(--color-muted); line-height: 1.65; max-width: 74ch; }
+
+  /* 4 · PRINCIPLES */
+  .principles { position: relative; background: #101B3D; color: #FFFFFF; overflow: hidden; }
+  .principles-bg { position: absolute; inset: 0; background: radial-gradient(circle at 88% 8%, rgba(121,88,232,0.2), transparent 42%), radial-gradient(circle at 8% 92%, rgba(53,104,245,0.18), transparent 42%); pointer-events: none; }
+  .principles :global(.site-container) { position: relative; }
+  .principles-head { max-width: 780px; }
+  .principles-head h2 { color: #FFFFFF; font-size: clamp(30px, 3.3vw, 43px); margin: 14px 0 16px; }
+  .principles-head p { color: #B7C5E6; font-size: 16px; line-height: 1.75; margin: 0; max-width: 62ch; }
+  .principles-layout { display: grid; grid-template-columns: 0.94fr 1.06fr; gap: clamp(32px, 4.5vw, 64px); align-items: start; margin-top: 44px; }
+  .principles-figure { position: sticky; top: calc(var(--header-height) + 22px); }
+  .principle { padding: 22px 0; border-top: 1px solid rgba(255,255,255,0.14); }
+  .principle:first-child { padding-top: 0; border-top: 0; }
+  .principle-head { display: flex; align-items: baseline; gap: 12px; }
+  .principle-num { font-size: 11px; font-weight: 800; letter-spacing: 0.1em; color: #8FB2FF; }
+  .principle h3 { color: #FFFFFF; font-size: 20px; margin: 0; }
+  .principle > p { color: #B7C5E6; font-size: 14.5px; line-height: 1.72; margin: 9px 0 0; }
+  .principle-practice { padding-top: 10px; margin-top: 12px !important; border-top: 1px dashed rgba(255,255,255,0.14); color: #CBD8F5 !important; font-size: 13px !important; }
+  .principle-practice span { display: inline-block; margin-right: 8px; font-size: 10px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #8FB2FF; }
+
+  /* 5 · APPLICATIONS */
+  .applications { background: #FFFFFF; }
+  .usecase-list { margin-top: 44px; display: flex; flex-direction: column; }
+  .usecase { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: clamp(28px, 4.2vw, 60px); align-items: center; padding-block: clamp(30px, 3.6vw, 48px); border-top: 1px solid var(--color-line); }
+  .usecase:last-child { border-bottom: 1px solid var(--color-line); }
+  .usecase.is-reversed { grid-template-columns: 1.1fr 0.9fr; }
+  .usecase.is-reversed .usecase-art { order: 2; }
+  .usecase-art { min-width: 0; }
+  .usecase-num { font-size: 10.5px; font-weight: 800; letter-spacing: 0.11em; text-transform: uppercase; color: var(--color-blue); }
+  .usecase-body h3 { font-size: clamp(22px, 2.3vw, 29px); margin: 8px 0 18px; }
+  .usecase-details { margin: 0; display: grid; gap: 0; }
+  .usecase-details div { display: grid; grid-template-columns: 122px 1fr; gap: 16px; padding: 11px 0; border-top: 1px solid var(--color-line); }
+  .usecase-details dt { font-size: 10.5px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #7A88A6; padding-top: 2px; }
+  .usecase-details dd { margin: 0; font-size: 14px; color: var(--color-ink); line-height: 1.65; }
+  .usecase-link { margin-top: 16px; }
+
+  /* 6 · SCENARIOS */
+  .scenarios { background: #F8FAFF; border-block: 1px solid var(--color-line); }
+  .scenarios-head { display: grid; grid-template-columns: 1fr 0.92fr; gap: 36px; align-items: end; margin-bottom: 36px; }
+  .scenarios-head h2 { font-size: clamp(29px, 3.1vw, 40px); margin: 14px 0 0; }
+  .scenarios-intro p { margin: 12px 0 0; font-size: 14.5px; line-height: 1.72; color: var(--color-muted); max-width: 56ch; }
+  .case-feature { display: grid; grid-template-columns: 1.06fr 0.94fr; gap: clamp(28px, 4.2vw, 56px); align-items: center; padding-block: clamp(28px, 3.4vw, 44px); border-top: 1px solid var(--color-line); }
+  .case-feature.is-reversed { grid-template-columns: 0.94fr 1.06fr; }
+  .case-feature.is-reversed .case-art { order: 2; }
+  .case-art { min-width: 0; }
+  .case-meta { display: flex; flex-wrap: wrap; gap: 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: #7A88A6; }
+  .case-copy h3 { font-size: clamp(21px, 2.2vw, 28px); line-height: 1.22; margin: 10px 0 12px; }
+  .case-summary { margin: 0; font-size: 14.5px; line-height: 1.72; color: var(--color-muted); }
+  .case-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 20px; }
+  .case-stat { padding: 12px 14px; background: #FFFFFF; border: 1px solid var(--color-line); border-radius: 8px; }
+  .case-stat strong { display: block; font-family: var(--font-display); font-size: clamp(16px, 1.5vw, 20px); font-weight: 800; color: var(--color-navy); line-height: 1.2; }
+  .case-stat span { display: block; margin-top: 5px; font-size: 11px; line-height: 1.4; color: var(--color-muted); }
+  .case-note { margin: 12px 0 0; font-size: 11.5px; color: #8B97B0; line-height: 1.5; }
+  .case-copy .text-link { margin-top: 14px; }
+  .scenarios-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; padding-top: 26px; border-top: 1px solid var(--color-line); }
+  .scenarios-foot p { margin: 0; font-size: 12px; line-height: 1.6; color: #7A88A6; max-width: 74ch; }
+
+  /* 7 · JOURNEY */
+  .journey { background: #FFFFFF; border-top: 1px solid var(--color-line); }
+  .journey-head { display: grid; grid-template-columns: 1fr 0.9fr; gap: 32px; align-items: end; }
+  .journey-head h2 { font-size: clamp(28px, 3vw, 39px); margin: 14px 0 0; }
+  .journey-head p { margin: 0; font-size: 14.5px; line-height: 1.72; color: var(--color-muted); }
+  .journey-track { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px; margin-top: 42px; }
+  .journey-line { position: absolute; top: 19px; left: 12.5%; right: 12.5%; height: 2px; background: linear-gradient(90deg, var(--color-blue), var(--color-violet)); opacity: 0.4; }
+  .journey-step { position: relative; }
+  .journey-marker { width: 40px; height: 40px; border-radius: 50%; background: #FFFFFF; border: 2px solid var(--color-blue); display: grid; place-items: center; position: relative; z-index: 1; box-shadow: 0 0 0 6px #FFFFFF; }
+  .journey-marker span { font-size: 12px; font-weight: 800; color: var(--color-blue); }
+  .journey-stage { display: block; margin-top: 16px; font-size: 11px; font-weight: 800; letter-spacing: 0.14em; color: var(--color-violet); }
+  .journey-step h3 { font-size: 17.5px; margin: 7px 0 8px; line-height: 1.25; }
+  .journey-step > p { font-size: 13.5px; color: var(--color-muted); line-height: 1.65; margin: 0; }
+  .journey-output { margin-top: 14px; padding-top: 11px; border-top: 1px dashed var(--color-line); font-size: 12.5px; line-height: 1.55; color: var(--color-ink); }
+  .journey-output span { display: block; margin-bottom: 4px; font-size: 10px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-blue); }
+
+  /* 8 · INDUSTRIES */
+  .industries-section { background: #FFFFFF; }
+  .industries-head { display: grid; grid-template-columns: 1.06fr 0.94fr; gap: 36px; align-items: end; }
+  .industries-head h2 { font-size: clamp(28px, 3.1vw, 40px); margin: 14px 0 0; }
+  .industries-side p { margin: 0 0 12px; font-size: 14.5px; color: var(--color-muted); line-height: 1.72; max-width: 52ch; }
+  .industry-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(26px, 3vw, 40px) clamp(24px, 3vw, 40px); margin-top: 38px; }
+
+  /* 9 · INSIGHTS */
+  .insights-preview { background: #F8FAFF; border-top: 1px solid var(--color-line); }
+  .insights-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 30px; }
+  .insights-head h2 { font-size: clamp(28px, 3.1vw, 40px); margin: 14px 0 0; }
+  .insights-layout { display: flex; flex-direction: column; gap: 26px; }
+  .insights-secondary { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 40px; align-items: start; }
+  .insights-secondary :global(.article-card--compact .article-link) { border-top: 1px solid var(--color-line); padding-top: 20px; }
+
+  @media (max-width: 1080px) {
+    .hero-grid, .intro-grid, .principles-layout, .scenarios-head, .journey-head, .industries-head { grid-template-columns: 1fr; }
+    .hero-art { max-width: 680px; margin-inline: auto; }
+    .principles-figure { position: static; max-width: 640px; }
+  }
+  @media (max-width: 960px) {
+    .cap-row, .cap-row.is-reversed, .usecase, .usecase.is-reversed, .case-feature, .case-feature.is-reversed { grid-template-columns: 1fr; }
+    .cap-row.is-reversed .cap-copy { order: 0; }
+    .usecase.is-reversed .usecase-art { order: 0; }
+    .case-feature.is-reversed .case-art { order: 0; }
+    .cap-figure, .cap-copy, .usecase-art, .case-art { max-width: 680px; }
+    .journey-track { grid-template-columns: repeat(2, 1fr); gap: 30px 26px; }
+    .journey-line { display: none; }
+  }
+  @media (max-width: 640px) {
+    .hero-actions .btn { width: 100%; }
+    .industry-grid { grid-template-columns: 1fr; }
+    .journey-track { grid-template-columns: 1fr; }
+    .usecase-details div { grid-template-columns: 1fr; gap: 4px; }
+    .case-stats { grid-template-columns: 1fr; }
+    .insights-head { flex-direction: column; align-items: flex-start; }
+    .insights-secondary { grid-template-columns: 1fr; }
+  }
+</style>

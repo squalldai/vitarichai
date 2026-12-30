@@ -1,0 +1,211 @@
+---
+interface Props {
+  variant: 'workflow' | 'knowledge' | 'agent' | 'data' | 'integration';
+}
+const { variant } = Astro.props;
+const tag: Record<Props['variant'], string> = {
+  workflow: 'CONFIDENCE BANDS · A WORKED EXAMPLE',
+  knowledge: 'FIVE CHECKS BETWEEN A QUESTION AND AN ANSWER',
+  agent: 'THE PERMISSION LADDER',
+  data: 'LINEAGE FOR ONE METRIC',
+  integration: 'ONE INTERNAL CONTRACT · REPLACEABLE PROVIDERS',
+};
+---
+<div class="pattern">
+  <svg viewBox="0 0 720 340" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" font-family="Inter, 'Segoe UI', sans-serif">
+    <rect width="720" height="340" fill="#F5F7FC"/>
+    <path d="M0 85H720M0 170H720M0 255H720M180 0V340M360 0V340M540 0V340" stroke="#101B3D" stroke-opacity="0.03"/>
+    <text x="26" y="32" fill="#7A88A6" font-size="11" font-weight="700" letter-spacing="1.6">{tag[variant]}</text>
+
+    {variant === 'workflow' && (
+      <g>
+        <rect x="24" y="52" width="188" height="30" rx="4" fill="#E8ECF5"/>
+        <text x="34" y="72" fill="#6B7280" font-size="12">0.00 – 0.70</text>
+        <rect x="212" y="52" width="158" height="30" rx="4" fill="#E3DCFB"/>
+        <text x="222" y="72" fill="#4D37A8" font-size="12">0.70 – 0.92</text>
+        <rect x="370" y="52" width="240" height="30" rx="4" fill="#3568F5"/>
+        <text x="380" y="72" fill="#FFFFFF" font-size="12">0.92 – 1.00 · PO match</text>
+        <text x="612" y="72" fill="#6B7280" font-size="11">score</text>
+        <circle cx="86" cy="100" r="4" fill="#B6C2DC"/><circle cx="132" cy="100" r="4" fill="#B6C2DC"/><circle cx="176" cy="100" r="4" fill="#B6C2DC"/>
+        <circle cx="266" cy="100" r="4" fill="#8E72EE"/><circle cx="318" cy="100" r="4" fill="#8E72EE"/><circle cx="348" cy="100" r="4" fill="#8E72EE"/>
+        <circle cx="430" cy="100" r="4" fill="#3568F5"/><circle cx="486" cy="100" r="4" fill="#3568F5"/><circle cx="524" cy="100" r="4" fill="#3568F5"/><circle cx="566" cy="100" r="4" fill="#3568F5"/>
+        <text x="24" y="132" fill="#6B7280" font-size="11">Each dot is a document from last week’s sample.</text>
+
+        <rect x="24" y="150" width="600" height="48" rx="8" fill="#3568F5"/>
+        <text x="42" y="172" fill="#FFFFFF" font-size="14" font-weight="700">Auto-post</text>
+        <text x="42" y="189" fill="#D9E5FF" font-size="12">Posts to the ERP, writes the decision record, no human touch</text>
+        <rect x="640" y="150" width="56" height="48" rx="8" fill="#DCE8FF"/>
+        <text x="655" y="179" fill="#2454E0" font-size="12" font-weight="700">≈ 6/10</text>
+
+        <rect x="24" y="208" width="600" height="48" rx="8" fill="#F0EDFE" stroke="#C9BCF7"/>
+        <text x="42" y="230" fill="#101B3D" font-size="14" font-weight="700">Human review</text>
+        <text x="42" y="247" fill="#6B7280" font-size="12">Reviewer sees source page, extracted fields, and the PO mismatch</text>
+        <rect x="640" y="208" width="56" height="48" rx="8" fill="#E3DCFB"/>
+        <text x="655" y="237" fill="#4D37A8" font-size="12" font-weight="700">≈ 3/10</text>
+
+        <rect x="24" y="266" width="600" height="48" rx="8" fill="#FFFFFF" stroke="#D5DDF0"/>
+        <text x="42" y="288" fill="#101B3D" font-size="14" font-weight="700">Return to sender</text>
+        <text x="42" y="305" fill="#6B7280" font-size="12">Reply names the missing field and links to the supplier portal</text>
+        <rect x="640" y="266" width="56" height="48" rx="8" fill="#EDF0F6"/>
+        <text x="655" y="295" fill="#6B7280" font-size="12" font-weight="700">≈ 1/10</text>
+      </g>
+    )}
+
+    {variant === 'knowledge' && (
+      <g>
+        {[
+          { x: 24, n: '01', t: 'Question', s: ['Plain language', 'user + role'] },
+          { x: 166, n: '02', t: 'Scope', s: ['Collections', 'user may open'] },
+          { x: 308, n: '03', t: 'Retrieve', s: ['Top passages', 'section-level'] },
+          { x: 450, n: '04', t: 'Compose', s: ['Answer only', 'from passages'] },
+          { x: 592, n: '05', t: 'Release', s: ['Citations and', 'review state'] },
+        ].map((b, i) => (
+          <g>
+            <rect x={b.x} y="66" width="104" height="104" rx="9" fill={i === 2 ? '#101B3D' : '#FFFFFF'} stroke={i === 4 ? '#7958E8' : '#D5DDF0'} stroke-width={i === 4 ? 1.4 : 1}/>
+            <text x={b.x + 14} y="90" fill={i === 2 ? '#8FB2FF' : '#3568F5'} font-size="11" font-weight="700" letter-spacing="1">{b.n}</text>
+            <text x={b.x + 14} y="116" fill={i === 2 ? '#FFFFFF' : '#101B3D'} font-size="14" font-weight="700">{b.t}</text>
+            <text x={b.x + 14} y="138" fill={i === 2 ? '#9BB2E8' : '#6B7280'} font-size="11">{b.s[0]}</text>
+            <text x={b.x + 14} y="153" fill={i === 2 ? '#9BB2E8' : '#6B7280'} font-size="11">{b.s[1]}</text>
+            {i < 4 && <path d={`M${b.x + 106} 118H${b.x + 138}`} stroke="#3568F5" stroke-width="1.6"/>}
+            {i < 4 && <circle cx={b.x + 140} cy="118" r="2.6" fill="#3568F5"/>}
+          </g>
+        ))}
+
+        <path d="M360 170V206" stroke="#7958E8" stroke-width="1.4" stroke-dasharray="3 4"/>
+        <rect x="166" y="210" width="380" height="72" rx="9" fill="#F0EDFE" stroke="#C9BCF7"/>
+        <text x="184" y="236" fill="#4D37A8" font-size="14" font-weight="700">Thin coverage, conflict, or no permission → decline</text>
+        <text x="184" y="256" fill="#6B7280" font-size="12">Shows the closest approved documents and routes the question to the collection owner.</text>
+        <text x="184" y="272" fill="#6B7280" font-size="12">The decline is logged as a corpus gap, not treated as a failed answer.</text>
+
+        <rect x="562" y="210" width="134" height="72" rx="9" fill="#FFFFFF" stroke="#D5DDF0"/>
+        <text x="576" y="234" fill="#101B3D" font-size="12" font-weight="700">Every release</text>
+        <text x="576" y="252" fill="#6B7280" font-size="11">source section</text>
+        <text x="576" y="267" fill="#6B7280" font-size="11">owner + review date</text>
+
+        <text x="24" y="318" fill="#6B7280" font-size="12">A useful assistant is measured by the questions it declines correctly as much as the ones it answers.</text>
+      </g>
+    )}
+
+    {variant === 'agent' && (
+      <g>
+        <text x="24" y="56" fill="#7A88A6" font-size="10.5" font-weight="700" letter-spacing="1.2">WHAT THE AGENT MAY DO</text>
+        <text x="176" y="56" fill="#7A88A6" font-size="10.5" font-weight="700" letter-spacing="1.2">EXAMPLES</text>
+        <text x="452" y="56" fill="#7A88A6" font-size="10.5" font-weight="700" letter-spacing="1.2">CONTROL</text>
+        <text x="594" y="56" fill="#7A88A6" font-size="10.5" font-weight="700" letter-spacing="1.2">RUNS</text>
+
+        <rect x="24" y="68" width="396" height="48" rx="8" fill="#FFFFFF" stroke="#D5DDF0"/>
+        <text x="40" y="90" fill="#101B3D" font-size="14" font-weight="700">Read</text>
+        <text x="40" y="106" fill="#6B7280" font-size="11">01</text>
+        <text x="176" y="90" fill="#30384B" font-size="12">Search KB · profile · ticket history</text>
+        <text x="176" y="106" fill="#6B7280" font-size="11">The user’s own permissions apply</text>
+        <rect x="452" y="78" width="112" height="28" rx="5" fill="#E8F0FF"/>
+        <text x="466" y="96" fill="#2454E0" font-size="11" font-weight="700">Logged</text>
+        <text x="594" y="96" fill="#101B3D" font-size="12" font-weight="600">Automatic</text>
+
+        <rect x="24" y="126" width="396" height="48" rx="8" fill="#F5F8FF" stroke="#C9DBFB"/>
+        <text x="40" y="148" fill="#101B3D" font-size="14" font-weight="700">Draft</text>
+        <text x="40" y="164" fill="#6B7280" font-size="11">02</text>
+        <text x="176" y="148" fill="#30384B" font-size="12">Reply text · ticket note · summary</text>
+        <text x="176" y="164" fill="#6B7280" font-size="11">Nothing leaves until a person sends it</text>
+        <rect x="452" y="136" width="112" height="28" rx="5" fill="#E8F0FF"/>
+        <text x="466" y="154" fill="#2454E0" font-size="11" font-weight="700">Logged</text>
+        <text x="594" y="154" fill="#101B3D" font-size="12" font-weight="600">Automatic</text>
+
+        <rect x="24" y="184" width="396" height="48" rx="8" fill="#F0EDFE" stroke="#C9BCF7"/>
+        <text x="40" y="206" fill="#101B3D" font-size="14" font-weight="700">Reversible write</text>
+        <text x="40" y="222" fill="#6B7280" font-size="11">03</text>
+        <text x="176" y="206" fill="#30384B" font-size="12">Update ticket field · create subtask · attach note</text>
+        <text x="176" y="222" fill="#6B7280" font-size="11">Undo path tested before enabling</text>
+        <rect x="452" y="194" width="112" height="28" rx="5" fill="#E3DCFB"/>
+        <text x="466" y="212" fill="#4D37A8" font-size="11" font-weight="700">One-click approval</text>
+        <text x="594" y="212" fill="#101B3D" font-size="12" font-weight="600">On approval</text>
+
+        <rect x="24" y="242" width="396" height="48" rx="8" fill="#101B3D"/>
+        <text x="40" y="264" fill="#FFFFFF" font-size="14" font-weight="700">Consequential action</text>
+        <text x="40" y="280" fill="#9BB2E8" font-size="11">04</text>
+        <text x="176" y="264" fill="#D9E5FF" font-size="12">Access change · external email · payment</text>
+        <text x="176" y="280" fill="#9BB2E8" font-size="11">Handed to the existing ITSM approval flow</text>
+        <rect x="452" y="252" width="112" height="28" rx="5" fill="#223870"/>
+        <text x="466" y="270" fill="#D9E5FF" font-size="11" font-weight="700">Named reviewer</text>
+        <text x="594" y="270" fill="#101B3D" font-size="12" font-weight="600">Never by agent</text>
+
+        <text x="24" y="320" fill="#6B7280" font-size="12">Autonomy is granted rung by rung, with evidence at each step — not switched on for the whole task.</text>
+      </g>
+    )}
+
+    {variant === 'data' && (
+      <g>
+        <rect x="24" y="52" width="672" height="72" rx="9" fill="#FFFFFF" stroke="#7958E8" stroke-width="1.4"/>
+        <text x="42" y="74" fill="#7A88A6" font-size="10.5" font-weight="700" letter-spacing="1.2">SIGNED-OFF DEFINITION · OWNER: VP OPERATIONS</text>
+        <text x="42" y="96" fill="#101B3D" font-size="15" font-weight="700">On-time delivery</text>
+        <text x="188" y="96" fill="#30384B" font-size="12">= shipped_on ≤ promised_on, joined on order_id; excludes cancelled and split shipments</text>
+        <text x="42" y="114" fill="#6B7280" font-size="11">Reviewed quarterly · any change requires a new definition version</text>
+
+        {[
+          { x: 24, w: 150, k: 'SOURCE', t: 'WMS ship events', s: 'shipped_on, order_id' },
+          { x: 190, w: 150, k: 'TRANSFORM', t: 'Normalize & join', s: 'timezone, cancellations' },
+          { x: 356, w: 162, k: 'METRIC', t: 'on_time_delivery', s: 'version 3 · validated' },
+          { x: 534, w: 162, k: 'PUBLISH', t: 'Weekly ops pack', s: 'by plant, by line' },
+        ].map((b) => (
+          <g>
+            <rect x={b.x} y="160" width={b.w} height="82" rx="8" fill={b.k === 'METRIC' ? '#101B3D' : '#FFFFFF'} stroke={b.k === 'METRIC' ? '#101B3D' : '#D5DDF0'}/>
+            <text x={b.x + 14} y="182" fill={b.k === 'METRIC' ? '#8FB2FF' : '#7A88A6'} font-size="10" font-weight="700" letter-spacing="1.2">{b.k}</text>
+            <text x={b.x + 14} y="204" fill={b.k === 'METRIC' ? '#FFFFFF' : '#101B3D'} font-size="13" font-weight="700">{b.t}</text>
+            <text x={b.x + 14} y="224" fill={b.k === 'METRIC' ? '#9BB2E8' : '#6B7280'} font-size="11">{b.s}</text>
+          </g>
+        ))}
+        <path d="M174 201H186M340 201H352M518 201H530" stroke="#3568F5" stroke-width="1.6"/>
+        <circle cx="186" cy="201" r="2.6" fill="#3568F5"/><circle cx="352" cy="201" r="2.6" fill="#3568F5"/><circle cx="530" cy="201" r="2.6" fill="#3568F5"/>
+
+        <path d="M437 242V266" stroke="#7958E8" stroke-width="1.4" stroke-dasharray="3 4"/>
+        <rect x="190" y="270" width="506" height="46" rx="8" fill="#F0EDFE" stroke="#D5CAFA"/>
+        <text x="208" y="290" fill="#4D37A8" font-size="12" font-weight="700">AI summary cites this metric and links to the same record set</text>
+        <text x="208" y="306" fill="#6B7280" font-size="11">If the digest says “late shipments rose 6 points,” the reader can open the exact orders in two clicks.</text>
+      </g>
+    )}
+
+    {variant === 'integration' && (
+      <g>
+        <rect x="24" y="106" width="140" height="90" rx="9" fill="#101B3D"/>
+        <text x="40" y="136" fill="#FFFFFF" font-size="14" font-weight="700">Workflow</text>
+        <text x="40" y="156" fill="#9BB2E8" font-size="12">Order desk · ticket</text>
+        <text x="40" y="172" fill="#9BB2E8" font-size="12">CRM · finance</text>
+        <path d="M164 151H196" stroke="#3568F5" stroke-width="1.8"/>
+        <circle cx="200" cy="151" r="3.2" fill="#3568F5"/>
+
+        <rect x="204" y="106" width="150" height="90" rx="9" fill="#FFFFFF" stroke="#7958E8" stroke-width="1.4"/>
+        <text x="220" y="132" fill="#7A88A6" font-size="10.5" font-weight="700" letter-spacing="1.2">INTERNAL CONTRACT</text>
+        <text x="220" y="154" fill="#101B3D" font-size="13" font-weight="700">generate(record,</text>
+        <text x="220" y="170" fill="#101B3D" font-size="13" font-weight="700">context)</text>
+        <text x="220" y="187" fill="#6B7280" font-size="11">stable input &amp; output</text>
+        <path d="M354 151H388" stroke="#3568F5" stroke-width="1.8"/>
+        <circle cx="392" cy="151" r="3.2" fill="#3568F5"/>
+
+        <rect x="396" y="54" width="156" height="194" rx="10" fill="#3568F5"/>
+        <text x="412" y="82" fill="#FFFFFF" font-size="15" font-weight="700">AI gateway</text>
+        <text x="412" y="104" fill="#D9E5FF" font-size="12">Prompt versions</text>
+        <text x="412" y="126" fill="#D9E5FF" font-size="12">Model routing</text>
+        <text x="412" y="148" fill="#D9E5FF" font-size="12">Field redaction</text>
+        <text x="412" y="170" fill="#D9E5FF" font-size="12">Retry &amp; fallback</text>
+        <text x="412" y="192" fill="#D9E5FF" font-size="12">Cost &amp; latency log</text>
+        <rect x="412" y="210" width="124" height="24" rx="5" fill="#2454E0"/>
+        <text x="424" y="226" fill="#FFFFFF" font-size="11" font-weight="600">one place to change</text>
+
+        <path d="M552 151H588" stroke="#3568F5" stroke-width="1.6"/>
+        <path d="M588 92V212M588 92H600M588 152H600M588 212H600" stroke="#3568F5" stroke-width="1.6"/>
+        <rect x="600" y="74" width="96" height="36" rx="6" fill="#FFFFFF" stroke="#D5DDF0"/><text x="612" y="97" fill="#101B3D" font-size="12" font-weight="600">Provider A</text>
+        <rect x="600" y="134" width="96" height="36" rx="6" fill="#FFFFFF" stroke="#D5DDF0"/><text x="612" y="157" fill="#101B3D" font-size="12" font-weight="600">Provider B</text>
+        <rect x="600" y="194" width="96" height="36" rx="6" fill="#F0EDFE" stroke="#D5CAFA"/><text x="612" y="217" fill="#4D37A8" font-size="12" font-weight="600">Internal</text>
+
+        <rect x="204" y="262" width="492" height="48" rx="8" fill="#FFFFFF" stroke="#D5DDF0"/>
+        <text x="222" y="284" fill="#101B3D" font-size="12" font-weight="700">Provider down or slow? Return a clear fallback within the workflow’s timeout.</text>
+        <text x="222" y="300" fill="#6B7280" font-size="11">The workflow never learns which provider answered — or that it changed.</text>
+      </g>
+    )}
+  </svg>
+</div>
+
+<style>
+  .pattern { width: 100%; }
+  .pattern svg { display: block; width: 100%; height: auto; }
+</style>

@@ -1,0 +1,89 @@
+---
+import { footerColumns, SITE } from '../data/navigation';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="site-container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="/" class="brand" aria-label="VITARICHAI — Home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="36" height="36" rx="8" fill="#3568F5"/>
+              <path d="M10 11V25M10 18L18 11M10 18L18 25" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M18 11L26 18L18 25" stroke="#DCD3FF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="26" cy="18" r="2.4" fill="#FFFFFF"/>
+            </svg>
+          </span>
+          <span class="brand-word">VITA<span>RICH</span>AI</span>
+        </a>
+        <p class="footer-intro">VITARICHAI designs and builds AI inside real business workflows — document automation, cited knowledge tools, bounded agents, shared metrics, and the integration work that connects them to the systems teams already use.</p>
+        <p class="footer-statement">{SITE.brandStatement}</p>
+        <p class="footer-scenarios"><a href="/cases">Case studies are illustrative scenarios →</a></p>
+        <address class="footer-address">
+          <span>{SITE.address.street}</span>
+          <span>{SITE.address.city}</span>
+          <span>{SITE.address.country}</span>
+        </address>
+      </div>
+
+      <div class="footer-columns">
+        {footerColumns.map((col) => (
+          <div class="footer-col">
+            <h3>{col.title}</h3>
+            <ul>
+              {col.links.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-legal">
+        <span>© {year} {SITE.name}. All rights reserved.</span>
+        <span class="sep" aria-hidden="true">|</span>
+        <a href="/privacy">Privacy Policy</a>
+        <span class="sep" aria-hidden="true">|</span>
+        <a href="/terms">Terms of Use</a>
+      </div>
+      <div class="footer-contact">
+        <span>{SITE.domain}</span>
+        <span class="sep" aria-hidden="true">·</span>
+        <span title={SITE.phoneNote}>{SITE.demoPhone} (demo)</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer { background: #101B3D; color: #C2D0EE; padding-top: clamp(56px, 6vw, 88px); }
+  .footer-top { display: grid; grid-template-columns: 0.82fr 2.18fr; gap: clamp(40px, 5vw, 72px); padding-bottom: clamp(44px, 5vw, 68px); }
+  .brand-word { color: #FFFFFF; font-family: var(--font-display); font-size: 19px; font-weight: 800; letter-spacing: -0.02em; }
+  .brand-word span { color: #8BB1FF; }
+  .brand-mark { width: 36px; height: 36px; display: block; }
+  .brand-mark svg { width: 100%; height: 100%; }
+  .footer-brand .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; }
+  .footer-intro { margin: 22px 0 0; font-size: 14px; line-height: 1.75; max-width: 42ch; }
+  .footer-statement { margin: 20px 0 0; font-size: 13px; font-weight: 700; color: #FFFFFF; letter-spacing: 0.01em; }
+  .footer-scenarios { margin: 12px 0 0; font-size: 12.5px; }
+  .footer-scenarios a { color: #9BB8FF; text-decoration: none; border-bottom: 1px solid rgba(155, 184, 255, 0.35); padding-bottom: 1px; }
+  .footer-scenarios a:hover { color: #FFFFFF; }
+  .footer-address { margin-top: 20px; font-style: normal; font-size: 13px; line-height: 1.65; color: #96A9D4; display: flex; flex-direction: column; }
+  .footer-columns { display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px; }
+  .footer-col h3 { color: #FFFFFF; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin: 4px 0 18px; }
+  .footer-col ul { list-style: none; margin: 0; padding: 0; }
+  .footer-col li { margin-bottom: 11px; }
+  .footer-col a { color: #B5C5E8; font-size: 13.5px; text-decoration: none; transition: color 0.18s ease; }
+  .footer-col a:hover { color: #FFFFFF; }
+  .footer-bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding-block: 24px; border-top: 1px solid rgba(255,255,255,0.12); font-size: 12.5px; color: #8FA4D2; }
+  .footer-legal, .footer-contact { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .footer-bottom a { color: #B5C5E8; text-decoration: none; }
+  .footer-bottom a:hover { color: #FFFFFF; }
+  .sep { opacity: 0.4; }
+  @media (max-width: 1080px) {
+    .footer-top { grid-template-columns: 1fr; }
+    .footer-columns { grid-template-columns: repeat(2, 1fr); gap: 32px 28px; }
+  }
+  @media (max-width: 560px) { .footer-columns { grid-template-columns: 1fr; } }
+</style>

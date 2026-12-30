@@ -1,0 +1,55 @@
+---
+interface Props {
+  href: string;
+  variant?: 'primary' | 'secondary' | 'text' | 'light';
+  size?: 'sm' | 'md' | 'lg';
+  class?: string;
+  external?: boolean;
+}
+const { href, variant = 'primary', size = 'md', class: className = '', external = false } = Astro.props;
+---
+<a
+  href={href}
+  class:list={['btn', `btn-${variant}`, `btn-${size}`, className]}
+  target={external ? '_blank' : undefined}
+  rel={external ? 'noopener noreferrer' : undefined}
+>
+  <slot />
+  {variant === 'text' ? (
+    <svg class="btn-arrow" viewBox="0 0 18 18" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  ) : null}
+</a>
+
+<style is:global>
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    font-family: var(--font-body);
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 7px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn-sm { padding: 9px 16px; font-size: 13.5px; }
+  .btn-md { padding: 13px 22px; font-size: 15px; }
+  .btn-lg { padding: 15px 26px; font-size: 15.5px; }
+  .btn-primary { background: var(--color-blue); color: #FFFFFF; box-shadow: 0 6px 18px rgba(53, 104, 245, 0.22); }
+  .btn-primary:hover { background: var(--color-blue-dark); box-shadow: 0 10px 24px rgba(53, 104, 245, 0.30); }
+  .btn-secondary { background: #FFFFFF; color: var(--color-navy); border-color: #D5DDF0; }
+  .btn-secondary:hover { border-color: var(--color-blue); color: var(--color-blue); background: #FAFBFF; }
+  .btn-light { background: #FFFFFF; color: var(--color-navy); }
+  .btn-light:hover { background: #EDF2FF; }
+  .btn-text { padding: 0; border: 0; border-radius: 0; background: none; color: var(--color-blue); font-size: 14.5px; font-weight: 700; }
+  .btn-text:hover { color: var(--color-violet); }
+  .btn-arrow { transition: transform 0.2s ease; }
+  .btn-text:hover .btn-arrow { transform: translateX(4px); }
+  @media (max-width: 480px) {
+    .btn-full-mobile { width: 100%; }
+  }
+</style>

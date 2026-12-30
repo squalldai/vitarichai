@@ -1,0 +1,176 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Container from '../components/Container.astro';
+import Button from '../components/Button.astro';
+import PageHero from '../components/PageHero.astro';
+import Figure from '../components/Figure.astro';
+import IndustryVisual from '../components/illustrations/IndustryVisual.astro';
+import CTASection from '../components/CTASection.astro';
+import { industries } from '../data/industries';
+import { caseBySlug } from '../data/cases';
+---
+
+<BaseLayout
+  title="Industries"
+  description="How VITARICHAI adapts AI workflows to financial services, retail, healthcare, manufacturing, technology, and administrative operations — with the entry point, constraints, and boundary conditions for each sector."
+  canonical="/industries"
+>
+  <PageHero
+    eyebrow="Industries"
+    title="Same Five Capabilities. Six Different Operating Realities."
+    lead="A policy question in a professional services firm, a referral packet in a clinic, and an invoice in a shared services team are not the same problem — even if the underlying pattern looks similar. Each view below names the entry point, the workflows involved, and the boundary that matters most."
+    variant="navy"
+    breadcrumb={[{ label: 'Industries', href: '/industries' }]}
+    aside="Applications are described as potential opportunities. Suitability, scope, and governance are evaluated with each organization before implementation."
+  />
+
+  <!-- Industry index -->
+  <section class="industry-index-section">
+    <Container>
+      <nav class="industry-index" aria-label="Industry sections">
+        <span class="industry-index-label">Jump to</span>
+        {industries.map((ind, i) => <a href={`#${ind.id}`}><span>0{i + 1}</span>{ind.shortTitle}</a>)}
+      </nav>
+    </Container>
+  </section>
+
+  <!-- Industry sections -->
+  {industries.map((ind, i) => {
+    const scenario = caseBySlug[ind.caseSlug];
+    return (
+      <section id={ind.id} class:list={['industry-detail', { 'is-alt': i % 2 === 1 }]}>
+        <Container>
+          <div class="industry-detail-grid">
+            <div class="industry-visual-panel" data-reveal>
+              <Figure label={`Industry ${String(i + 1).padStart(2, '0')}`} caption={ind.figureCaption}>
+                <IndustryVisual variant={ind.visual} />
+              </Figure>
+              <dl class="industry-meta">
+                <div><dt>Entry point</dt><dd>{ind.entryPoint}</dd></div>
+                {scenario && (
+                  <div><dt>Worked scenario</dt><dd><a href={`/cases/${scenario.slug}`}>Scenario {scenario.number} · {scenario.sector} →</a></dd></div>
+                )}
+              </dl>
+            </div>
+            <div class="industry-content" data-reveal>
+              <span class="eyebrow">{ind.shortTitle}</span>
+              <h2>{ind.title}</h2>
+              <p class="industry-summary">{ind.summary}</p>
+              <p class="industry-context">{ind.context}</p>
+
+              <h3 class="list-head">Potential applications</h3>
+              <ol class="application-list">
+                {ind.applications.map((app, idx) => (
+                  <li class="application-item">
+                    <span class="application-num">{String(idx + 1).padStart(2, '0')}</span>
+                    <div>
+                      <strong>{app.title}</strong>
+                      <span>{app.detail}</span>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+
+              <div class="industry-note">
+                <strong>Boundary that matters most</strong>
+                <p>{ind.consideration}</p>
+              </div>
+
+              {scenario && (
+                <a href={`/cases/${scenario.slug}`} class="industry-case">
+                  <span class="industry-case-tag">Illustrative scenario</span>
+                  <span class="industry-case-title">{scenario.title}</span>
+                  <span class="industry-case-go" aria-hidden="true">→</span>
+                </a>
+              )}
+            </div>
+          </div>
+        </Container>
+      </section>
+    );
+  })}
+
+  <section class="cross-industry section-space-sm">
+    <Container>
+      <div class="cross-grid">
+        <div data-reveal>
+          <span class="eyebrow">Cross-Industry Foundation</span>
+          <h2>One Practical Approach, Adapted to Your Context.</h2>
+        </div>
+        <div data-reveal>
+          <p>Across every sector, the same fundamentals decide whether AI delivers value: a clearly defined business objective, connected and governed data, integration with existing systems, and explicit human accountability for consequential decisions. What changes by industry is which of those is the binding constraint.</p>
+          <div class="cross-links">
+            <Button href="/solutions" variant="text">Explore our solutions</Button>
+            <Button href="/services" variant="text">View technology services</Button>
+            <Button href="/cases" variant="text">Read the scenarios</Button>
+          </div>
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <CTASection
+    eyebrow="Industry Discussion"
+    title="Explore What Fits Your Operating Environment."
+    text="Tell us about your sector, the systems you run, and the workflow that keeps slipping. We will help identify a practical entry point — and the constraints that should shape it."
+  />
+</BaseLayout>
+
+<style>
+  .industry-index-section { background: #F8FAFF; border-bottom: 1px solid var(--color-line); padding-block: 18px; }
+  .industry-index { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; }
+  .industry-index-label { font-size: 10.5px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #8B97B0; }
+  .industry-index a { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 600; color: var(--color-ink); text-decoration: none; border-bottom: 1px solid transparent; }
+  .industry-index a:hover { color: var(--color-blue); border-bottom-color: var(--color-blue); }
+  .industry-index a span { font-size: 10.5px; font-weight: 800; color: var(--color-blue); }
+
+  .industry-detail { padding-block: clamp(52px, 6vw, 92px); scroll-margin-top: calc(var(--header-height) + 14px); border-bottom: 1px solid var(--color-line); }
+  .industry-detail.is-alt { background: #F8FAFF; }
+  .industry-detail-grid { display: grid; grid-template-columns: 0.88fr 1.12fr; gap: clamp(32px, 5vw, 72px); align-items: start; }
+  .is-alt .industry-visual-panel { order: 2; }
+  .industry-visual-panel { position: sticky; top: calc(var(--header-height) + 24px); min-width: 0; }
+  .industry-meta { margin: 20px 0 0; border-top: 1px solid var(--color-navy); }
+  .industry-meta div { display: grid; grid-template-columns: 118px 1fr; gap: 14px; padding: 11px 0; border-bottom: 1px solid var(--color-line); align-items: baseline; }
+  .industry-meta dt { font-size: 10.5px; font-weight: 800; letter-spacing: 0.09em; text-transform: uppercase; color: #7A88A6; }
+  .industry-meta dd { margin: 0; font-size: 13px; line-height: 1.6; color: var(--color-ink); }
+  .industry-meta a { color: var(--color-blue); font-weight: 600; text-decoration: none; }
+  .industry-meta a:hover { text-decoration: underline; }
+
+  .industry-content { min-width: 0; }
+  h2 { font-size: clamp(27px, 3vw, 38px); margin: 14px 0 0; }
+  .industry-summary { font-size: 17px; font-weight: 600; color: var(--color-navy); line-height: 1.58; margin: 16px 0 0; max-width: 56ch; }
+  .industry-context { font-size: 15px; color: var(--color-muted); line-height: 1.8; margin: 14px 0 0; max-width: 68ch; }
+  .list-head { font-family: var(--font-body); font-size: 11.5px; font-weight: 800; letter-spacing: 0.11em; text-transform: uppercase; color: #7A88A6; margin: 30px 0 0; padding-bottom: 10px; border-bottom: 1px solid var(--color-line); }
+  .application-list { list-style: none; margin: 0; padding: 0; }
+  .application-item { display: grid; grid-template-columns: 32px 1fr; gap: 12px; padding: 13px 0; border-bottom: 1px solid var(--color-line); align-items: baseline; }
+  .application-num { font-family: var(--font-display); font-size: 11px; font-weight: 800; letter-spacing: 0.06em; color: var(--color-blue); }
+  .application-item strong { display: block; font-size: 14.5px; color: var(--color-navy); margin-bottom: 3px; }
+  .application-item div span { display: block; font-size: 13.5px; color: var(--color-muted); line-height: 1.62; }
+
+  .industry-note { margin-top: 24px; padding: 18px 20px; background: #EEF2FD; border-left: 3px solid var(--color-blue); border-radius: 0 8px 8px 0; }
+  .is-alt .industry-note { background: #FFFFFF; }
+  .industry-note strong { font-size: 10.5px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-blue); }
+  .industry-note p { margin: 7px 0 0; font-size: 13.5px; color: var(--color-ink); line-height: 1.68; }
+
+  .industry-case { display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center; margin-top: 22px; padding: 15px 18px; background: #FFFFFF; border: 1px dashed #B9C6DE; border-radius: 10px; text-decoration: none; transition: border-color 0.18s, background 0.18s; }
+  .industry-case:hover { border-color: var(--color-blue); background: #FBFCFE; }
+  .industry-case-tag { font-size: 10px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-violet); white-space: nowrap; }
+  .industry-case-title { font-family: var(--font-display); font-size: 14.5px; font-weight: 800; color: var(--color-navy); line-height: 1.35; }
+  .industry-case-go { color: var(--color-blue); font-weight: 800; transition: transform 0.2s; }
+  .industry-case:hover .industry-case-go { transform: translateX(4px); }
+
+  .cross-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+  .cross-grid h2 { font-size: clamp(26px, 2.8vw, 36px); }
+  .cross-grid p { font-size: 15px; color: var(--color-muted); line-height: 1.8; margin: 0; }
+  .cross-links { display: flex; flex-wrap: wrap; gap: 14px 28px; margin-top: 18px; }
+
+  @media (max-width: 900px) {
+    .industry-detail-grid, .cross-grid { grid-template-columns: 1fr; }
+    .industry-visual-panel, .is-alt .industry-visual-panel { position: static; order: 0; }
+  }
+  @media (max-width: 560px) {
+    .industry-meta div { grid-template-columns: 1fr; gap: 3px; }
+    .industry-case { grid-template-columns: 1fr auto; }
+    .industry-case-tag { grid-column: 1 / -1; }
+  }
+</style>

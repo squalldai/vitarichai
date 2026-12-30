@@ -1,0 +1,56 @@
+---
+interface Props {
+  caption?: string;
+  label?: string;
+  tone?: 'paper' | 'dark' | 'plain';
+  class?: string;
+}
+const { caption, label, tone = 'paper', class: className = '' } = Astro.props;
+---
+<figure class:list={['fig', `fig--${tone}`, className]}>
+  <div class="fig-frame"><slot /></div>
+  {caption && (
+    <figcaption>
+      {label && <span class="fig-label">{label}</span>}
+      <span class="fig-text">{caption}</span>
+    </figcaption>
+  )}
+</figure>
+
+<style>
+  .fig { margin: 0; }
+  .fig-frame {
+    border: 1px solid var(--color-line);
+    border-radius: 12px;
+    overflow: hidden;
+    background: #F5F7FC;
+  }
+  .fig-frame :global(svg) { display: block; width: 100%; height: auto; }
+  .fig figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 12px;
+    margin-top: 12px;
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--color-muted);
+  }
+  .fig-label {
+    flex-shrink: 0;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-blue);
+  }
+  .fig-text { max-width: 68ch; }
+  .fig--plain .fig-frame { border: 0; background: transparent; border-radius: 0; }
+  .fig--dark .fig-frame { border-color: rgba(255, 255, 255, 0.14); background: #0C1530; }
+  .fig--dark figcaption { color: #9FB2DE; }
+  .fig--dark .fig-label { color: #8FB2FF; }
+  @media (max-width: 560px) {
+    .fig figcaption { font-size: 12.5px; }
+    .fig-frame :global(svg .minor) { display: none; }
+  }
+</style>

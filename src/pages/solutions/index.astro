@@ -1,0 +1,319 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Container from '../../components/Container.astro';
+import PageHero from '../../components/PageHero.astro';
+import Button from '../../components/Button.astro';
+import Figure from '../../components/Figure.astro';
+import EditorialFigure from '../../components/illustrations/EditorialFigure.astro';
+import SolutionPlate from '../../components/illustrations/SolutionPlate.astro';
+import SolutionPattern from '../../components/illustrations/SolutionPattern.astro';
+import FAQAccordion from '../../components/FAQAccordion.astro';
+import CTASection from '../../components/CTASection.astro';
+import { solutions } from '../../data/solutions';
+import { caseBySolution } from '../../data/cases';
+
+const mapping = [
+  { challenge: 'Invoices, claims, and onboarding packets arrive as PDFs and get keyed by hand', solution: 'AI Workflow Automation', href: '/solutions/ai-automation' },
+  { challenge: 'Policies and procedures live in six places, and nobody trusts search', solution: 'Generative AI Applications', href: '/solutions/generative-ai' },
+  { challenge: 'Service teams open four tabs to prepare one ticket, then hand it off blind', solution: 'AI Agent Solutions', href: '/solutions/ai-agents' },
+  { challenge: 'Each site defines “on-time” differently; the weekly report takes a day to build', solution: 'Data Intelligence', href: '/solutions/data-intelligence' },
+  { challenge: 'AI pilots sit beside the workflow and depend on copy-paste between tools', solution: 'Enterprise AI Integration', href: '/solutions/enterprise-integration' },
+];
+
+const method = [
+  { step: 'Discover', text: 'Sit with the team, collect recent examples, and baseline volume, cycle time, and rework.', output: 'One-page brief with a named owner' },
+  { step: 'Design', text: 'Draw the boundary first: what stays manual, which systems are read or written, where approval sits.', output: 'Solution sketch and test plan' },
+  { step: 'Implement', text: 'Build one workflow at a time against real cases, with a rollback path for every write.', output: 'Working increment and runbook' },
+  { step: 'Optimize', text: 'Review touchless rate, exception reasons, and corrections monthly; widen only what holds.', output: 'Review cadence and next backlog' },
+];
+
+const faqs = [
+  { question: 'Do we need to adopt all five solution areas at once?', answer: 'No. Each area can be scoped on its own, and most first engagements use one or two. A knowledge assistant usually needs integration and data work underneath it; an agent is only as good as the workflow it hands off to. We sequence the dependencies rather than selling the whole stack.' },
+  { question: 'How is scope and delivery commitment determined?', answer: 'Scope, timeline, and commitments are written after a working session and a look at your actual records, systems, and access rules. We do not quote outcomes before seeing the operating context. If a narrower first step would answer the important question faster, we will say so.' },
+  { question: 'Can AI be integrated with existing enterprise software?', answer: 'Yes — that is usually where the value sits. We work through APIs, webhooks, and, where no API exists, read-only views or thin adapters. The integration contract stays narrow, so AI features appear inside the CRM, ERP, service desk, or console your team already has open.' },
+  { question: 'How are data privacy and human oversight handled?', answer: 'Permissions are evaluated where the data is fetched, not just at login. Approved sources are dated and owned. Every write action needs either a signed-off rule or a named approver, and every decision is logged with its inputs. Consequential actions stay in the systems where approval already lives.' },
+  { question: 'Does VITARICHAI own a proprietary AI model?', answer: 'No. We are deliberately model-agnostic. Workflows call an internal contract, and a gateway handles provider choice, prompt versions, fallback, and cost logging. That keeps your process independent of any single vendor’s pricing or roadmap.' },
+];
+---
+
+<BaseLayout
+  title="AI Solutions"
+  description="Five practical AI capabilities: workflow automation, generative AI applications, AI agents, data intelligence, and enterprise AI integration. Each starts from a process your business already runs."
+  canonical="/solutions"
+>
+  <PageHero
+    eyebrow="AI Solutions"
+    title="Five Capabilities. One Operating Stack."
+    lead="Each solution area starts with a process your business already runs — not with a model looking for a use case. They can be bought separately, but they are designed to sit together: the top layer touches your teams, the bottom two layers keep it grounded and connected."
+    variant="navy"
+    breadcrumb={[{ label: 'Solutions', href: '/solutions' }]}
+    aside="Not sure which one fits? Start with the challenge mapping further down, or with one of the six illustrative scenarios."
+  />
+
+  <!-- 1 · Portfolio overview -->
+  <section class="overview section-space">
+    <Container>
+      <div class="overview-grid">
+        <div class="overview-copy" data-reveal>
+          <span class="eyebrow">The Portfolio</span>
+          <h2>From Isolated AI Experiments to a Working Stack.</h2>
+          <p class="lede">Most companies do not have an AI access problem. They have an operating problem: requests arrive by email, context is spread over three systems, and the report nobody trusts is rebuilt by hand every Friday.</p>
+          <p>The five areas below map to the layers of that problem. Workflow automation, generative AI, and agents are what your teams touch day to day. Data intelligence and enterprise integration are the layers underneath that make the top three dependable.</p>
+          <p>Read the diagram bottom-up: the business workflow is the system of record, the metric layer and integration contracts supply context, and the three application patterns sit on top. When a project stalls, the cause is almost always in a lower layer.</p>
+          <div class="overview-links">
+            <Button href="#capabilities" variant="text">Jump to the five capabilities</Button>
+            <Button href="/cases" variant="text">See them in six scenarios</Button>
+          </div>
+        </div>
+        <div class="overview-figure" data-reveal>
+          <Figure label="Fig. 01" caption="The portfolio as one stack. Teams touch the top three layers; the business workflow, data layer, and integration contracts underneath decide whether those layers hold up.">
+            <EditorialFigure variant="capability-map" />
+          </Figure>
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <!-- 2 · The five capabilities -->
+  <section id="capabilities" class="capabilities section-space">
+    <Container>
+      <div class="cap-head" data-reveal>
+        <div>
+          <span class="eyebrow">The Five Capabilities</span>
+          <h2>What Each One Does — and Where It Starts.</h2>
+        </div>
+        <p>Each capability is described on its own page with the design pattern, the trade-offs, and a worked scenario. Here is the short version.</p>
+      </div>
+
+      <div class="cap-list">
+        {solutions.map((solution, i) => {
+          const scenario = caseBySolution[solution.slug];
+          return (
+            <article class:list={['cap-block', { 'is-reversed': i % 2 === 1 }]} style={`--accent:${solution.accent}`} data-reveal>
+              <div class="cap-art">
+                <Figure label={`Fig. ${String(i + 2).padStart(2, '0')}`} caption={solution.figureCaption}>
+                  <SolutionPlate variant={solution.diagram} />
+                </Figure>
+              </div>
+              <div class="cap-body">
+                <div class="cap-kicker">
+                  <span class="cap-index">{String(i + 1).padStart(2, '0')}</span>
+                  <span class="cap-cat">{solution.category}</span>
+                </div>
+                <h3>{solution.title}</h3>
+                <p class="cap-summary">{solution.summary}</p>
+
+                <dl class="cap-facts">
+                  <div>
+                    <dt>Where it fits</dt>
+                    <dd>{solution.application}</dd>
+                  </div>
+                  <div>
+                    <dt>Typical first scope</dt>
+                    <dd>{solution.useCases[0].title} — {solution.useCases[0].detail}</dd>
+                  </div>
+                  <div>
+                    <dt>Design watch-out</dt>
+                    <dd>{solution.considerations[0]}</dd>
+                  </div>
+                </dl>
+
+                <div class="cap-links">
+                  <a href={`/solutions/${solution.slug}`} class="text-link">Explore {solution.shortTitle.toLowerCase()} <span aria-hidden="true">→</span></a>
+                  {scenario && (
+                    <a href={`/cases/${scenario.slug}`} class="cap-scenario">Illustrative scenario: {scenario.title.toLowerCase()} <span aria-hidden="true">→</span></a>
+                  )}
+                </div>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </Container>
+  </section>
+
+  <!-- 3 · Challenge mapping -->
+  <section class="mapping-section section-space-sm">
+    <Container>
+      <div class="mapping-grid">
+        <div class="mapping-intro" data-reveal>
+          <span class="eyebrow">Challenge Mapping</span>
+          <h2>Start From the Friction, Not the Technology.</h2>
+          <p>If one of these descriptions sounds like your last operations meeting, the row points to the capability that usually fits. It is a starting point for a conversation, not a diagnosis.</p>
+        </div>
+        <div class="mapping-table" data-reveal>
+          <div class="mapping-head"><span>What it sounds like</span><span>Capability that fits</span></div>
+          {mapping.map((row) => (
+            <a href={row.href} class="mapping-row">
+              <span>{row.challenge}</span>
+              <span class="mapping-solution">{row.solution} <span aria-hidden="true">→</span></span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <!-- 4 · Methodology -->
+  <section class="method-section section-space-sm">
+    <Container>
+      <div class="method-head" data-reveal>
+        <div>
+          <span class="eyebrow">How an Engagement Runs</span>
+          <h2>Four Stages. Four Written Artifacts.</h2>
+        </div>
+        <div class="method-side">
+          <p>The same sequence applies to every capability. Each stage ends with something the people who do the work can read, challenge, and keep.</p>
+          <Button href="/services#methodology" variant="text">See the full delivery methodology</Button>
+        </div>
+      </div>
+      <ol class="method-track">
+        {method.map((m, i) => (
+          <li class="method-step" data-reveal>
+            <div class="method-top">
+              <span class="method-num">0{i + 1}</span>
+              <span class="method-artifact">{m.output}</span>
+            </div>
+            <h3>{m.step}</h3>
+            <p>{m.text}</p>
+          </li>
+        ))}
+      </ol>
+    </Container>
+  </section>
+
+  <!-- 5 · Integration overview -->
+  <section class="integration-section section-space">
+    <Container>
+      <div class="integration-grid">
+        <div class="integration-figure" data-reveal>
+          <Figure label="Fig. 07" caption="One internal contract in front of every provider. Workflows never call a model directly, so providers, prompts, and fallbacks can change without a rewrite.">
+            <SolutionPattern variant="integration" />
+          </Figure>
+        </div>
+        <div class="integration-copy" data-reveal>
+          <span class="eyebrow">The Layer Underneath</span>
+          <h2>Designed to Work Inside Your Existing Environment.</h2>
+          <p>AI features create value when they connect cleanly with the applications, identity systems, and data sources you already run. That means a narrow contract per integration, scoped credentials, permissions checked where data is fetched, and visible failure states.</p>
+          <p>It also means not betting the workflow on one model vendor. A thin gateway between business logic and AI providers handles routing, prompt versions, redaction, fallback, and cost logging in one place.</p>
+          <ul class="integration-points">
+            <li>Read, prepare, then write — with an approval before anything consequential</li>
+            <li>Existing identity and permissions extended, not duplicated</li>
+            <li>Timeouts, fallbacks, and a kill switch designed before launch</li>
+          </ul>
+          <div class="integration-links">
+            <Button href="/solutions/enterprise-integration" variant="text">Explore Enterprise AI Integration</Button>
+            <Button href="/services#integration" variant="text">API &amp; integration services</Button>
+          </div>
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <!-- 6 · FAQ -->
+  <section class="faq-wrap section-space-sm">
+    <Container>
+      <FAQAccordion items={faqs} title="Questions We Hear Before Scoping" />
+    </Container>
+  </section>
+
+  <CTASection
+    eyebrow="Solution Discussion"
+    title="Not Sure Which Capability Fits?"
+    text="Describe the process that is causing friction — volume, systems, where it stalls. We will tell you which capability applies, and just as often, which one does not."
+  />
+</BaseLayout>
+
+<style>
+  /* 1 · Overview */
+  .overview { background: #FFFFFF; }
+  .overview-grid { display: grid; grid-template-columns: 0.96fr 1.04fr; gap: clamp(32px, 5vw, 72px); align-items: center; }
+  .overview-copy h2 { font-size: clamp(29px, 3.2vw, 42px); margin: 14px 0 18px; }
+  .overview-copy p { font-size: 15.5px; line-height: 1.8; color: var(--color-muted); margin: 0 0 15px; max-width: 60ch; }
+  .overview-copy .lede { color: var(--color-ink); font-size: 16.5px; line-height: 1.74; }
+  .overview-links { display: flex; flex-wrap: wrap; gap: 12px 28px; margin-top: 18px; }
+  .overview-figure { min-width: 0; }
+
+  /* 2 · Capabilities */
+  .capabilities { background: #F8FAFF; border-block: 1px solid var(--color-line); }
+  .cap-head { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 32px; align-items: end; margin-bottom: 12px; }
+  .cap-head h2 { font-size: clamp(28px, 3vw, 40px); margin: 14px 0 0; }
+  .cap-head > p { margin: 0; font-size: 14.5px; line-height: 1.72; color: var(--color-muted); }
+  .cap-block { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: clamp(28px, 4.5vw, 64px); align-items: center; padding-block: clamp(32px, 3.8vw, 52px); border-top: 1px solid var(--color-line); }
+  .cap-block:first-child { border-top: 0; }
+  .cap-block.is-reversed { grid-template-columns: 1.05fr 0.95fr; }
+  .cap-block.is-reversed .cap-art { order: 2; }
+  .cap-art { min-width: 0; }
+  .cap-kicker { display: flex; align-items: center; gap: 14px; }
+  .cap-index { font-family: var(--font-display); font-size: 12px; font-weight: 800; letter-spacing: 0.1em; color: #8B97B0; }
+  .cap-cat { font-size: 10.5px; font-weight: 700; letter-spacing: 0.11em; text-transform: uppercase; color: var(--accent); }
+  .cap-body h3 { font-size: clamp(23px, 2.4vw, 31px); margin: 10px 0 12px; }
+  .cap-summary { font-size: 15px; line-height: 1.75; color: var(--color-muted); margin: 0; max-width: 52ch; }
+  .cap-facts { margin: 20px 0 0; border-top: 1px solid var(--color-line); }
+  .cap-facts div { display: grid; grid-template-columns: 138px 1fr; gap: 16px; padding: 11px 0; border-bottom: 1px solid var(--color-line); }
+  .cap-facts dt { font-size: 10.5px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #7A88A6; padding-top: 2px; }
+  .cap-facts dd { margin: 0; font-size: 13.5px; line-height: 1.62; color: var(--color-ink); }
+  .cap-links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 26px; margin-top: 20px; }
+  .cap-scenario { font-size: 12.5px; font-weight: 600; color: var(--color-muted); text-decoration: none; border-bottom: 1px dashed #B9C4D8; padding-bottom: 1px; }
+  .cap-scenario:hover { color: var(--color-blue); border-bottom-color: var(--color-blue); }
+
+  /* 3 · Mapping */
+  .mapping-section { background: #FFFFFF; }
+  .mapping-grid { display: grid; grid-template-columns: 0.78fr 1.22fr; gap: clamp(28px, 4.5vw, 64px); align-items: start; }
+  .mapping-intro h2 { font-size: clamp(26px, 2.8vw, 36px); margin: 14px 0 14px; }
+  .mapping-intro p { margin: 0; font-size: 15px; line-height: 1.75; color: var(--color-muted); max-width: 44ch; }
+  .mapping-table { border-top: 1px solid var(--color-navy); }
+  .mapping-head, .mapping-row { display: grid; grid-template-columns: 1.35fr 0.65fr; gap: 24px; padding: 15px 4px; align-items: baseline; }
+  .mapping-head { font-size: 10.5px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #7A88A6; border-bottom: 1px solid var(--color-line); }
+  .mapping-row { border-bottom: 1px solid var(--color-line); text-decoration: none; font-size: 14px; color: var(--color-ink); line-height: 1.55; transition: background 0.18s, padding 0.18s; }
+  .mapping-row:hover { background: #F7F9FF; padding-inline: 10px 4px; }
+  .mapping-solution { font-weight: 700; color: var(--color-blue); font-size: 13.5px; }
+  .mapping-solution span { display: inline-block; transition: transform 0.2s; }
+  .mapping-row:hover .mapping-solution span { transform: translateX(4px); }
+
+  /* 4 · Method */
+  .method-section { background: #F8FAFF; border-block: 1px solid var(--color-line); }
+  .method-head { display: grid; grid-template-columns: 1fr 0.95fr; gap: 32px; align-items: end; }
+  .method-head h2 { font-size: clamp(27px, 2.9vw, 38px); margin: 14px 0 0; }
+  .method-side p { margin: 0 0 12px; font-size: 14.5px; line-height: 1.72; color: var(--color-muted); max-width: 52ch; }
+  .method-track { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border-top: 1px solid var(--color-line); }
+  .method-step { padding: 20px 24px 4px 0; border-right: 1px solid var(--color-line); margin-right: 24px; }
+  .method-step:last-child { border-right: 0; margin-right: 0; padding-right: 0; }
+  .method-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .method-num { font-family: var(--font-display); font-size: 12px; font-weight: 800; letter-spacing: 0.09em; color: var(--color-blue); }
+  .method-artifact { font-size: 10.5px; font-weight: 700; color: #7A88A6; text-align: right; line-height: 1.4; }
+  .method-step h3 { font-size: 19px; margin: 14px 0 8px; }
+  .method-step p { margin: 0; font-size: 13.5px; line-height: 1.68; color: var(--color-muted); }
+
+  /* 5 · Integration */
+  .integration-section { background: #FFFFFF; }
+  .integration-grid { display: grid; grid-template-columns: 1.04fr 0.96fr; gap: clamp(32px, 5vw, 72px); align-items: center; }
+  .integration-figure { min-width: 0; }
+  .integration-copy h2 { font-size: clamp(28px, 3vw, 39px); margin: 14px 0 16px; }
+  .integration-copy p { font-size: 15px; line-height: 1.78; color: var(--color-muted); margin: 0 0 14px; max-width: 56ch; }
+  .integration-points { list-style: none; margin: 20px 0 0; padding: 0; }
+  .integration-points li { position: relative; padding: 10px 0 10px 22px; border-top: 1px solid var(--color-line); font-size: 14px; line-height: 1.6; color: var(--color-ink); }
+  .integration-points li::before { content: ""; position: absolute; left: 0; top: 18px; width: 8px; height: 8px; border-radius: 2px; background: linear-gradient(135deg, var(--color-blue), var(--color-violet)); }
+  .integration-links { display: flex; flex-wrap: wrap; gap: 12px 26px; margin-top: 20px; }
+  .faq-wrap { background: #F8FAFF; border-top: 1px solid var(--color-line); }
+
+  @media (max-width: 1024px) {
+    .overview-grid, .mapping-grid, .integration-grid { grid-template-columns: 1fr; }
+    .method-track { grid-template-columns: repeat(2, 1fr); gap: 28px 0; }
+    .method-step:nth-child(2) { border-right: 0; margin-right: 0; padding-right: 0; }
+  }
+  @media (max-width: 960px) {
+    .cap-head, .method-head { grid-template-columns: 1fr; }
+    .cap-block, .cap-block.is-reversed { grid-template-columns: 1fr; }
+    .cap-block.is-reversed .cap-art { order: 0; }
+    .cap-art { max-width: 680px; }
+  }
+  @media (max-width: 640px) {
+    .method-track { grid-template-columns: 1fr; }
+    .method-step { border-right: 0; margin-right: 0; padding-right: 0; border-bottom: 1px solid var(--color-line); padding-bottom: 20px; }
+    .method-step:last-child { border-bottom: 0; }
+    .mapping-head { display: none; }
+    .mapping-row { grid-template-columns: 1fr; gap: 4px; padding: 14px 0; }
+    .cap-facts div { grid-template-columns: 1fr; gap: 3px; }
+  }
+</style>

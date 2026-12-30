@@ -1,0 +1,11 @@
+---
+interface Props {
+  class?: string;
+  as?: 'div' | 'section' | 'article';
+  id?: string;
+}
+const { class: className = '', as: Tag = 'div', id } = Astro.props;
+---
+<Tag id={id} class:list={['site-container', className]}>
+  <slot />
+</Tag>

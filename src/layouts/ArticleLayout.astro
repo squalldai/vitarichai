@@ -1,0 +1,130 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Container from '../components/Container.astro';
+import Button from '../components/Button.astro';
+import CTASection from '../components/CTASection.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import ArticleArt from '../components/illustrations/ArticleArt.astro';
+
+interface Props {
+  slug: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  category: string;
+  pubDate: Date;
+  readingTime: string;
+  related: {
+    slug: string;
+    title: string;
+    subtitle: string;
+    category: string;
+    pubDate: Date;
+    readingTime: string;
+    description: string;
+  }[];
+}
+const { slug, title, subtitle, description, category, pubDate, readingTime, related } = Astro.props;
+const dateStr = pubDate.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+---
+<BaseLayout title={title} description={description} canonical={Astro.url.pathname} ogType="article" publishedTime={pubDate.toISOString().slice(0, 10)}>
+  <section class="article-hero">
+    <div class="article-hero-bg" aria-hidden="true"></div>
+    <Container>
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a><span aria-hidden="true">/</span>
+        <a href="/insights">Insights</a><span aria-hidden="true">/</span>
+        <span>{category}</span>
+      </nav>
+      <div class="article-hero-grid">
+        <div class="article-hero-copy">
+          <span class="eyebrow eyebrow--light">{category}</span>
+          <h1>{title}</h1>
+          <p class="article-subtitle">{subtitle}</p>
+          <div class="article-meta">
+            <span>Published {dateStr}</span>
+            <span aria-hidden="true">·</span>
+            <span>{readingTime}</span>
+          </div>
+        </div>
+        <div class="hero-art">
+          <ArticleArt slug={slug} />
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <article class="article-main section-space">
+    <Container>
+      <div class="article-layout">
+        <aside class="article-aside" aria-label="Article navigation">
+          <div class="aside-box">
+            <span class="aside-label">In this article</span>
+            <div class="aside-toc"><slot name="toc" /></div>
+          </div>
+          <div class="aside-box aside-share">
+            <span class="aside-label">Explore more</span>
+            <a href="/insights">All insights →</a>
+            <a href="/solutions">AI solutions →</a>
+            <a href="/contact">Contact our team →</a>
+          </div>
+        </aside>
+        <div class="article-prose">
+          <slot />
+          <div class="article-end">
+            <p>Interested in discussing how these ideas apply to your organization?</p>
+            <Button href="/contact" variant="primary">Talk to Our Team</Button>
+          </div>
+        </div>
+      </div>
+    </Container>
+  </article>
+
+  <section class="related-section section-space-sm">
+    <Container>
+      <div class="related-head"><span class="eyebrow">Continue Reading</span><h2>Related Articles</h2></div>
+      <div class="related-grid">
+        {related.map((a) => <ArticleCard article={a} />)}
+      </div>
+    </Container>
+  </section>
+
+  <CTASection eyebrow="Next Step" title="Turn Ideas Into Practical Action." text="Start a conversation about your workflows, data, and technology goals." />
+</BaseLayout>
+
+<style>
+  .article-hero { position: relative; background: linear-gradient(125deg, #101B3D, #1B2D66 70%, #2B286C); padding-block: clamp(40px, 5vw, 72px) clamp(44px, 5vw, 72px); color: #FFFFFF; overflow: hidden; }
+  .article-hero-bg { position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px); background-size: 40px 40px; pointer-events: none; }
+  .article-hero :global(.site-container) { position: relative; }
+  .breadcrumb { display: flex; flex-wrap: wrap; gap: 8px; font-size: 12.5px; color: #9FB2DE; margin-bottom: 28px; }
+  .breadcrumb a { color: #9FB2DE; text-decoration: none; }
+  .breadcrumb a:hover { color: #FFFFFF; }
+  .article-hero-grid { display: grid; grid-template-columns: 1.08fr 0.92fr; gap: clamp(28px, 4.5vw, 64px); align-items: center; }
+  h1 { color: #FFFFFF; font-size: clamp(31px, 3.7vw, 50px); margin: 14px 0 0; max-width: 20ch; }
+  .article-subtitle { font-size: clamp(16px, 1.3vw, 19px); color: #C2D0EE; margin: 16px 0 0; max-width: 58ch; line-height: 1.65; }
+  .article-meta { display: flex; flex-wrap: wrap; gap: 10px; font-size: 13px; color: #9FB2DE; margin-top: 22px; }
+  .hero-art { min-width: 0; border-radius: 14px; overflow: hidden; border: 1px solid rgba(255,255,255,0.14); background: #0C1530; }
+  .hero-art :global(svg) { display: block; width: 100%; height: auto; }
+  .article-layout { display: grid; grid-template-columns: 230px 1fr; gap: clamp(32px, 5vw, 80px); align-items: start; }
+  .article-aside { position: sticky; top: calc(var(--header-height) + 24px); }
+  .aside-box { padding: 18px 0; border-top: 1px solid var(--color-line); }
+  .aside-label { display: block; font-size: 11px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-muted); margin-bottom: 12px; }
+  .aside-toc :global(a) { display: block; padding: 6px 0; font-size: 13px; color: var(--color-ink); text-decoration: none; line-height: 1.45; }
+  .aside-toc :global(a:hover) { color: var(--color-blue); }
+  .aside-share :global(a) { display: block; padding: 6px 0; font-size: 13px; font-weight: 600; color: var(--color-blue); text-decoration: none; }
+  .article-prose { max-width: 76ch; }
+  .article-prose :global(h2) { font-size: clamp(24px, 2.4vw, 30px); margin: 44px 0 14px; scroll-margin-top: 110px; }
+  .article-prose :global(h3) { font-size: 19px; margin: 28px 0 10px; }
+  .article-prose :global(p), .article-prose :global(li) { font-size: 16px; line-height: 1.85; color: var(--color-ink); }
+  .article-prose :global(p) { margin: 0 0 18px; }
+  .article-prose :global(ul) { margin: 0 0 20px; padding-left: 22px; }
+  .article-prose :global(li) { margin-bottom: 10px; }
+  .article-prose :global(li::marker) { color: var(--color-blue); }
+  .article-prose :global(strong) { color: var(--color-navy); }
+  .article-end { margin-top: 52px; padding: 28px 30px; background: #F5F7FC; border: 1px solid var(--color-line); border-radius: 10px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+  .article-end p { margin: 0; font-size: 15.5px; font-weight: 600; color: var(--color-navy); }
+  .related-section { background: #F8FAFF; border-top: 1px solid var(--color-line); }
+  .related-head h2 { font-size: clamp(25px, 2.6vw, 32px); margin: 12px 0 28px; }
+  .related-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  @media (max-width: 1024px) { .article-hero-grid { grid-template-columns: 1fr; } .hero-art { max-width: 620px; } .article-layout { grid-template-columns: 1fr; } .article-aside { position: static; } .related-grid { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,144 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Container from '../../components/Container.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import PageHero from '../../components/PageHero.astro';
+import CTASection from '../../components/CTASection.astro';
+import { getCollection } from 'astro:content';
+
+const entries = (await getCollection('insights'))
+  .filter((a) => !a.data.draft)
+  .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
+
+const articles = entries.map((a) => ({ slug: a.id, ...a.data }));
+const categories = ['All', ...Array.from(new Set(articles.map((a) => a.category))).sort()];
+const featured = articles[0];
+const rest = articles.slice(1);
+---
+<BaseLayout
+  title="Insights"
+  description="Perspectives on enterprise AI, intelligent automation, AI agents, generative AI, data readiness, and practical adoption strategy from VITARICHAI."
+  canonical="/insights"
+>
+  <PageHero
+    eyebrow="Insights"
+    title="Perspectives on the Intelligent Enterprise."
+    lead="Practical writing on AI operations, agents, grounded generative applications, data readiness, and adoption strategy — written for the people who have to make the thing work on a Monday."
+    variant="navy"
+    breadcrumb={[{ label: 'Insights', href: '/insights' }]}
+  />
+
+  <section class="featured-section section-space-sm">
+    <Container>
+      <div class="featured-head" data-reveal>
+        <span class="eyebrow">Latest</span>
+        <span class="featured-note">One long read, then the full library below.</span>
+      </div>
+      <ArticleCard article={featured} variant="featured" />
+    </Container>
+  </section>
+
+  <section class="library-section section-space-sm">
+    <Container>
+      <div class="library-head">
+        <div><span class="eyebrow">Article Library</span><h2>Explore All Insights.</h2></div>
+        <div class="controls">
+          <label class="search-box">
+            <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="M13.5 13.5L18 18" stroke-linecap="round"/></svg>
+            <input id="insight-search" type="search" placeholder="Search articles..." aria-label="Search articles" />
+          </label>
+        </div>
+      </div>
+      <div class="filter-row" role="group" aria-label="Filter by category">
+        {categories.map((cat, i) => (
+          <button type="button" class:list={['filter-btn', { 'is-active': i === 0 }]} data-category={cat} aria-pressed={i === 0 ? 'true' : 'false'}>{cat}</button>
+        ))}
+      </div>
+      <p id="results-count" class="results-count" role="status" aria-live="polite">{rest.length} articles</p>
+      <div id="article-grid" class="article-grid">
+        {rest.map((article, i) => (
+          <div class="article-item" data-category={article.category} data-search={`${article.title} ${article.subtitle} ${article.description} ${article.category}`.toLowerCase()} data-visible-index={i}>
+            <ArticleCard article={article} />
+          </div>
+        ))}
+      </div>
+      <div id="load-more-wrap" class="load-more-wrap">
+        <button id="load-more" type="button" class="btn btn-secondary">Load more articles</button>
+      </div>
+      <p id="empty-state" class="empty-state" hidden>No articles match your current filter or search. Try another keyword or category.</p>
+    </Container>
+  </section>
+
+  <CTASection eyebrow="Discussion" title="Have a Question About Enterprise AI?" text="Start a conversation about your business objectives, workflows, and technology direction." />
+</BaseLayout>
+
+<script>
+  const search = document.getElementById('insight-search') as HTMLInputElement | null;
+  const filters = document.querySelectorAll<HTMLButtonElement>('.filter-btn');
+  const items = Array.from(document.querySelectorAll<HTMLElement>('.article-item'));
+  const countEl = document.getElementById('results-count');
+  const loadMoreWrap = document.getElementById('load-more-wrap');
+  const loadMoreBtn = document.getElementById('load-more') as HTMLButtonElement | null;
+  const empty = document.getElementById('empty-state');
+  let activeCategory = 'All';
+  let visibleLimit = 3;
+
+  const apply = () => {
+    const q = (search?.value || '').trim().toLowerCase();
+    const matched = items.filter((item) => {
+      const catOk = activeCategory === 'All' || item.dataset.category === activeCategory;
+      const searchOk = !q || (item.dataset.search || '').includes(q);
+      return catOk && searchOk;
+    });
+    matched.forEach((item, i) => {
+      item.hidden = i >= visibleLimit;
+      item.classList.toggle('is-visible', i < visibleLimit);
+    });
+    items.filter((item) => !matched.includes(item)).forEach((item) => { item.hidden = true; });
+    if (countEl) countEl.textContent = `${matched.length} article${matched.length === 1 ? '' : 's'}`;
+    if (loadMoreWrap) loadMoreWrap.hidden = matched.length <= visibleLimit;
+    if (empty) empty.hidden = matched.length !== 0;
+  };
+
+  filters.forEach((btn) => btn.addEventListener('click', () => {
+    activeCategory = btn.dataset.category || 'All';
+    visibleLimit = 3;
+    filters.forEach((b) => {
+      const active = b === btn;
+      b.classList.toggle('is-active', active);
+      b.setAttribute('aria-pressed', String(active));
+    });
+    apply();
+  }));
+  search?.addEventListener('input', () => { visibleLimit = 3; apply(); });
+  loadMoreBtn?.addEventListener('click', () => { visibleLimit += 3; apply(); });
+  apply();
+</script>
+
+<style>
+  .featured-section { background: #F8FAFF; border-bottom: 1px solid var(--color-line); }
+  .featured-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 10px 24px; margin-bottom: 20px; }
+  .featured-note { font-size: 13px; color: var(--color-muted); }
+  .library-section { background: #FFFFFF; }
+  .library-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 24px; }
+  h2 { font-size: clamp(26px, 2.8vw, 36px); margin: 12px 0 0; }
+  .search-box { display: flex; align-items: center; gap: 9px; padding: 10px 14px; border: 1px solid #D8E0F0; border-radius: 7px; background: #FFFFFF; color: var(--color-muted); min-width: 260px; }
+  .search-box:focus-within { border-color: var(--color-blue); box-shadow: 0 0 0 3px rgba(53,104,245,0.12); }
+  .search-box input { border: 0; outline: none; font-family: inherit; font-size: 14px; width: 100%; color: var(--color-ink); background: transparent; }
+  .filter-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+  .filter-btn { padding: 8px 15px; border-radius: 999px; border: 1px solid #D8E0F0; background: #FFFFFF; color: var(--color-ink); font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer; transition: background 0.18s, color 0.18s, border-color 0.18s; }
+  .filter-btn:hover { border-color: var(--color-blue); color: var(--color-blue); }
+  .filter-btn.is-active { background: var(--color-navy); border-color: var(--color-navy); color: #FFFFFF; }
+  .results-count { font-size: 12.5px; color: var(--color-muted); margin: 22px 0 0; }
+  .article-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 20px; }
+  .article-row { padding: 22px 0; border-top: 1px solid var(--color-line); }
+  .article-item[hidden] { display: none; }
+  .library-section .article-grid { margin-top: 0; }
+  .library-section .article-item { border-top: 1px solid var(--color-line); padding-top: 24px; }
+  .load-more-wrap { display: flex; justify-content: center; margin-top: 36px; }
+  .load-more-wrap[hidden] { display: none; }
+  .empty-state { margin-top: 28px; padding: 24px; background: #F8FAFF; border-radius: 8px; color: var(--color-muted); font-size: 14.5px; }
+  .empty-state[hidden] { display: none; }
+  @media (max-width: 960px) { .article-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 640px) { .article-grid { grid-template-columns: 1fr; } .search-box { width: 100%; min-width: 0; } }
+</style>

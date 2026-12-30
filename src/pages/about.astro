@@ -1,0 +1,251 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Container from '../components/Container.astro';
+import Button from '../components/Button.astro';
+import PageHero from '../components/PageHero.astro';
+import Figure from '../components/Figure.astro';
+import EditorialFigure from '../components/illustrations/EditorialFigure.astro';
+import CTASection from '../components/CTASection.astro';
+
+const values = [
+  { title: 'Innovation', body: 'We try new capabilities early, then judge them by a plain test: does this make a normal Tuesday easier for the person doing the work? Curiosity is cheap; adopting something that fails on real exceptions is not.', check: 'A new tool or model earns a pilot only after we have seen it handle our own awkward examples.' },
+  { title: 'Integrity', body: 'We separate what is verified from what is proposed, and we write both down. That means no invented references, no benchmark numbers presented as client results, and no quiet scope creep to make a demo look complete.', check: 'Every claim in a readout can be traced to a record, a test, or an explicit assumption.' },
+  { title: 'Practicality', body: 'We prefer a working, reviewable improvement over a broad transformation narrative. A rules engine and a cleaner form often beat a model; when they do, we say so.', check: 'The first release is measured by the people who use it, not by how impressive it looks.' },
+  { title: 'Adaptability', body: 'Models, prices, and providers move faster than business processes. We keep workflow logic independent of any single vendor so a component can be replaced without rebuilding the operation.', check: 'Provider calls go through one internal gateway; changing a model is a configuration change.' },
+];
+
+const approach = [
+  { step: 'Understand', detail: 'Learn the objectives, the people, and the constraints. Collect recent examples of the work and baseline how long it takes and where it stalls.' },
+  { step: 'Evaluate', detail: 'Assess data readiness, integration points, and operational risk. Separate what is feasible this quarter from what needs groundwork first.' },
+  { step: 'Design', detail: 'Define the solution boundary, the interfaces, the approval gates, and the criteria that will decide whether the work succeeded.' },
+  { step: 'Implement', detail: 'Build and connect in verified increments against real cases, with rollback paths and documentation the team can own.' },
+  { step: 'Improve', detail: 'Review real usage, exception reasons, and corrections. Fix what is noisy, retire what is not used, and extend only what holds.' },
+];
+
+const philosophy = [
+  { title: 'Business context before model selection', body: 'The right capability depends on the task, the data you can reach, and the cost of a wrong answer. We evaluate fit against the workflow rather than leading with a provider or a model.' },
+  { title: 'Grounded, permission-aware information', body: 'Retrieval, documentation, and source quality are core parts of the solution, not cleanup done afterwards. The assistant inherits the user’s access — there is no second permission list to maintain.' },
+  { title: 'Human accountability by design', body: 'Approval gates, visible exceptions, and traceable decisions keep people responsible for consequential actions. Automation should make work easier to oversee, not harder to understand.' },
+  { title: 'Integration that adapts', body: 'Narrow, documented contracts between systems let features evolve without locking the workflow to one vendor, one model, or one point of failure.' },
+];
+---
+
+<BaseLayout
+  title="About Us"
+  description="VITARICHAI is an AI-focused technology company in Newark, Delaware. Learn how we connect AI capabilities with practical business operations — our focus, values, approach, and technology philosophy."
+  canonical="/about"
+>
+  <PageHero
+    eyebrow="About VITARICHAI"
+    title="Intelligent Technology, Grounded in Business Reality."
+    lead="VITARICHAI is an AI-focused technology company in Newark, Delaware. We design and build practical AI capabilities — workflow automation, generative applications, bounded agents, data intelligence, and integration — and connect them to the systems businesses already run."
+    variant="navy"
+    breadcrumb={[{ label: 'About', href: '/about' }]}
+    aside="We treat AI as an operating capability: useful, integrated, and accountable. The test is whether it holds up on a normal Tuesday, not in a curated demo."
+  />
+
+  <!-- 1 · What we focus on -->
+  <section class="focus-section section-space">
+    <Container>
+      <div class="focus-grid">
+        <div class="focus-copy" data-reveal>
+          <span class="eyebrow">What We Focus On</span>
+          <h2>Connecting Artificial Intelligence With the Work Businesses Actually Do.</h2>
+          <p class="lede">Our work starts from a simple observation: most organizations do not struggle to access AI. They struggle to attach it to a process, a permission model, and a person who is accountable for the result.</p>
+          <p>So we work on the operating layer. Requests arrive by email, context sits in three systems, approvals depend on someone remembering, and the weekly report is rebuilt by hand on Friday afternoon. That is where the value is — and where the design constraints are.</p>
+          <p>Rather than starting with a predetermined product, we begin with business context. Scope, solution design, and delivery commitments are established after a working session and a review of the workflows, data, and technical environment involved.</p>
+          <div class="focus-links">
+            <Button href="/solutions" variant="text">Explore our solutions</Button>
+            <Button href="/services" variant="text">View technology services</Button>
+            <Button href="/cases" variant="text">Read the illustrative scenarios</Button>
+          </div>
+        </div>
+        <div class="focus-figure" data-reveal>
+          <Figure label="Fig. 01" caption="Four lenses we apply to every engagement. The operating model in the middle is what holds the project together once the pilot phase ends.">
+            <EditorialFigure variant="focus-areas" />
+          </Figure>
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <!-- 2 · Mission & vision -->
+  <section class="mv-section section-space-sm">
+    <Container>
+      <div class="mv-grid">
+        <div class="mv-figure" data-reveal>
+          <Figure label="Fig. 02" caption="Mission is the way we work day to day; vision is where consistent work of that kind leads. The curve between them is built project by project.">
+            <EditorialFigure variant="mission-vision" />
+          </Figure>
+        </div>
+        <div class="mv-copy" data-reveal>
+          <span class="eyebrow">Mission &amp; Vision</span>
+          <div class="mv-block">
+            <span class="mv-tag">Our Mission</span>
+            <h2>Make intelligent technology useful, usable, and tied to the job it is meant to do.</h2>
+            <p>We translate evolving AI capabilities into clear, governed, and reviewable solutions that teams can adopt with confidence — and that their colleagues can maintain after we leave.</p>
+          </div>
+          <div class="mv-block mv-block--vision">
+            <span class="mv-tag">Our Vision</span>
+            <h2>A business landscape where AI strengthens human judgment and operational clarity instead of adding complexity.</h2>
+            <p>We see capable teams spending less time moving data between screens and more time on the exceptions, relationships, and decisions that need a person.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="values-head" data-reveal>
+        <span class="eyebrow">Core Values</span>
+        <h2>Four Commitments, Each With a Practical Test.</h2>
+      </div>
+      <div class="values-grid">
+        {values.map((v, i) => (
+          <article class="value" data-reveal>
+            <div class="value-top">
+              <span class="value-num">{String(i + 1).padStart(2, '0')}</span>
+              <h3>{v.title}</h3>
+            </div>
+            <p>{v.body}</p>
+            <p class="value-check"><span>How we check it</span>{v.check}</p>
+          </article>
+        ))}
+      </div>
+    </Container>
+  </section>
+
+  <!-- 3 · Our approach -->
+  <section class="approach-section section-space">
+    <div class="approach-glow" aria-hidden="true"></div>
+    <Container>
+      <div class="approach-head" data-reveal>
+        <span class="eyebrow eyebrow--light">Our Approach</span>
+        <h2>A Clear Sequence From Understanding to Improvement.</h2>
+        <p>Every engagement begins with business context and proceeds through defined, reviewable steps. Each one ends with a document someone else can read — which is also how we keep scope honest.</p>
+      </div>
+      <div class="approach-layout">
+        <div class="approach-figure" data-reveal>
+          <Figure tone="dark" label="Fig. 03" caption="Five stages, five written artifacts. The people who do the work see the brief, the sketch, and the first increment before anything is scaled.">
+            <EditorialFigure variant="engagement-path" />
+          </Figure>
+        </div>
+        <ol class="approach-steps">
+          {approach.map((a, i) => (
+            <li class="approach-step" data-reveal>
+              <span class="approach-idx">0{i + 1}</span>
+              <div>
+                <h3>{a.step}</h3>
+                <p>{a.detail}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </Container>
+  </section>
+
+  <!-- 4 · Technology philosophy -->
+  <section class="section-space">
+    <Container>
+      <div class="philosophy-grid">
+        <div class="philosophy-intro" data-reveal>
+          <span class="eyebrow">Our Technology Philosophy</span>
+          <h2>Capability With Boundaries. Integration With Purpose.</h2>
+          <p>These four positions decide most of our design arguments before a project starts. They are also the questions we would expect a sensible client to ask us.</p>
+        </div>
+        <div class="philosophy-figure" data-reveal>
+          <Figure label="Fig. 04" caption="Controls are part of the design, not a layer added before audit. Remove one and the system still runs — it just stops being trustworthy.">
+            <EditorialFigure variant="controls-stack" />
+          </Figure>
+        </div>
+      </div>
+      <div class="philosophy-list">
+        {philosophy.map((p, i) => (
+          <article class="philosophy-item" data-reveal>
+            <span class="philosophy-num">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{p.title}</h3>
+            <p>{p.body}</p>
+          </article>
+        ))}
+      </div>
+    </Container>
+  </section>
+
+  <CTASection
+    eyebrow="Work With Us"
+    title="Let’s Discuss What Practical AI Could Look Like for Your Organization."
+    text="A short note about the process causing friction is enough to start. We will tell you what we would try first — and what we would leave alone."
+  />
+</BaseLayout>
+
+<style>
+  h2 { font-size: clamp(28px, 3.1vw, 40px); margin: 14px 0 0; }
+
+  /* 1 · Focus */
+  .focus-section { background: #FFFFFF; }
+  .focus-grid { display: grid; grid-template-columns: 0.98fr 1.02fr; gap: clamp(32px, 5vw, 76px); align-items: center; }
+  .focus-copy h2 { font-size: clamp(28px, 3.1vw, 40px); margin: 14px 0 18px; }
+  .focus-copy p { font-size: 15.5px; line-height: 1.82; color: var(--color-muted); margin: 0 0 15px; max-width: 62ch; }
+  .focus-copy .lede { color: var(--color-ink); font-size: 16.5px; line-height: 1.74; }
+  .focus-links { display: flex; flex-wrap: wrap; gap: 12px 26px; margin-top: 18px; }
+  .focus-figure { min-width: 0; }
+
+  /* 2 · Mission / Vision / Values */
+  .mv-section { background: #F8FAFF; border-block: 1px solid var(--color-line); }
+  .mv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 5vw, 72px); align-items: center; }
+  .mv-figure { min-width: 0; }
+  .mv-block { padding: 22px 0 24px; border-top: 1px solid var(--color-line); }
+  .mv-block:first-of-type { margin-top: 20px; border-top: 1px solid var(--color-navy); }
+  .mv-tag { font-size: 10.5px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-blue); }
+  .mv-block h2 { font-size: clamp(21px, 2.1vw, 27px); line-height: 1.34; margin: 10px 0 10px; }
+  .mv-block p { font-size: 14.5px; line-height: 1.74; color: var(--color-muted); margin: 0; max-width: 58ch; }
+  .mv-block--vision .mv-tag { color: var(--color-violet); }
+  .values-head { margin-top: clamp(44px, 5vw, 68px); padding-top: clamp(30px, 3.6vw, 44px); border-top: 1px solid var(--color-line); }
+  .values-head h2 { font-size: clamp(25px, 2.6vw, 34px); }
+  .values-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 28px; margin-top: 34px; }
+  .value { border-top: 2px solid var(--color-blue); padding-top: 18px; }
+  .value:nth-child(2) { border-top-color: var(--color-violet); }
+  .value:nth-child(3) { border-top-color: #2454E0; }
+  .value:nth-child(4) { border-top-color: #5A63E8; }
+  .value-top { display: flex; align-items: baseline; gap: 10px; }
+  .value-num { font-family: var(--font-display); font-size: 11px; font-weight: 800; color: #9AA8C6; }
+  .value h3 { font-size: 19px; margin: 0; }
+  .value p { font-size: 13.5px; color: var(--color-muted); line-height: 1.68; margin: 10px 0 0; }
+  .value-check { padding-top: 10px; margin-top: 12px !important; border-top: 1px dashed var(--color-line); color: var(--color-ink) !important; font-size: 12.5px !important; }
+  .value-check span { display: block; margin-bottom: 4px; font-size: 9.5px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-blue); }
+
+  /* 3 · Approach */
+  .approach-section { position: relative; overflow: hidden; background: #101B3D; color: #FFFFFF; }
+  .approach-glow { position: absolute; inset: 0; background: radial-gradient(circle at 86% 12%, rgba(121,88,232,0.22), transparent 42%), radial-gradient(circle at 6% 90%, rgba(53,104,245,0.18), transparent 40%); pointer-events: none; }
+  .approach-section :global(.site-container) { position: relative; }
+  .approach-head { max-width: 780px; }
+  .approach-head h2 { color: #FFFFFF; }
+  .approach-head p { color: #B7C5E6; font-size: 16px; line-height: 1.75; margin: 16px 0 0; max-width: 62ch; }
+  .approach-layout { margin-top: 40px; }
+  .approach-figure { max-width: 880px; }
+  .approach-steps { list-style: none; margin: 36px 0 0; padding: 18px 0 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 0 26px; border-top: 1px solid rgba(255,255,255,0.16); }
+  .approach-step { display: block; padding: 0; border-top: 0; }
+  .approach-idx { display: block; padding-top: 0; }
+  .approach-step h3 { color: #FFFFFF; font-size: 18px; margin: 8px 0 6px; }
+  .approach-step p { color: #B7C5E6; font-size: 13.5px; line-height: 1.68; margin: 0; }
+
+  /* 4 · Philosophy */
+  .philosophy-grid { display: grid; grid-template-columns: 0.86fr 1.14fr; gap: clamp(32px, 5vw, 72px); align-items: center; }
+  .philosophy-intro p { font-size: 15.5px; line-height: 1.78; color: var(--color-muted); margin: 16px 0 0; max-width: 44ch; }
+  .philosophy-figure { min-width: 0; }
+  .philosophy-list { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 28px; margin-top: 44px; border-top: 1px solid var(--color-navy); }
+  .philosophy-item { padding: 18px 0 4px; }
+  .philosophy-num { font-family: var(--font-display); font-size: 11px; font-weight: 800; letter-spacing: 0.1em; color: var(--color-blue); }
+  .philosophy-item h3 { font-size: 17px; line-height: 1.3; margin: 10px 0 8px; }
+  .philosophy-item p { font-size: 13.5px; line-height: 1.68; color: var(--color-muted); margin: 0; }
+
+  @media (max-width: 1024px) {
+    .values-grid, .philosophy-list { grid-template-columns: repeat(2, 1fr); gap: 26px 28px; }
+    .approach-steps { grid-template-columns: repeat(2, 1fr); gap: 22px 28px; }
+  }
+  @media (max-width: 900px) {
+    .focus-grid, .mv-grid, .philosophy-grid { grid-template-columns: 1fr; }
+    .mv-figure { max-width: 640px; }
+  }
+  @media (max-width: 600px) {
+    .values-grid, .philosophy-list, .approach-steps { grid-template-columns: 1fr; }
+  }
+</style>

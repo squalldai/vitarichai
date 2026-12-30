@@ -1,0 +1,257 @@
+---
+interface Props {
+  variant: 'workflow' | 'knowledge' | 'agent' | 'data' | 'integration';
+}
+const { variant } = Astro.props;
+const tag: Record<Props['variant'], string> = {
+  workflow: 'DOCUMENT INTAKE · THREE LANES',
+  knowledge: 'QUESTION → PERMITTED SOURCES → CITED ANSWER',
+  agent: 'BOUNDED TASK LOOP',
+  data: 'SOURCES → VALIDATION → ONE METRIC → TWO OUTPUTS',
+  integration: 'BUSINESS APPS ↔ INTEGRATION LAYER ↔ AI SERVICES',
+};
+---
+<div class="plate">
+  <svg viewBox="0 0 640 360" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" font-family="Inter, 'Segoe UI', sans-serif">
+    <rect width="640" height="360" fill="#F5F7FC"/>
+    <path d="M0 90H640M0 180H640M0 270H640M160 0V360M320 0V360M480 0V360" stroke="#101B3D" stroke-opacity="0.035"/>
+    <circle cx="596" cy="30" r="96" fill="#3568F5" fill-opacity="0.04"/>
+    <text x="26" y="32" fill="#7A88A6" font-size="11" font-weight="700" letter-spacing="1.6">{tag[variant]}</text>
+
+    {variant === 'workflow' && (
+      <g>
+        <rect x="24" y="58" width="112" height="68" rx="9" fill="#FFFFFF" stroke="#D5DDF0"/>
+        <text x="40" y="86" fill="#101B3D" font-size="16" font-weight="700">Intake</text>
+        <text x="40" y="106" fill="#6B7280" font-size="12">Email · scan · portal</text>
+        <path d="M136 92H166" stroke="#3568F5" stroke-width="1.8"/>
+        <circle cx="170" cy="92" r="3.5" fill="#3568F5"/>
+
+        <rect x="176" y="58" width="138" height="68" rx="9" fill="#101B3D"/>
+        <text x="192" y="86" fill="#FFFFFF" font-size="16" font-weight="700">Extract</text>
+        <text x="192" y="106" fill="#9BB2E8" font-size="12">Fields · confidence</text>
+
+        <path d="M314 92H340V90" stroke="#7958E8" stroke-width="1.6" stroke-dasharray="3 4"/>
+        <path d="M340 92V170M340 170V258" stroke="#7958E8" stroke-width="1.6" stroke-dasharray="3 4"/>
+        <path d="M340 84H362M340 176H362M340 262H362" stroke="#7958E8" stroke-width="1.6"/>
+        <circle cx="364" cy="84" r="3" fill="#7958E8"/><circle cx="364" cy="176" r="3" fill="#7958E8"/><circle cx="364" cy="262" r="3" fill="#7958E8"/>
+
+        <rect x="368" y="58" width="244" height="54" rx="8" fill="#3568F5"/>
+        <text x="384" y="82" fill="#FFFFFF" font-size="15" font-weight="700">Auto-post</text>
+        <text x="384" y="100" fill="#D9E5FF" font-size="12">≥ 0.92 · PO matches · totals reconcile</text>
+
+        <rect x="368" y="150" width="244" height="54" rx="8" fill="#FFFFFF" stroke="#7958E8" stroke-width="1.4"/>
+        <text x="384" y="174" fill="#101B3D" font-size="15" font-weight="700">Human review</text>
+        <text x="384" y="192" fill="#6B7280" font-size="12">0.70–0.92 · source page attached</text>
+
+        <rect x="368" y="236" width="244" height="54" rx="8" fill="#FFFFFF" stroke="#D5DDF0"/>
+        <text x="384" y="260" fill="#101B3D" font-size="15" font-weight="700">Return to sender</text>
+        <text x="384" y="278" fill="#6B7280" font-size="12">&lt; 0.70 · missing item named</text>
+
+        <rect x="24" y="166" width="284" height="132" rx="9" fill="#FFFFFF" stroke="#D5DDF0"/>
+        <text x="40" y="192" fill="#7A88A6" font-size="11" font-weight="700" letter-spacing="1.2">WRITTEN TO THE CASE RECORD</text>
+        <circle cx="46" cy="214" r="3" fill="#3568F5"/><text x="58" y="218" fill="#30384B" font-size="13">Source page and extracted fields</text>
+        <circle cx="46" cy="238" r="3" fill="#3568F5"/><text x="58" y="242" fill="#30384B" font-size="13">Confidence score and rule version</text>
+        <circle cx="46" cy="262" r="3" fill="#3568F5"/><text x="58" y="266" fill="#30384B" font-size="13">Reviewer action and timestamp</text>
+        <circle cx="46" cy="286" r="3" fill="#7958E8"/><text x="58" y="290" fill="#30384B" font-size="13">Named owner for every exception</text>
+      </g>
+    )}
+
+    {variant === 'knowledge' && (
+      <g>
+        <rect x="24" y="56" width="174" height="52" rx="8" fill="#FFFFFF" stroke="#D5DDF0"/>
+        <text x="40" y="78" fill="#101B3D" font-size="15" font-weight="700">Employee question</text>
+        <text x="40" y="96" fill="#6B7280" font-size="12">“Can a contractor expense…”</text>
+        <path d="M110 108V142" stroke="#3568F5" stroke-width="1.8"/>
+        <circle cx="110" cy="146" r="3.5" fill="#3568F5"/>
+
+        <rect x="24" y="150" width="174" height="148" rx="9" fill="#FFFFFF" stroke="#D5DDF0"/>
+        <text x="40" y="176" fill="#7A88A6" font-size="11" font-weight="700" letter-spacing="1.2">APPROVED SOURCES</text>
+        <rect x="40" y="188" width="142" height="28" rx="5" fill="#F5F7FC"/><text x="50" y="207" fill="#30384B" font-size="12">Policy manual · current</text>
+        <rect x="40" y="222" width="142" height="28" rx="5" fill="#F5F7FC"/><text x="50" y="241" fill="#30384B" font-size="12">HR handbook · v9</text>
+        <rect x="40" y="256" width="142" height="28" rx="5" fill="#F5F7FC"/><text x="50" y="275" fill="#30384B" font-size="12">Team procedures</text>
+
+        <path d="M198 224H228" stroke="#3568F5" stroke-width="1.8"/>
+        <circle cx="232" cy="224" r="3.5" fill="#3568F5"/>
+
+        <rect x="236" y="158" width="148" height="132" rx="9" fill="#101B3D"/>
+        <text x="252" y="186" fill="#FFFFFF" font-size="15" font-weight="700">Retrieve &amp; cite</text>
+        <text x="252" y="208" fill="#9BB2E8" font-size="12">Identity checked first</text>
+        <rect x="252" y="222" width="116" height="7" rx="3" fill="#6E9BFF" fill-opacity="0.65"/>
+        <rect x="252" y="238" width="90" height="7" rx="3" fill="#B6A2FF" fill-opacity="0.65"/>
+        <rect x="252" y="262" width="116" height="24" rx="5" fill="#223870"/>
+        <text x="262" y="278" fill="#D9E5FF" font-size="11">passages only</text>
+
+        <path d="M384 224H416" stroke="#3568F5" stroke-width="1.8"/>
+        <circle cx="420" cy="224" r="3.5" fill="#3568F5"/>
+
+        <rect x="424" y="158" width="192" height="76" rx="9" fill="#FFFFFF" stroke="#7958E8" stroke-width="1.4"/>
+        <text x="440" y="186" fill="#101B3D" font-size="15" font-weight="700">Answer + citations</text>
+        <text x="440" y="206" fill="#6B7280" font-size="12">Short answer, exact section,</text>
+        <text x="440" y="221" fill="#6B7280" font-size="12">assumptions stated</text>
+
+        <rect x="424" y="246" width="192" height="40" rx="7" fill="#F0EDFE" stroke="#D5CAFA"/>
+        <text x="438" y="264" fill="#4D37A8" font-size="12" font-weight="700">Conflict? Show both versions</text>
+        <text x="438" y="278" fill="#6B7280" font-size="11">Never silently pick a winner</text>
+
+        <rect x="236" y="306" width="150" height="30" rx="6" fill="#FFFFFF" stroke="#D5DDF0"/>
+        <text x="250" y="326" fill="#30384B" font-size="12">No coverage → owner</text>
+        <path d="M386 321H424" stroke="#7958E8" stroke-width="1.4" stroke-dasharray="3 4"/>
+        <text x="432" y="325" fill="#6B7280" font-size="11">“Not in approved sources”</text>
+      </g>
+    )}
+
+    {variant === 'agent' && (
+      <g>
+        <rect x="24" y="62" width="128" height="64" rx="9" fill="#FFFFFF" stroke="#D5DDF0"/>
+        <text x="40" y="88" fill="#101B3D" font-size="15" font-weight="700">Ticket goal</text>
+        <text x="40" y="108" fill="#6B7280" font-size="12">VPN access · user</text>
+        <path d="M152 94H176" stroke="#3568F5" stroke-width="1.8"/>
+        <circle cx="180" cy="94" r="3.5" fill="#3568F5"/>
+
+        <rect x="184" y="58" width="136" height="74" rx="10" fill="#101B3D"/>
+        <text x="200" y="86" fill="#FFFFFF" font-size="15" font-weight="700">Plan next step</text>
+        <text x="200" y="106" fill="#9BB2E8" font-size="12">Max 8 tool calls</text>
+
+        <path d="M320 95H348" stroke="#3568F5" stroke-width="1.6" stroke-dasharray="3 4"/>
+        <circle cx="352" cy="95" r="3" fill="#3568F5"/>
+
+        <rect x="356" y="46" width="260" height="112" rx="9" fill="#FFFFFF" stroke="#D5DDF0"/>
+        <text x="372" y="70" fill="#7A88A6" font-size="11" font-weight="700" letter-spacing="1.2">APPROVED TOOLS</text>
+        <rect x="372" y="80" width="112" height="28" rx="5" fill="#F5F7FC"/><text x="382" y="99" fill="#30384B" font-size="12">KB search</text>
+        <rect x="492" y="80" width="112" height="28" rx="5" fill="#F5F7FC"/><text x="502" y="99" fill="#30384B" font-size="12">Directory</text>
+        <rect x="372" y="114" width="112" height="28" rx="5" fill="#F5F7FC"/><text x="382" y="133" fill="#30384B" font-size="12">Ticket history</text>
+        <rect x="492" y="114" width="112" height="28" rx="5" fill="#F5F7FC"/><text x="502" y="133" fill="#30384B" font-size="12">Device record</text>
+
+        <path d="M252 132V168" stroke="#3568F5" stroke-width="1.8"/>
+        <circle cx="252" cy="172" r="3.5" fill="#3568F5"/>
+
+        <rect x="184" y="176" width="136" height="58" rx="8" fill="#FFFFFF" stroke="#D5DDF0"/>
+        <text x="200" y="200" fill="#101B3D" font-size="14" font-weight="700">Check result</text>
+        <text x="200" y="218" fill="#6B7280" font-size="12">Enough to continue?</text>
+
+        <path d="M320 205H348" stroke="#3568F5" stroke-width="1.8"/>
+        <circle cx="352" cy="205" r="3.5" fill="#3568F5"/>
+
+        <rect x="356" y="176" width="128" height="62" rx="8" fill="#F0EDFE" stroke="#7958E8" stroke-width="1.4"/>
+        <text x="372" y="202" fill="#4D37A8" font-size="14" font-weight="700">Approval gate</text>
+        <text x="372" y="220" fill="#6B7280" font-size="12">Writes &amp; escalation</text>
+
+        <path d="M484 205H504" stroke="#7958E8" stroke-width="1.8"/>
+        <circle cx="508" cy="205" r="3.5" fill="#7958E8"/>
+
+        <rect x="512" y="176" width="104" height="62" rx="8" fill="#101B3D"/>
+        <text x="526" y="202" fill="#FFFFFF" font-size="14" font-weight="700">Action</text>
+        <text x="526" y="220" fill="#9BB2E8" font-size="12">+ audit log</text>
+
+        <path d="M564 238V300H252V236" stroke="#7958E8" stroke-width="1.5" stroke-dasharray="4 5"/>
+        <path d="M247 240L252 232L257 240Z" fill="#7958E8"/>
+        <text x="288" y="322" fill="#6B7280" font-size="12">Result is checked before the next step</text>
+
+        <rect x="24" y="250" width="128" height="48" rx="8" fill="#FFFFFF" stroke="#D5DDF0"/>
+        <text x="38" y="272" fill="#30384B" font-size="12" font-weight="700">Read-only first</text>
+        <text x="38" y="288" fill="#6B7280" font-size="11">Draft before write</text>
+      </g>
+    )}
+
+    {variant === 'data' && (
+      <g>
+        {[56, 104, 152, 200].map((y) => (
+          <g>
+            <rect x="24" y={y} width="124" height="38" rx="7" fill="#FFFFFF" stroke="#D5DDF0"/>
+          </g>
+        ))}
+        <text x="40" y="80" fill="#101B3D" font-size="13" font-weight="600">Production</text>
+        <text x="40" y="128" fill="#101B3D" font-size="13" font-weight="600">Warehouse</text>
+        <text x="40" y="176" fill="#101B3D" font-size="13" font-weight="600">Quality</text>
+        <text x="40" y="224" fill="#101B3D" font-size="13" font-weight="600">Maintenance</text>
+        <path d="M148 75H170V219H148M148 123H170M148 171H170M148 219H170" stroke="#3568F5" stroke-width="1.4"/>
+        <path d="M170 147H188" stroke="#3568F5" stroke-width="1.8"/>
+        <circle cx="192" cy="147" r="3.5" fill="#3568F5"/>
+
+        <rect x="196" y="94" width="128" height="122" rx="9" fill="#101B3D"/>
+        <text x="212" y="122" fill="#FFFFFF" font-size="15" font-weight="700">Validate</text>
+        <text x="212" y="144" fill="#9BB2E8" font-size="12">Keys · duplicates</text>
+        <text x="212" y="162" fill="#9BB2E8" font-size="12">Ranges · freshness</text>
+        <text x="212" y="180" fill="#9BB2E8" font-size="12">Late-file flags</text>
+        <circle cx="308" cy="198" r="6" fill="#6E9BFF"/>
+
+        <path d="M324 147H348" stroke="#3568F5" stroke-width="1.8"/>
+        <circle cx="352" cy="147" r="3.5" fill="#3568F5"/>
+
+        <rect x="356" y="94" width="128" height="122" rx="9" fill="#FFFFFF" stroke="#7958E8" stroke-width="1.4"/>
+        <text x="372" y="122" fill="#101B3D" font-size="15" font-weight="700">Metric layer</text>
+        <text x="372" y="144" fill="#6B7280" font-size="12">One definition</text>
+        <text x="372" y="162" fill="#6B7280" font-size="12">One owner</text>
+        <text x="372" y="180" fill="#6B7280" font-size="12">Signed off</text>
+
+        <path d="M484 147H506V104H524M506 147V196H524" stroke="#7958E8" stroke-width="1.6"/>
+        <circle cx="528" cy="104" r="3.2" fill="#7958E8"/><circle cx="528" cy="196" r="3.2" fill="#7958E8"/>
+
+        <rect x="532" y="76" width="92" height="58" rx="8" fill="#3568F5"/>
+        <text x="544" y="100" fill="#FFFFFF" font-size="13" font-weight="700">Daily digest</text>
+        <text x="544" y="118" fill="#D9E5FF" font-size="11">7:00 · by plant</text>
+
+        <rect x="532" y="168" width="92" height="58" rx="8" fill="#FFFFFF" stroke="#D5DDF0"/>
+        <text x="544" y="192" fill="#101B3D" font-size="13" font-weight="700">Ops pack</text>
+        <text x="544" y="210" fill="#6B7280" font-size="11">Weekly view</text>
+
+        <path d="M420 216V244H392" stroke="#7958E8" stroke-width="1.4" stroke-dasharray="3 4"/>
+        <rect x="24" y="252" width="432" height="48" rx="8" fill="#F0EDFE" stroke="#D5CAFA"/>
+        <text x="42" y="274" fill="#4D37A8" font-size="13" font-weight="700">Lineage · quality checks · role-based access</text>
+        <text x="42" y="290" fill="#6B7280" font-size="11">AI summaries reference published metrics, never new numbers</text>
+        <text x="492" y="318" fill="#6B7280" font-size="12">One number per metric</text>
+      </g>
+    )}
+
+    {variant === 'integration' && (
+      <g>
+        {[54, 104, 154, 204].map((y) => (
+          <rect x="24" y={y} width="124" height="38" rx="7" fill="#FFFFFF" stroke="#D5DDF0"/>
+        ))}
+        <text x="40" y="78" fill="#101B3D" font-size="13" font-weight="600">CRM</text>
+        <text x="40" y="128" fill="#101B3D" font-size="13" font-weight="600">ERP</text>
+        <text x="40" y="178" fill="#101B3D" font-size="13" font-weight="600">Service desk</text>
+        <text x="40" y="228" fill="#101B3D" font-size="13" font-weight="600">Documents</text>
+        <path d="M148 73H172V223H148M148 123H172M148 173H172M148 223H172" stroke="#3568F5" stroke-width="1.4"/>
+        <path d="M172 148H196" stroke="#3568F5" stroke-width="1.8"/>
+        <circle cx="200" cy="148" r="3.5" fill="#3568F5"/>
+
+        <rect x="204" y="52" width="196" height="196" rx="10" fill="#101B3D"/>
+        <text x="220" y="82" fill="#FFFFFF" font-size="16" font-weight="700">Integration layer</text>
+        <text x="220" y="106" fill="#9BB2E8" font-size="12">Versioned data contracts</text>
+        <text x="220" y="128" fill="#9BB2E8" font-size="12">Identity &amp; scoped secrets</text>
+        <text x="220" y="150" fill="#9BB2E8" font-size="12">Retries · timeouts · logs</text>
+        <text x="220" y="172" fill="#9BB2E8" font-size="12">Webhooks &amp; events</text>
+        <rect x="220" y="194" width="164" height="34" rx="6" fill="#243A78"/>
+        <text x="234" y="216" fill="#D9E5FF" font-size="12" font-weight="600">Audit trail per call</text>
+
+        <path d="M400 148H440" stroke="#3568F5" stroke-width="1.8"/>
+        <circle cx="444" cy="148" r="3.5" fill="#3568F5"/>
+
+        <rect x="448" y="52" width="168" height="66" rx="9" fill="#3568F5"/>
+        <text x="464" y="80" fill="#FFFFFF" font-size="15" font-weight="700">AI gateway</text>
+        <text x="464" y="99" fill="#D9E5FF" font-size="12">Routing · fallback · cost</text>
+
+        <path d="M532 118V140" stroke="#3568F5" stroke-width="1.6"/>
+        <path d="M486 140H578" stroke="#3568F5" stroke-width="1.6"/>
+        <path d="M486 140V150M532 140V150M578 140V150" stroke="#3568F5" stroke-width="1.6"/>
+        <rect x="448" y="152" width="52" height="34" rx="6" fill="#FFFFFF" stroke="#D5DDF0"/><text x="458" y="173" fill="#101B3D" font-size="11" font-weight="600">Model A</text>
+        <rect x="506" y="152" width="52" height="34" rx="6" fill="#FFFFFF" stroke="#D5DDF0"/><text x="516" y="173" fill="#101B3D" font-size="11" font-weight="600">Model B</text>
+        <rect x="564" y="152" width="52" height="34" rx="6" fill="#F0EDFE" stroke="#D5CAFA"/><text x="574" y="173" fill="#4D37A8" font-size="11" font-weight="600">Internal</text>
+
+        <path d="M532 186V208" stroke="#7958E8" stroke-width="1.4" stroke-dasharray="3 4"/>
+        <rect x="448" y="212" width="168" height="44" rx="8" fill="#FFFFFF" stroke="#D5DDF0"/>
+        <text x="464" y="232" fill="#101B3D" font-size="12" font-weight="700">Timeout → fallback</text>
+        <text x="464" y="247" fill="#6B7280" font-size="11">User sees a clear state</text>
+
+        <text x="24" y="304" fill="#6B7280" font-size="12">Business workflows call one internal contract; providers stay replaceable.</text>
+        <text x="24" y="330" fill="#7A88A6" font-size="11" font-weight="600" letter-spacing="1">IN-APP PANELS · SIDEBARS · WEBHOOKS · SCHEDULED JOBS</text>
+      </g>
+    )}
+  </svg>
+</div>
+
+<style>
+  .plate { width: 100%; }
+  .plate svg { display: block; width: 100%; height: auto; }
+</style>

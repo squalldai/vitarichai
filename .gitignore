@@ -1,0 +1,12 @@
+# build output & dependencies
+node_modules/
+dist/
+.astro/
+
+# local tooling & QA artifacts
+artifacts/
+.wrangler/
+.workbuddy/
+.env
+.env.*
+*.log

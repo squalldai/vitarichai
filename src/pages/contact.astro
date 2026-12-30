@@ -1,0 +1,114 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Container from '../components/Container.astro';
+import ContactForm from '../components/ContactForm.astro';
+import PageHero from '../components/PageHero.astro';
+import Figure from '../components/Figure.astro';
+import EditorialFigure from '../components/illustrations/EditorialFigure.astro';
+import { SITE } from '../data/navigation';
+---
+
+<BaseLayout
+  title="Contact Us"
+  description="Contact VITARICHAI about AI adoption, workflow automation, generative AI applications, data intelligence, or enterprise AI integration. Tell us about the process that is causing friction."
+  canonical="/contact"
+>
+  <PageHero
+    eyebrow="Contact"
+    title="Start With a Short Note About the Work."
+    lead="Tell us which process is causing friction, roughly how often it happens, and which systems are involved. That is enough for a useful first conversation — no RFP and no slide deck required."
+    breadcrumb={[{ label: 'Contact', href: '/contact' }]}
+  >
+    <div slot="visual">
+      <Figure label="Fig. 01" caption="What happens after you write: a working session with the people who do the work, then a written summary of what we would try first — even if that is “not yet”.">
+        <EditorialFigure variant="next-steps" />
+      </Figure>
+    </div>
+  </PageHero>
+
+  <section class="contact-section section-space-sm">
+    <Container>
+      <div class="contact-grid">
+        <div class="contact-info" data-reveal>
+          <span class="eyebrow">Business Inquiries</span>
+          <h2>What to Include in Your Message.</h2>
+          <p>A few concrete details make the first reply far more useful than a general introduction:</p>
+          <ul class="contact-tips">
+            <li><strong>The process</strong><span>What kind of work moves through it — invoices, referrals, tickets, reports, questions.</span></li>
+            <li><strong>Rough volume</strong><span>How many items a week or month, and how many people touch them.</span></li>
+            <li><strong>The systems</strong><span>Where the records live today, even if that is a shared mailbox and a spreadsheet.</span></li>
+            <li><strong>What better looks like</strong><span>Faster, fewer handoffs, fewer errors, or simply visibility into what is waiting.</span></li>
+          </ul>
+
+          <div class="info-grid">
+            <div class="info-block">
+              <h3>Company</h3>
+              <p>{SITE.name}<br /><span>{SITE.domain}</span></p>
+            </div>
+            <div class="info-block">
+              <h3>Address</h3>
+              <p>{SITE.address.street}<br />{SITE.address.city}<br />{SITE.address.country}</p>
+            </div>
+            <div class="info-block">
+              <h3>Telephone (Demonstration)</h3>
+              <p>{SITE.demoPhone}</p>
+              <small>{SITE.phoneNote}</small>
+            </div>
+            <div class="info-block">
+              <h3>Email (Pending Verification)</h3>
+              <p>{SITE.email}</p>
+              <small>{SITE.emailNote}</small>
+            </div>
+          </div>
+
+          <div class="integration-note">
+            <strong>Form integration status</strong>
+            <p>The inquiry form is ready for a secure external form provider or API endpoint. No credentials are embedded in this static site. Until an endpoint is configured, submitting the form reports that integration is pending rather than claiming an email was sent. See <code>README.md</code> for configuration steps.</p>
+          </div>
+        </div>
+
+        <div class="contact-form-wrap" data-reveal>
+          <div class="form-head">
+            <span class="form-kicker">Inquiry form</span>
+            <p>Fields marked * are required. We use your details only to respond to this inquiry, as described in the <a href="/privacy">Privacy Policy</a>.</p>
+          </div>
+          <ContactForm />
+        </div>
+      </div>
+    </Container>
+  </section>
+</BaseLayout>
+
+<style>
+  .contact-section { background: #FFFFFF; border-top: 1px solid var(--color-line); }
+  .contact-grid { display: grid; grid-template-columns: 0.88fr 1.12fr; gap: clamp(32px, 4.6vw, 64px); align-items: start; }
+  h2 { font-size: clamp(26px, 2.8vw, 36px); margin: 14px 0 14px; }
+  .contact-info > p { font-size: 15px; color: var(--color-muted); line-height: 1.75; margin: 0 0 16px; max-width: 46ch; }
+  .contact-tips { list-style: none; margin: 0 0 26px; padding: 0; border-top: 1px solid var(--color-navy); }
+  .contact-tips li { display: grid; grid-template-columns: 148px 1fr; gap: 14px; padding: 11px 0; border-bottom: 1px solid var(--color-line); align-items: baseline; }
+  .contact-tips strong { font-size: 12px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-blue); }
+  .contact-tips span { font-size: 13.5px; line-height: 1.62; color: var(--color-ink); }
+  .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; }
+  .info-block { padding: 14px 0 16px; border-top: 1px solid var(--color-line); }
+  .info-block h3 { font-size: 10.5px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #7A88A6; margin: 0 0 7px; }
+  .info-block p { margin: 0; font-size: 14px; color: var(--color-ink); line-height: 1.6; }
+  .info-block p span { color: var(--color-muted); }
+  .info-block small { display: block; margin-top: 6px; font-size: 11.5px; color: #8B97B0; line-height: 1.5; }
+  .integration-note { margin-top: 22px; padding: 16px 18px; background: #F7F9FD; border-left: 3px solid var(--color-blue); border-radius: 0 8px 8px 0; }
+  .integration-note strong { font-size: 10.5px; font-weight: 800; letter-spacing: 0.09em; text-transform: uppercase; color: var(--color-navy); }
+  .integration-note p { margin: 7px 0 0; font-size: 13px; color: var(--color-muted); line-height: 1.65; }
+  .integration-note code { background: #FFFFFF; padding: 1px 5px; border-radius: 3px; font-size: 12px; color: var(--color-navy); }
+
+  .form-head { margin-bottom: 14px; }
+  .form-kicker { font-size: 10.5px; font-weight: 800; letter-spacing: 0.11em; text-transform: uppercase; color: var(--color-blue); }
+  .form-head p { margin: 6px 0 0; font-size: 13px; line-height: 1.6; color: var(--color-muted); max-width: 62ch; }
+  .form-head a { color: var(--color-blue); font-weight: 600; }
+
+  @media (max-width: 960px) {
+    .contact-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    .contact-tips li { grid-template-columns: 1fr; gap: 2px; }
+    .info-grid { grid-template-columns: 1fr; }
+  }
+</style>

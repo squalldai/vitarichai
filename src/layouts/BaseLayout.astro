@@ -1,0 +1,182 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SITE } from '../data/navigation';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonical?: string;
+  ogType?: 'website' | 'article';
+  publishedTime?: string;
+  noIndex?: boolean;
+  bodyClass?: string;
+}
+
+const {
+  title,
+  description = 'VITARICHAI helps businesses explore the potential of artificial intelligence through intelligent automation, connected data, and practical technology solutions.',
+  canonical,
+  ogType = 'website',
+  publishedTime,
+  noIndex = false,
+  bodyClass = '',
+} = Astro.props;
+
+const fullTitle = title ? `${title} | VITARICHAI` : `${SITE.name} — ${SITE.tagline}`;
+const canonicalUrl = canonical ? new URL(canonical, Astro.site).href : Astro.url.href;
+const ogImage = new URL('/og-default.svg', Astro.site).href;
+
+const orgSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: SITE.name,
+  url: SITE.url,
+  description,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: SITE.address.street,
+    addressLocality: 'Newark',
+    addressRegion: 'DE',
+    postalCode: '19713',
+    addressCountry: 'US',
+  },
+};
+
+const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: SITE.name,
+  url: SITE.url,
+  inLanguage: 'en-US',
+};
+---
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    {noIndex && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="theme-color" content="#101B3D" />
+
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content="en_US" />
+    {publishedTime && <meta property="article:published_time" content={publishedTime} />}
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;1,8..60,400&display=swap"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;1,8..60,400&display=swap" />
+    </noscript>
+
+    <script type="application/ld+json" set:html={JSON.stringify([orgSchema, websiteSchema])} />
+  </head>
+  <body class={bodyClass}>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <Header />
+    <main id="main-content">
+      <slot />
+    </main>
+    <Footer />
+
+    <button id="back-to-top" class="back-to-top" type="button" aria-label="Back to top">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 19V5M5 12l7-7 7 7" />
+      </svg>
+    </button>
+
+    <script>
+      // Scroll state for header
+      const header = document.getElementById('site-header');
+      const backToTop = document.getElementById('back-to-top');
+      const onScroll = () => {
+        header?.classList.toggle('is-scrolled', window.scrollY > 18);
+        backToTop?.classList.toggle('is-visible', window.scrollY > 700);
+      };
+      onScroll();
+      window.addEventListener('scroll', onScroll, { passive: true });
+
+      backToTop?.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      });
+
+      // Scroll reveal
+      const revealEls = document.querySelectorAll('[data-reveal]');
+      if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+        revealEls.forEach((el) => observer.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add('is-visible'));
+      }
+    </script>
+
+    <style is:global>
+      .skip-link {
+        position: fixed;
+        left: 16px;
+        top: -60px;
+        z-index: 200;
+        background: var(--color-navy);
+        color: #fff;
+        padding: 10px 16px;
+        border-radius: 6px;
+        font-size: 14px;
+        font-weight: 600;
+        transition: top 0.2s;
+      }
+      .skip-link:focus { top: 16px; }
+
+      .back-to-top {
+        position: fixed;
+        right: 22px;
+        bottom: 22px;
+        z-index: 60;
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        border: 1px solid var(--color-line);
+        background: #fff;
+        color: var(--color-navy);
+        display: grid;
+        place-items: center;
+        cursor: pointer;
+        box-shadow: 0 8px 24px rgba(16, 27, 61, 0.12);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(10px);
+        transition: opacity 0.25s, transform 0.25s, visibility 0.25s, background 0.2s, color 0.2s;
+      }
+      .back-to-top.is-visible { opacity: 1; visibility: visible; transform: none; }
+      .back-to-top:hover { background: var(--color-navy); color: #fff; }
+    </style>
+  </body>
+</html>

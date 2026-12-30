@@ -1,0 +1,117 @@
+---
+import type { Service } from '../data/services';
+import Figure from './Figure.astro';
+import ServiceFigure from './illustrations/ServiceFigure.astro';
+
+interface Props { service: Service; index: number; }
+const { service, index } = Astro.props;
+---
+<article id={service.id} class:list={['service-row', { 'is-reversed': index % 2 === 1 }]} data-reveal>
+  <div class="service-figure-col">
+    <Figure caption={service.figureCaption} label={`Fig. ${String(index + 2).padStart(2, '0')}`}>
+      <ServiceFigure variant={service.figure} />
+    </Figure>
+  </div>
+
+  <div class="service-main">
+    <div class="service-kicker">
+      <span class="service-num">{service.number}</span>
+      <span class="service-tag">Technology Service</span>
+    </div>
+    <h3>{service.title}</h3>
+    <p class="service-tagline">{service.tagline}</p>
+    <p class="service-overview">{service.overview}</p>
+
+    <div class="service-cols">
+      <div>
+        <h4>Problems addressed</h4>
+        <ul>{service.problems.map((p) => <li>{p}</li>)}</ul>
+      </div>
+      <div>
+        <h4>What the work includes</h4>
+        <ul>{service.scope.map((s) => <li>{s}</li>)}</ul>
+      </div>
+    </div>
+
+    <div class="service-band">
+      <div>
+        <h4>How it runs</h4>
+        <ol class="service-steps">{service.approach.map((a) => <li>{a}</li>)}</ol>
+      </div>
+      <div>
+        <h4>What you receive</h4>
+        <ul class="service-deliverables">{service.deliverables.map((d) => <li>{d}</li>)}</ul>
+        <h4 class="mt">Outcomes to expect</h4>
+        <ul>{service.outcomes.map((o) => <li>{o}</li>)}</ul>
+      </div>
+    </div>
+
+    <dl class="service-foot">
+      <div><dt>Typical starting point</dt><dd>{service.startingPoint}</dd></div>
+      <div><dt>Best fit</dt><dd>{service.audience}</dd></div>
+    </dl>
+  </div>
+</article>
+
+<style>
+  .service-row {
+    display: grid;
+    grid-template-columns: 0.95fr 1.05fr;
+    gap: clamp(28px, 4vw, 56px);
+    padding-block: clamp(44px, 5vw, 76px);
+    border-top: 1px solid var(--color-line);
+    align-items: start;
+    scroll-margin-top: calc(var(--header-height) + 12px);
+  }
+  .service-row.is-reversed { grid-template-columns: 1.05fr 0.95fr; }
+  .service-row.is-reversed .service-figure-col { order: 2; }
+  .service-figure-col { position: sticky; top: calc(var(--header-height) + 22px); min-width: 0; }
+  .service-kicker { display: flex; align-items: center; gap: 14px; }
+  .service-num { font-family: var(--font-display); font-size: 13px; font-weight: 800; letter-spacing: 0.08em; color: var(--color-blue); }
+  .service-tag { font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #8B97B0; }
+  h3 { font-size: clamp(24px, 2.5vw, 32px); margin: 10px 0 8px; line-height: 1.15; }
+  .service-tagline { font-size: 16.5px; font-weight: 600; color: var(--color-navy); margin: 0 0 12px; line-height: 1.5; max-width: 52ch; }
+  .service-overview { font-size: 15px; color: var(--color-muted); margin: 0; max-width: 68ch; line-height: 1.78; }
+  .service-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 28px; margin-top: 24px; }
+  h4 { font-size: 10.5px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #7A88A6; margin: 0 0 9px; }
+  h4.mt { margin-top: 18px; }
+  ul { margin: 0; padding-left: 17px; }
+  li { font-size: 13.5px; color: var(--color-muted); line-height: 1.62; margin-bottom: 5px; }
+  li::marker { color: var(--color-blue); }
+  .service-band {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px 28px;
+    margin-top: 24px;
+    padding: 20px 22px;
+    background: #F7F9FD;
+    border: 1px solid var(--color-line);
+    border-radius: 10px;
+  }
+  .service-band li { color: var(--color-ink); }
+  .service-steps { margin: 0; padding-left: 17px; }
+  .service-steps li { margin-bottom: 7px; }
+  .service-deliverables { list-style: none; padding-left: 0; }
+  .service-deliverables li { position: relative; padding-left: 16px; font-weight: 600; }
+  .service-deliverables li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 8px;
+    width: 6px;
+    height: 6px;
+    border-radius: 2px;
+    background: var(--color-violet);
+  }
+  .service-foot { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 28px; margin: 22px 0 0; padding-top: 18px; border-top: 1px dashed var(--color-line); }
+  .service-foot dt { font-size: 10.5px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #7A88A6; }
+  .service-foot dd { margin: 6px 0 0; font-size: 13px; color: var(--color-ink); line-height: 1.6; }
+  @media (max-width: 980px) {
+    .service-row, .service-row.is-reversed { grid-template-columns: 1fr; }
+    .service-row.is-reversed .service-figure-col { order: 0; }
+    .service-figure-col { position: static; max-width: 620px; }
+  }
+  @media (max-width: 620px) {
+    .service-cols, .service-band, .service-foot { grid-template-columns: 1fr; }
+  }
+</style>

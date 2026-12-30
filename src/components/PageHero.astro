@@ -1,0 +1,73 @@
+---
+import Container from './Container.astro';
+
+interface Props {
+  eyebrow: string;
+  title: string;
+  lead?: string;
+  variant?: 'light' | 'navy' | 'split';
+  aside?: string;
+  breadcrumb?: { label: string; href: string }[];
+}
+const { eyebrow, title, lead, variant = 'light', aside, breadcrumb } = Astro.props;
+const hasVisual = Astro.slots.has('visual');
+---
+<section class:list={['page-hero', `variant-${variant}`, { 'has-figure': hasVisual }]}>
+  <div class="page-hero-bg" aria-hidden="true"></div>
+  <Container>
+    {breadcrumb && (
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        {breadcrumb.map((b) => (
+          <>
+            <span class="crumb-sep" aria-hidden="true">/</span>
+            <a href={b.href}>{b.label}</a>
+          </>
+        ))}
+      </nav>
+    )}
+    <div class:list={['page-hero-grid', { 'has-aside': Boolean(aside) && !hasVisual, 'has-visual': hasVisual }]}>
+      <div class="page-hero-copy">
+        <span class:list={['eyebrow', { 'eyebrow--light': variant === 'navy' }]}>{eyebrow}</span>
+        <h1>{title}</h1>
+        {lead && <p class="page-hero-lead">{lead}</p>}
+        {aside && hasVisual && <div class="page-hero-aside page-hero-aside--inline">{aside}</div>}
+      </div>
+      {hasVisual && <div class="page-hero-visual"><slot name="visual" /></div>}
+      {aside && !hasVisual && <div class="page-hero-aside">{aside}</div>}
+    </div>
+  </Container>
+</section>
+
+<style>
+  .page-hero { position: relative; overflow: hidden; padding-block: clamp(44px, 5vw, 76px) clamp(44px, 5vw, 72px); }
+  .page-hero-bg { position: absolute; inset: 0; background-image: linear-gradient(rgba(53,104,245,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(53,104,245,0.03) 1px, transparent 1px); background-size: 40px 40px; pointer-events: none; }
+  .page-hero :global(.site-container) { position: relative; }
+  .breadcrumb { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 12.5px; color: var(--color-muted); margin-bottom: 22px; }
+  .breadcrumb a { color: var(--color-muted); text-decoration: none; }
+  .breadcrumb a:hover { color: var(--color-blue); }
+  .crumb-sep { color: #C2CCE2; }
+  .page-hero-grid { display: grid; gap: 40px; align-items: end; }
+  .page-hero-grid.has-aside { grid-template-columns: 1.2fr 0.8fr; }
+  .page-hero-grid.has-visual { grid-template-columns: 1.06fr 0.94fr; gap: clamp(32px, 4.5vw, 64px); align-items: center; }
+  h1 { font-size: clamp(36px, 4vw, 54px); margin: 14px 0 0; max-width: 20ch; line-height: 1.1; }
+  .has-visual h1 { max-width: 18ch; }
+  .page-hero-lead { font-size: clamp(16px, 1.3vw, 18px); color: var(--color-muted); line-height: 1.75; margin: 20px 0 0; max-width: 62ch; }
+  .page-hero-aside { padding: 24px 26px; border-left: 2px solid var(--color-blue); background: #F8FAFF; border-radius: 0 8px 8px 0; font-size: 14px; color: var(--color-muted); line-height: 1.7; }
+  .page-hero-aside--inline { margin-top: 26px; padding: 16px 20px; max-width: 60ch; }
+  .page-hero-visual { min-width: 0; }
+  .page-hero-visual :global(svg) { display: block; width: 100%; height: auto; }
+
+  .variant-light { background: linear-gradient(180deg, #F8FAFF 0%, #FFFFFF 100%); border-bottom: 1px solid var(--color-line); }
+  .variant-navy { background: linear-gradient(125deg, #101B3D 0%, #1B2D66 70%, #2B286C 100%); color: #FFFFFF; }
+  .variant-navy .page-hero-bg { background-image: linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px); }
+  .variant-navy h1 { color: #FFFFFF; }
+  .variant-navy .page-hero-lead { color: #C2D0EE; }
+  .variant-navy .breadcrumb, .variant-navy .breadcrumb a { color: #9FB2DE; }
+  .variant-navy .page-hero-aside { background: rgba(255,255,255,0.07); border-left-color: #8FB2FF; color: #C2D0EE; }
+  @media (max-width: 960px) {
+    .page-hero-grid.has-aside, .page-hero-grid.has-visual { grid-template-columns: 1fr; }
+    h1, .has-visual h1 { max-width: none; }
+    .page-hero-visual { max-width: 640px; }
+  }
+</style>

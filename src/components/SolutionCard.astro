@@ -1,0 +1,54 @@
+---
+import SolutionIcon from './illustrations/SolutionIcon.astro';
+import type { Solution } from '../data/solutions';
+
+interface Props {
+  solution: Solution;
+  index: number;
+  featured?: boolean;
+}
+const { solution, index, featured = false } = Astro.props;
+---
+<a href={`/solutions/${solution.slug}`} class:list={['solution-card', { 'is-featured': featured }]} data-reveal>
+  <div class="sc-top">
+    <span class="sc-index">{String(index + 1).padStart(2, '0')}</span>
+    <span class="sc-icon" style={`--accent:${solution.accent}`}><SolutionIcon name={solution.icon} /></span>
+  </div>
+  <span class="sc-category">{solution.category}</span>
+  <h3>{solution.title}</h3>
+  <p class="sc-summary">{solution.summary}</p>
+  <div class="sc-application">
+    <span class="sc-app-label">Business application</span>
+    <p>{solution.application}</p>
+  </div>
+  <span class="sc-link">Explore solution <span aria-hidden="true">→</span></span>
+</a>
+
+<style>
+  .solution-card {
+    display: flex; flex-direction: column;
+    background: #FFFFFF;
+    border: 1px solid var(--color-line);
+    border-radius: 10px;
+    padding: 28px;
+    text-decoration: none;
+    transition: border-color 0.22s ease, box-shadow 0.22s ease, transform 0.22s ease;
+  }
+  .solution-card:hover { border-color: #B9CCF8; box-shadow: var(--shadow-card); transform: translateY(-3px); }
+  .sc-top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 22px; }
+  .sc-index { font-family: var(--font-display); font-size: 12px; font-weight: 800; letter-spacing: 0.1em; color: #A9B6D3; }
+  .sc-icon { width: 46px; height: 46px; display: grid; place-items: center; border-radius: 9px; background: color-mix(in srgb, var(--accent) 10%, white); color: var(--accent); }
+  .sc-icon :global(svg) { width: 26px; height: 26px; }
+  .sc-category { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-blue); }
+  h3 { font-size: 21px; margin: 8px 0 10px; }
+  .sc-summary { margin: 0; font-size: 14.5px; color: var(--color-muted); line-height: 1.65; }
+  .sc-application { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--color-line); }
+  .sc-app-label { display: block; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #8995AE; }
+  .sc-application p { margin: 5px 0 0; font-size: 13.5px; color: var(--color-ink); line-height: 1.55; }
+  .sc-link { margin-top: auto; padding-top: 20px; font-size: 14px; font-weight: 700; color: var(--color-blue); }
+  .sc-link span { display: inline-block; transition: transform 0.2s ease; }
+  .solution-card:hover .sc-link span { transform: translateX(4px); }
+
+  .is-featured { background: linear-gradient(145deg, #F8FAFF 0%, #FFFFFF 60%); border-color: #CFDDF9; }
+  @media (max-width: 640px) { .solution-card { padding: 22px; } }
+</style>

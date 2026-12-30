@@ -1,0 +1,340 @@
+---
+interface Props {
+  variant: 'ap-intake' | 'policy-desk' | 'service-desk' | 'plant-ops' | 'saas-support' | 'referral-intake';
+}
+const { variant } = Astro.props;
+const tag: Record<Props['variant'], string> = {
+  'ap-intake': 'ILLUSTRATIVE SCENARIO · INVOICE INTAKE',
+  'policy-desk': 'ILLUSTRATIVE SCENARIO · POLICY DESK',
+  'service-desk': 'ILLUSTRATIVE SCENARIO · SERVICE DESK AGENT',
+  'plant-ops': 'ILLUSTRATIVE SCENARIO · OPERATIONS REPORTING',
+  'saas-support': 'ILLUSTRATIVE SCENARIO · ORDER DESK ASSISTANT',
+  'referral-intake': 'ILLUSTRATIVE SCENARIO · REFERRAL INTAKE',
+};
+---
+<div class="case-figure">
+  <svg viewBox="0 0 720 400" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" font-family="Inter, 'Segoe UI', sans-serif">
+    <rect width="720" height="400" fill="#F5F7FC"/>
+    <path d="M0 100H720M0 200H720M0 300H720M180 0V400M360 0V400M540 0V400" stroke="#101B3D" stroke-opacity="0.03"/>
+    <circle cx="650" cy="24" r="110" fill="#7958E8" fill-opacity="0.04"/>
+    <text x="24" y="30" fill="#7A88A6" font-size="11" font-weight="700" letter-spacing="1.6">{tag[variant]}</text>
+    <rect x="580" y="14" width="116" height="22" rx="11" fill="#FFFFFF" stroke="#C9D3E8" stroke-dasharray="3 3"/>
+    <text x="592" y="29" fill="#6B7280" font-size="10" font-weight="700" letter-spacing="0.8">NOT CLIENT DATA</text>
+
+    {variant === 'ap-intake' && (
+      <g>
+        <text x="26" y="62" fill="#9AA8C6" font-size="10.5" font-weight="700" letter-spacing="1.2">BEFORE · SHARED MAILBOX</text>
+        <rect x="24" y="74" width="180" height="196" rx="10" fill="#FFFFFF" stroke="#D5DDF0"/>
+        <rect x="38" y="88" width="152" height="30" rx="6" fill="#F5F7FC"/><text x="50" y="108" fill="#6B7280" font-size="12">ap@ · 214 unread</text>
+        {[132, 168, 204, 240].map((y, i) => (
+          <g>
+            <rect x="38" y={y} width="152" height="28" rx="5" fill="#FFFFFF" stroke="#E5E9F2"/>
+            <rect x="48" y={y + 7} width="14" height="14" rx="2" fill={i === 0 ? '#3568F5' : '#D5DDF0'} fill-opacity={i === 0 ? 0.25 : 1}/>
+            <path d={`M70 ${y + 11}H${i % 2 ? 156 : 168}M70 ${y + 18}H${i % 2 ? 130 : 142}`} stroke="#C7D1E6" stroke-width="2.5" stroke-linecap="round"/>
+            {i === 1 && <circle cx="176" cy={y + 14} r="4" fill="#7958E8"/>}
+          </g>
+        ))}
+        <text x="26" y="292" fill="#6B7280" font-size="12">1,200–1,500 invoices a month</text>
+        <text x="26" y="310" fill="#9AA8C6" font-size="11">PDFs, scans, a few phone photos</text>
+
+        <path d="M206 172H236" stroke="#3568F5" stroke-width="1.8"/><circle cx="240" cy="172" r="3.5" fill="#3568F5"/>
+
+        <text x="250" y="62" fill="#9AA8C6" font-size="10.5" font-weight="700" letter-spacing="1.2">TRIAGE BY QUALITY</text>
+        <rect x="248" y="74" width="212" height="58" rx="9" fill="#3568F5"/>
+        <text x="264" y="98" fill="#FFFFFF" font-size="14" font-weight="700">Auto-post</text>
+        <text x="264" y="116" fill="#D9E5FF" font-size="11">score ≥ 0.92 · PO + totals match</text>
+        <rect x="248" y="144" width="212" height="58" rx="9" fill="#F0EDFE" stroke="#C9BCF7"/>
+        <text x="264" y="168" fill="#101B3D" font-size="14" font-weight="700">Human review</text>
+        <text x="264" y="186" fill="#6B7280" font-size="11">0.70–0.92 · mismatch attached</text>
+        <rect x="248" y="214" width="212" height="58" rx="9" fill="#FFFFFF" stroke="#D5DDF0"/>
+        <text x="264" y="238" fill="#101B3D" font-size="14" font-weight="700">Return to sender</text>
+        <text x="264" y="256" fill="#6B7280" font-size="11">&lt; 0.70 · missing field named</text>
+
+        <path d="M460 103H480V120H500M460 173H500M460 243H480V312H360" stroke="#3568F5" stroke-width="1.5" fill="none"/>
+        <circle cx="504" cy="120" r="3.5" fill="#3568F5"/><circle cx="504" cy="173" r="3.5" fill="#7958E8"/><circle cx="504" cy="243" r="3.5" fill="#9FB0D2"/>
+
+        <text x="510" y="62" fill="#9AA8C6" font-size="10.5" font-weight="700" letter-spacing="1.2">AFTER</text>
+        <rect x="510" y="90" width="186" height="62" rx="9" fill="#101B3D"/>
+        <text x="526" y="116" fill="#FFFFFF" font-size="14" font-weight="700">ERP posted</text>
+        <text x="526" y="134" fill="#9BB2E8" font-size="11">decision linked to its source</text>
+        <rect x="510" y="162" width="186" height="70" rx="9" fill="#FFFFFF" stroke="#7958E8" stroke-width="1.4"/>
+        <text x="526" y="188" fill="#101B3D" font-size="14" font-weight="700">One owned queue</text>
+        <text x="526" y="206" fill="#6B7280" font-size="11.5">each exception has a name,</text>
+        <text x="526" y="221" fill="#6B7280" font-size="11.5">a reason, and a due date</text>
+        <rect x="510" y="246" width="186" height="46" rx="8" fill="#F0EDFE" stroke="#D5CAFA"/>
+        <text x="524" y="266" fill="#4D37A8" font-size="11.5" font-weight="700">Reviewer sees one screen</text>
+        <text x="524" y="282" fill="#6B7280" font-size="11">document · PO · prior notes</text>
+
+        <rect x="24" y="322" width="672" height="50" rx="9" fill="#FFFFFF" stroke="#D5DDF0"/>
+        <text x="42" y="344" fill="#101B3D" font-size="12" font-weight="700">Illustrative planning targets</text>
+        <text x="42" y="361" fill="#6B7280" font-size="11.5">55–65% touchless by month four · exception turnaround under one business day · every decision traceable to its source page</text>
+      </g>
+    )}
+
+    {variant === 'policy-desk' && (
+      <g>
+        <text x="26" y="62" fill="#9AA8C6" font-size="10.5" font-weight="700" letter-spacing="1.2">APPROVED SOURCES</text>
+        <rect x="24" y="74" width="184" height="196" rx="10" fill="#FFFFFF" stroke="#D5DDF0"/>
+        <text x="40" y="100" fill="#101B3D" font-size="15" font-weight="700">6 collections</text>
+        <text x="40" y="120" fill="#6B7280" font-size="12">1,800 approved documents</text>
+        {['Policies', 'HR handbook', 'Quality manual', 'Team procedures'].map((t, i) => (
+          <g>
+            <rect x="40" y={138 + i * 30} width="152" height="24" rx="5" fill="#F5F7FC"/>
+            <rect x="48" y={144 + i * 30} width="12" height="12" rx="2" fill="#3568F5" fill-opacity={0.25 + i * 0.1}/>
+            <text x="68" y={155 + i * 30} fill="#30384B" font-size="11.5">{t}</text>
+          </g>
+        ))}
+        <text x="26" y="292" fill="#6B7280" font-size="12">Each with an owner + review date</text>
+        <text x="26" y="310" fill="#9AA8C6" font-size="11">No client files. No engagement data.</text>
+
+        <path d="M208 170H240" stroke="#3568F5" stroke-width="1.8"/><circle cx="244" cy="170" r="3.5" fill="#3568F5"/>
+
+        <text x="252" y="62" fill="#9AA8C6" font-size="10.5" font-weight="700" letter-spacing="1.2">ONE FILTER, APPLIED EVERY TIME</text>
+        <rect x="252" y="96" width="176" height="128" rx="10" fill="#101B3D"/>
+        <text x="268" y="126" fill="#FFFFFF" font-size="15" font-weight="700">Permission</text>
+        <text x="268" y="146" fill="#FFFFFF" font-size="15" font-weight="700">filter</text>
+        <text x="268" y="172" fill="#9BB2E8" font-size="11.5">user identity → ACL</text>
+        <text x="268" y="190" fill="#9BB2E8" font-size="11.5">only passages they</text>
+        <text x="268" y="206" fill="#9BB2E8" font-size="11.5">could already open</text>
+        <rect x="268" y="218" width="144" height="1" fill="#FFFFFF" fill-opacity="0.15"/>
+        <text x="252" y="252" fill="#6B7280" font-size="11.5">Question from an employee</text>
+        <path d="M340 68V92" stroke="#3568F5" stroke-width="1.3" stroke-dasharray="3 4"/>
+
+        <path d="M428 160H460V104H480M460 160V244H480" stroke="#3568F5" stroke-width="1.5"/>
+        <circle cx="484" cy="104" r="3.5" fill="#3568F5"/><circle cx="484" cy="244" r="3.5" fill="#7958E8"/>
+
+        <text x="494" y="62" fill="#9AA8C6" font-size="10.5" font-weight="700" letter-spacing="1.2">ANSWER, CITE, OR DECLINE</text>
+        <rect x="494" y="74" width="202" height="112" rx="10" fill="#FFFFFF" stroke="#7958E8" stroke-width="1.4"/>
+        <text x="510" y="98" fill="#7A88A6" font-size="10" font-weight="700" letter-spacing="1">ANSWER</text>
+        <text x="510" y="120" fill="#101B3D" font-size="12.5" font-weight="600">“Contractors may claim</text>
+        <text x="510" y="137" fill="#101B3D" font-size="12.5" font-weight="600">meals up to $65/day.”</text>
+        <rect x="510" y="150" width="86" height="22" rx="4" fill="#F0EDFE"/><text x="520" y="165" fill="#4D37A8" font-size="10.5">Travel policy §4.2</text>
+        <rect x="602" y="150" width="80" height="22" rx="4" fill="#F0EDFE"/><text x="612" y="165" fill="#4D37A8" font-size="10.5">Reviewed Mar 2026</text>
+
+        <rect x="494" y="200" width="202" height="102" rx="10" fill="#101B3D"/>
+        <text x="510" y="224" fill="#8FB2FF" font-size="10" font-weight="700" letter-spacing="1">DECLINE</text>
+        <text x="510" y="246" fill="#FFFFFF" font-size="12.5" font-weight="600">“Not in approved sources.”</text>
+        <text x="510" y="266" fill="#9BB2E8" font-size="11.5">Shows nearest documents and</text>
+        <text x="510" y="282" fill="#9BB2E8" font-size="11.5">routes to the collection owner.</text>
+
+        <rect x="24" y="322" width="672" height="50" rx="9" fill="#FFFFFF" stroke="#D5DDF0"/>
+        <text x="42" y="344" fill="#101B3D" font-size="12" font-weight="700">Pilot: 40 users · 20-question regression set</text>
+        <text x="42" y="361" fill="#6B7280" font-size="11.5">Every corpus or prompt change is re-scored against the same real questions before release.</text>
+      </g>
+    )}
+
+    {variant === 'service-desk' && (
+      <g>
+        <text x="26" y="62" fill="#9AA8C6" font-size="10.5" font-weight="700" letter-spacing="1.2">TICKET ARRIVES</text>
+        <rect x="24" y="74" width="160" height="106" rx="10" fill="#FFFFFF" stroke="#D5DDF0"/>
+        <text x="40" y="98" fill="#7A88A6" font-size="10" font-weight="700" letter-spacing="1">INC-40718</text>
+        <text x="40" y="122" fill="#101B3D" font-size="14" font-weight="700">VPN access</text>
+        <text x="40" y="142" fill="#6B7280" font-size="11.5">Requester: M. Okafor</text>
+        <text x="40" y="158" fill="#6B7280" font-size="11.5">Priority: normal</text>
+
+        <path d="M184 127H214" stroke="#3568F5" stroke-width="1.8"/><circle cx="218" cy="127" r="3.5" fill="#3568F5"/>
+
+        <text x="226" y="62" fill="#9AA8C6" font-size="10.5" font-weight="700" letter-spacing="1.2">READ TOOLS · NO WRITES YET</text>
+        <rect x="224" y="74" width="188" height="150" rx="10" fill="#101B3D"/>
+        <text x="240" y="100" fill="#FFFFFF" font-size="14" font-weight="700">Agent gathers context</text>
+        {['KB search', 'Directory', 'Ticket history', 'Device record'].map((t, i) => (
+          <g>
+            <rect x="240" y={114 + i * 24} width="112" height="19" rx="4" fill="#243A78"/>
+            <text x="248" y={128 + i * 24} fill="#D9E5FF" font-size="10.5">{t}</text>
+            <circle cx="386" cy={123 + i * 24} r="3" fill="#6E9BFF"/>
+          </g>
+        ))}
+        <text x="240" y="214" fill="#9BB2E8" font-size="10.5">Step 2 of 8 · 90-second budget</text>
+
+        <path d="M412 127H444" stroke="#3568F5" stroke-width="1.8"/><circle cx="448" cy="127" r="3.5" fill="#3568F5"/>
+
+        <rect x="452" y="74" width="244" height="74" rx="10" fill="#FFFFFF" stroke="#D5DDF0"/>
+        <text x="468" y="98" fill="#7A88A6" font-size="10" font-weight="700" letter-spacing="1">DRAFTED · NOT SENT</text>
+        <text x="468" y="120" fill="#101B3D" font-size="12" font-weight="600">“Your VPN profile is inactive.</text>
+        <text x="468" y="136" fill="#101B3D" font-size="12" font-weight="600">Reply YES to re-enable.”</text>
+
+        <path d="M468 148V168" stroke="#7958E8" stroke-width="1.4" stroke-dasharray="3 4"/>
+        <rect x="452" y="172" width="244" height="52" rx="9" fill="#F0EDFE" stroke="#C9BCF7"/>
+        <text x="468" y="194" fill="#4D37A8" font-size="12.5" font-weight="700">Approval gate · a person clicks</text>
+        <text x="468" y="212" fill="#6B7280" font-size="11">Agent may not send, or change access</text>
+
+        <path d="M572 224V254" stroke="#7958E8" stroke-width="1.4"/>
+        <path d="M568 250L572 258L576 250Z" fill="#7958E8"/>
+
+        <rect x="452" y="260" width="244" height="46" rx="9" fill="#101B3D"/>
+        <text x="468" y="281" fill="#FFFFFF" font-size="12" font-weight="700">Approved write: update ticket</text>
+        <text x="468" y="297" fill="#9BB2E8" font-size="10.5">Access changes still follow the ITSM flow</text>
+
+        <text x="26" y="212" fill="#9AA8C6" font-size="10.5" font-weight="700" letter-spacing="1.2">LIMITS</text>
+        <rect x="24" y="224" width="160" height="82" rx="9" fill="#FFFFFF" stroke="#D5DDF0"/>
+        <text x="40" y="248" fill="#101B3D" font-size="12" font-weight="700">8 tool calls</text>
+        <text x="40" y="268" fill="#101B3D" font-size="12" font-weight="700">90 seconds</text>
+        <text x="40" y="290" fill="#6B7280" font-size="11">Then hand off with a full package</text>
+
+        <rect x="24" y="326" width="672" height="46" rx="9" fill="#FFFFFF" stroke="#D5DDF0"/>
+        <text x="42" y="346" fill="#101B3D" font-size="12" font-weight="700">Audit trail: every lookup, draft, approval, and rejection is written to the ticket.</text>
+        <text x="42" y="362" fill="#6B7280" font-size="11">Pilot scope: 7 request types · about 2,300 tickets a quarter · read-only launch</text>
+      </g>
+    )}
+
+    {variant === 'plant-ops' && (
+      <g>
+        <text x="26" y="62" fill="#9AA8C6" font-size="10.5" font-weight="700" letter-spacing="1.2">FOUR PLANTS · FOUR SYSTEMS</text>
+        {[
+          { x: 24, y: 78, t: 'Plant 1 · Production' },
+          { x: 24, y: 132, t: 'Plant 2 · Warehouse' },
+          { x: 24, y: 186, t: 'Plant 3 · Quality' },
+          { x: 24, y: 240, t: 'Plant 4 · Maintenance' },
+        ].map((b, i) => (
+          <g>
+            <rect x={b.x} y={b.y} width="158" height="42" rx="7" fill="#FFFFFF" stroke="#D5DDF0"/>
+            <rect x="34" y={b.y + 14} width="14" height="14" rx="3" fill="#3568F5" fill-opacity={0.2 + i * 0.12}/>
+            <text x="56" y={b.y + 26} fill="#101B3D" font-size="11.5" font-weight="600">{b.t}</text>
+          </g>
+        ))}
+        <path d="M182 99H206V261H182M182 153H206M182 207H206M182 261H206" stroke="#3568F5" stroke-width="1.4"/>
+        <path d="M206 180H230" stroke="#3568F5" stroke-width="1.8"/><circle cx="234" cy="180" r="3.5" fill="#3568F5"/>
+
+        <rect x="240" y="126" width="122" height="108" rx="9" fill="#101B3D"/>
+        <text x="256" y="154" fill="#FFFFFF" font-size="14" font-weight="700">Validate</text>
+        <text x="256" y="176" fill="#9BB2E8" font-size="11.5">missing keys</text>
+        <text x="256" y="194" fill="#9BB2E8" font-size="11.5">duplicates</text>
+        <text x="256" y="212" fill="#9BB2E8" font-size="11.5">late files flagged</text>
+        <path d="M302 234V270" stroke="#9FB0D2" stroke-width="1.3" stroke-dasharray="3 4"/>
+
+        <path d="M362 180H392" stroke="#3568F5" stroke-width="1.8"/><circle cx="396" cy="180" r="3.5" fill="#3568F5"/>
+        <rect x="402" y="120" width="136" height="120" rx="10" fill="#FFFFFF" stroke="#7958E8" stroke-width="1.6"/>
+        <text x="418" y="146" fill="#7A88A6" font-size="10" font-weight="700" letter-spacing="1">ONE DEFINITION</text>
+        <text x="418" y="170" fill="#101B3D" font-size="14" font-weight="700">On-time delivery</text>
+        <text x="418" y="192" fill="#6B7280" font-size="11.5">one formula, one owner,</text>
+        <text x="418" y="208" fill="#6B7280" font-size="11.5">signed off by ops + finance</text>
+        <rect x="418" y="220" width="104" height="8" rx="3" fill="#E8E3FC"/><rect x="418" y="220" width="76" height="8" rx="3" fill="#7958E8"/>
+
+        <path d="M538 160H562V112H580M562 160V212H580" stroke="#7958E8" stroke-width="1.5"/>
+        <circle cx="584" cy="112" r="3.5" fill="#3568F5"/><circle cx="584" cy="212" r="3.5" fill="#7958E8"/>
+
+        <rect x="590" y="74" width="106" height="96" rx="9" fill="#3568F5"/>
+        <text x="604" y="100" fill="#FFFFFF" font-size="13" font-weight="700">7:00 digest</text>
+        <text x="604" y="122" fill="#D9E5FF" font-size="10.5">“Plant 2 late</text>
+        <text x="604" y="138" fill="#D9E5FF" font-size="10.5">shipments ↑”</text>
+        <text x="604" y="158" fill="#D9E5FF" font-size="10">links to records</text>
+
+        <rect x="590" y="184" width="106" height="64" rx="9" fill="#FFFFFF" stroke="#D5DDF0"/>
+        <text x="604" y="208" fill="#101B3D" font-size="12.5" font-weight="700">Weekly pack</text>
+        <text x="604" y="226" fill="#6B7280" font-size="10.5">15 min target</text>
+        <text x="604" y="240" fill="#6B7280" font-size="10.5">was ~1.5 days</text>
+
+        <rect x="24" y="326" width="672" height="46" rx="9" fill="#FFFFFF" stroke="#D5DDF0"/>
+        <text x="42" y="346" fill="#101B3D" font-size="12" font-weight="700">One metric layer feeds the daily digest, the weekly pack, and every AI summary.</text>
+        <text x="42" y="362" fill="#6B7280" font-size="11">Illustrative targets: 4 plant definitions → 1 · 11 critical metrics in release one · lineage visible for every number</text>
+      </g>
+    )}
+
+    {variant === 'saas-support' && (
+      <g>
+        <text x="24" y="62" fill="#9AA8C6" font-size="10.5" font-weight="700" letter-spacing="1.2">EXISTING ORDER-DESK CONSOLE</text>
+        <rect x="24" y="72" width="398" height="240" rx="10" fill="#FFFFFF" stroke="#D5DDF0"/>
+        <rect x="24" y="72" width="398" height="28" rx="10" fill="#101B3D"/><rect x="24" y="88" width="398" height="12" fill="#101B3D"/>
+        <circle cx="42" cy="86" r="3" fill="#6E9BFF"/><circle cx="54" cy="86" r="3" fill="#B6A2FF"/><circle cx="66" cy="86" r="3" fill="#41527F"/>
+        <text x="90" y="90" fill="#C7D4F2" font-size="10">Order desk · ticket #48291</text>
+
+        <rect x="40" y="114" width="120" height="180" rx="6" fill="#F7F9FD"/>
+        <text x="52" y="134" fill="#7A88A6" font-size="9.5" font-weight="700" letter-spacing="1">TICKET</text>
+        <text x="52" y="156" fill="#101B3D" font-size="11.5" font-weight="700">Order status</text>
+        <text x="52" y="174" fill="#6B7280" font-size="10.5">Order #A-99213</text>
+        <text x="52" y="190" fill="#6B7280" font-size="10.5">Customer: R. Silva</text>
+        <rect x="52" y="206" width="94" height="22" rx="4" fill="#FFFFFF" stroke="#E5E9F2"/><text x="60" y="221" fill="#6B7280" font-size="10">Macro · delay</text>
+        <rect x="52" y="234" width="94" height="22" rx="4" fill="#FFFFFF" stroke="#E5E9F2"/><text x="60" y="249" fill="#6B7280" font-size="10">Macro · refund</text>
+
+        <rect x="172" y="114" width="234" height="180" rx="7" fill="#F0EDFE" stroke="#D9D0FB"/>
+        <text x="188" y="136" fill="#4D37A8" font-size="10.5" font-weight="700" letter-spacing="1">ASSISTANT · IN THE SAME CONSOLE</text>
+        <rect x="188" y="148" width="202" height="38" rx="6" fill="#FFFFFF"/>
+        <text x="200" y="165" fill="#101B3D" font-size="11.5" font-weight="700">Order lookup</text>
+        <text x="200" y="179" fill="#6B7280" font-size="10">shipped · in transit · ETA Tue</text>
+        <rect x="188" y="194" width="202" height="34" rx="6" fill="#FFFFFF"/>
+        <text x="200" y="209" fill="#101B3D" font-size="11.5" font-weight="700">Policy answer</text>
+        <text x="200" y="222" fill="#6B7280" font-size="10">refund window · cites §3.1</text>
+        <rect x="188" y="236" width="202" height="44" rx="6" fill="#FFFFFF"/>
+        <text x="200" y="252" fill="#101B3D" font-size="11.5" font-weight="700">Draft reply</text>
+        <text x="200" y="267" fill="#6B7280" font-size="10">“Your order left our depot…” · editable</text>
+
+        <path d="M422 192H446" stroke="#3568F5" stroke-width="1.8"/><circle cx="450" cy="192" r="3.5" fill="#3568F5"/>
+
+        <rect x="456" y="108" width="112" height="168" rx="10" fill="#3568F5"/>
+        <text x="470" y="134" fill="#FFFFFF" font-size="14" font-weight="700">Gateway</text>
+        <text x="470" y="156" fill="#D9E5FF" font-size="10.5">narrow contract</text>
+        <text x="470" y="174" fill="#D9E5FF" font-size="10.5">redaction</text>
+        <text x="470" y="192" fill="#D9E5FF" font-size="10.5">routing</text>
+        <text x="470" y="210" fill="#D9E5FF" font-size="10.5">cost log</text>
+        <rect x="470" y="230" width="84" height="28" rx="5" fill="#2454E0"/><text x="480" y="248" fill="#FFFFFF" font-size="10">3s timeout</text>
+
+        <path d="M568 160H590V132H604M590 160V214H604" stroke="#3568F5" stroke-width="1.5"/>
+        <rect x="608" y="112" width="88" height="42" rx="7" fill="#FFFFFF" stroke="#D5DDF0"/>
+        <text x="620" y="130" fill="#101B3D" font-size="11" font-weight="600">Provider A</text>
+        <text x="620" y="144" fill="#6B7280" font-size="9.5">policy · draft</text>
+        <rect x="608" y="192" width="88" height="42" rx="7" fill="#FFFFFF" stroke="#D5DDF0"/>
+        <text x="620" y="210" fill="#101B3D" font-size="11" font-weight="600">Provider B</text>
+        <text x="620" y="224" fill="#6B7280" font-size="9.5">fallback</text>
+
+        <rect x="456" y="286" width="240" height="36" rx="7" fill="#FFFFFF" stroke="#D5DDF0"/>
+        <text x="470" y="308" fill="#101B3D" font-size="10.5" font-weight="700">Slow or down → macro menu, not a spinner</text>
+
+        <rect x="24" y="328" width="398" height="44" rx="9" fill="#FFFFFF" stroke="#D5DDF0"/>
+        <text x="40" y="346" fill="#101B3D" font-size="11.5" font-weight="700">One queue first. A flag per feature; a reload returns to macros.</text>
+        <text x="40" y="361" fill="#6B7280" font-size="10.5">3 systems behind one contract · 2 providers behind one gateway</text>
+      </g>
+    )}
+
+    {variant === 'referral-intake' && (
+      <g>
+        <text x="26" y="62" fill="#9AA8C6" font-size="10.5" font-weight="700" letter-spacing="1.2">INTAKE · FAX / PDF / PORTAL</text>
+        <rect x="24" y="76" width="160" height="88" rx="10" fill="#FFFFFF" stroke="#D5DDF0"/>
+        <rect x="40" y="90" width="42" height="54" rx="5" fill="#F5F7FC" stroke="#D5DDF0"/>
+        <path d="M48 102H74M48 114H70M48 126H74" stroke="#B6C4E2" stroke-width="3" stroke-linecap="round"/>
+        <rect x="94" y="90" width="74" height="18" rx="4" fill="#EAF0FE"/><text x="102" y="103" fill="#2454E0" font-size="9.5">FAX 12 pages</text>
+        <rect x="94" y="114" width="74" height="18" rx="4" fill="#F0EDFE"/><text x="102" y="127" fill="#4D37A8" font-size="9.5">PDF · scanned</text>
+        <rect x="94" y="138" width="74" height="18" rx="4" fill="#F5F7FC"/><text x="102" y="151" fill="#6B7280" font-size="9.5">Portal upload</text>
+        <text x="26" y="186" fill="#6B7280" font-size="12">About 900 referrals a month</text>
+        <text x="26" y="204" fill="#9AA8C6" font-size="11">across six clinics</text>
+
+        <path d="M184 150H216" stroke="#3568F5" stroke-width="1.8"/><circle cx="220" cy="150" r="3.5" fill="#3568F5"/>
+
+        <text x="228" y="62" fill="#9AA8C6" font-size="10.5" font-weight="700" letter-spacing="1.2">ADMIN CHECKLIST · 12 FIELDS</text>
+        <rect x="224" y="76" width="206" height="164" rx="10" fill="#101B3D"/>
+        <text x="240" y="102" fill="#FFFFFF" font-size="14" font-weight="700">Completeness check</text>
+        {['Member ID', 'Referring provider', 'Service category', 'Coverage details'].map((t, i) => (
+          <g>
+            <rect x="240" y={116 + i * 28} width="174" height="22" rx="4" fill="#1C2C5C"/>
+            <path d={`M248 ${127 + i * 28}l3 3l5 -6`} stroke={i === 1 ? '#B6A2FF' : '#6E9BFF'} stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="264" y={131 + i * 28} fill="#D9E5FF" font-size="10.5">{t}</text>
+            <text x="396" y={131 + i * 28} fill={i === 1 ? '#F0B7B7' : '#8FB2FF'} font-size="9.5">{i === 1 ? 'missing' : 'ok'}</text>
+          </g>
+        ))}
+        <text x="240" y="234" fill="#9BB2E8" font-size="10">Page refs attached to every value</text>
+
+        <path d="M430 150H462" stroke="#3568F5" stroke-width="1.8"/><circle cx="466" cy="150" r="3.5" fill="#3568F5"/>
+
+        <text x="474" y="62" fill="#9AA8C6" font-size="10.5" font-weight="700" letter-spacing="1.2">STAFF REVIEW · STAFF SEND</text>
+        <rect x="474" y="76" width="222" height="106" rx="10" fill="#FFFFFF" stroke="#7958E8" stroke-width="1.4"/>
+        <text x="490" y="100" fill="#101B3D" font-size="13.5" font-weight="700">Review screen</text>
+        <text x="490" y="122" fill="#6B7280" font-size="11.5">Packet summary + source pages</text>
+        <rect x="490" y="134" width="190" height="30" rx="5" fill="#FBF1F1" stroke="#F0D0D0"/>
+        <text x="500" y="153" fill="#9A3B3B" font-size="11">Missing: referring provider · p.2</text>
+
+        <path d="M536 182V202" stroke="#7958E8" stroke-width="1.4" stroke-dasharray="3 4"/>
+        <rect x="474" y="206" width="222" height="56" rx="9" fill="#F0EDFE" stroke="#C9BCF7"/>
+        <text x="490" y="228" fill="#4D37A8" font-size="12.5" font-weight="700">Staff correct, then send follow-up</text>
+        <text x="490" y="248" fill="#6B7280" font-size="11">No patient, payer, or provider message leaves automatically</text>
+
+        <rect x="24" y="300" width="672" height="38" rx="8" fill="#101B3D"/>
+        <text x="42" y="324" fill="#FFFFFF" font-size="12" font-weight="700">Scope boundary: no diagnosis · no triage · no clinical summarization · staff sign-off on every packet</text>
+        <text x="24" y="364" fill="#6B7280" font-size="11.5">Illustrative targets: 12 administrative fields checked · 100% of packets reviewed by staff · no clinical fields in scope</text>
+      </g>
+    )}
+  </svg>
+</div>
+
+<style>
+  .case-figure { width: 100%; }
+  .case-figure svg { display: block; width: 100%; height: auto; }
+</style>

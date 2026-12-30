@@ -1,0 +1,178 @@
+---
+interface Props {
+  variant: 'workflow' | 'knowledge' | 'agent' | 'data' | 'integration';
+}
+const { variant } = Astro.props;
+---
+<div class="diagram-wrap">
+  <svg viewBox="0 0 720 360" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label={`${variant} architecture diagram`}>
+    <defs>
+      <linearGradient id="dg-line" x1="0" y1="0" x2="720" y2="0" gradientUnits="userSpaceOnUse">
+        <stop stop-color="#3568F5"/>
+        <stop offset="1" stop-color="#7958E8"/>
+      </linearGradient>
+      <pattern id="dg-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+        <path d="M24 0H0V24" stroke="#101B3D" stroke-opacity="0.04"/>
+      </pattern>
+      <marker id="dg-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M0 0L8 4L0 8Z" fill="#3568F5"/>
+      </marker>
+    </defs>
+    <rect width="720" height="360" rx="14" fill="#F5F7FC"/>
+    <rect width="720" height="360" rx="14" fill="url(#dg-grid)"/>
+    <rect x="0.5" y="0.5" width="719" height="359" rx="13.5" stroke="#E5E9F2"/>
+
+    {variant === 'workflow' && (
+      <g font-family="Inter, sans-serif">
+        <text x="32" y="36" fill="#6B7280" font-size="11" font-weight="700" letter-spacing="1.5">INTELLIGENT WORKFLOW ORCHESTRATION</text>
+        <rect x="32" y="64" width="140" height="66" rx="8" fill="#FFFFFF" stroke="#D5DDF0"/>
+        <text x="48" y="90" fill="#101B3D" font-size="13" font-weight="700">Intake</text>
+        <text x="48" y="110" fill="#6B7280" font-size="10">Email · Forms · Docs</text>
+        <path d="M172 97H214" stroke="url(#dg-line)" stroke-width="2" marker-end="url(#dg-arrow)"/>
+        <rect x="220" y="64" width="150" height="66" rx="8" fill="#101B3D"/>
+        <text x="236" y="90" fill="#FFFFFF" font-size="13" font-weight="700">AI Classification</text>
+        <text x="236" y="110" fill="#9BB2E8" font-size="10">&amp; Field Extraction</text>
+        <path d="M370 97H412" stroke="url(#dg-line)" stroke-width="2"/>
+        <rect x="418" y="64" width="128" height="66" rx="8" fill="#FFFFFF" stroke="#D5DDF0"/>
+        <text x="434" y="90" fill="#101B3D" font-size="13" font-weight="700">Validation</text>
+        <text x="434" y="110" fill="#6B7280" font-size="10">Rules · Confidence</text>
+        <path d="M546 97H588" stroke="url(#dg-line)" stroke-width="2"/>
+        <rect x="594" y="64" width="94" height="66" rx="8" fill="#3568F5"/>
+        <text x="608" y="90" fill="#FFFFFF" font-size="13" font-weight="700">System</text>
+        <text x="608" y="110" fill="#D9E5FF" font-size="10">Update</text>
+        <path d="M295 130V196" stroke="#7958E8" stroke-width="1.8" stroke-dasharray="4 4"/>
+        <rect x="220" y="196" width="150" height="66" rx="8" fill="#FFFFFF" stroke="#C9BCF7"/>
+        <text x="236" y="222" fill="#101B3D" font-size="13" font-weight="700">Human Review</text>
+        <text x="236" y="242" fill="#6B7280" font-size="10">Approvals · Exceptions</text>
+        <path d="M370 229H482V130" stroke="#7958E8" stroke-width="1.8" stroke-dasharray="4 4"/>
+        <rect x="482" y="196" width="206" height="66" rx="8" fill="#FFFFFF" stroke="#D5DDF0"/>
+        <text x="498" y="222" fill="#101B3D" font-size="13" font-weight="700">Audit Trail &amp; Monitoring</text>
+        <text x="498" y="242" fill="#6B7280" font-size="10">Status · Ownership · Retries</text>
+        <path d="M482 229H370" stroke="#E5E9F2"/>
+        <text x="32" y="316" fill="#6B7280" font-size="11">Human approval gates protect high-impact decisions while routine steps run automatically.</text>
+      </g>
+    )}
+
+    {variant === 'knowledge' && (
+      <g font-family="Inter, sans-serif">
+        <text x="32" y="36" fill="#6B7280" font-size="11" font-weight="700" letter-spacing="1.5">GROUNDED KNOWLEDGE RETRIEVAL</text>
+        <rect x="32" y="68" width="156" height="104" rx="8" fill="#FFFFFF" stroke="#D5DDF0"/>
+        <text x="48" y="94" fill="#101B3D" font-size="13" font-weight="700">Approved Sources</text>
+        <text x="48" y="116" fill="#6B7280" font-size="10">Policies · Manuals</text>
+        <text x="48" y="133" fill="#6B7280" font-size="10">Docs · Knowledge Base</text>
+        <rect x="48" y="146" width="124" height="14" rx="3" fill="#F5F7FC"/>
+        <rect x="48" y="146" width="82" height="14" rx="3" fill="#3568F5" fill-opacity="0.22"/>
+        <path d="M188 120H232" stroke="url(#dg-line)" stroke-width="2"/>
+        <rect x="238" y="68" width="150" height="104" rx="8" fill="#101B3D"/>
+        <text x="254" y="94" fill="#FFFFFF" font-size="13" font-weight="700">Index &amp; Retrieve</text>
+        <text x="254" y="116" fill="#9BB2E8" font-size="10">Permission-aware</text>
+        <text x="254" y="133" fill="#9BB2E8" font-size="10">passage selection</text>
+        <circle cx="313" cy="153" r="7" fill="#7958E8"/>
+        <path d="M388 120H432" stroke="url(#dg-line)" stroke-width="2"/>
+        <rect x="438" y="68" width="250" height="104" rx="8" fill="#FFFFFF" stroke="#D5DDF0"/>
+        <text x="454" y="94" fill="#101B3D" font-size="13" font-weight="700">Grounded Response</text>
+        <text x="454" y="116" fill="#6B7280" font-size="10">Summaries · Q&amp;A · Extraction</text>
+        <rect x="454" y="132" width="214" height="10" rx="3" fill="#E9EDF8"/>
+        <rect x="454" y="149" width="168" height="10" rx="3" fill="#E9EDF8"/>
+        <rect x="438" y="196" width="250" height="50" rx="8" fill="#F0EDFE" stroke="#D5CAFA"/>
+        <text x="454" y="218" fill="#4D37A8" font-size="12" font-weight="700">Source Citations + Editorial Review</text>
+        <text x="454" y="235" fill="#6B7280" font-size="10">Traceable answers before publication</text>
+        <path d="M563 172V196" stroke="#7958E8" stroke-width="1.8" stroke-dasharray="4 4"/>
+        <text x="32" y="316" fill="#6B7280" font-size="11">Retrieval supplies approved context so responses remain grounded and permissions are respected.</text>
+      </g>
+    )}
+
+    {variant === 'agent' && (
+      <g font-family="Inter, sans-serif">
+        <text x="32" y="36" fill="#6B7280" font-size="11" font-weight="700" letter-spacing="1.5">BOUNDED AGENT EXECUTION LOOP</text>
+        <rect x="32" y="74" width="132" height="62" rx="8" fill="#FFFFFF" stroke="#D5DDF0"/>
+        <text x="48" y="100" fill="#101B3D" font-size="13" font-weight="700">Task Goal</text>
+        <text x="48" y="120" fill="#6B7280" font-size="10">Scoped objective</text>
+        <path d="M164 105H206" stroke="url(#dg-line)" stroke-width="2"/>
+        <rect x="212" y="64" width="164" height="82" rx="10" fill="#101B3D"/>
+        <text x="230" y="92" fill="#FFFFFF" font-size="13" font-weight="700">Plan &amp; Reason</text>
+        <text x="230" y="112" fill="#9BB2E8" font-size="10">Decompose steps</text>
+        <text x="230" y="129" fill="#9BB2E8" font-size="10">Check constraints</text>
+        <path d="M376 105H418" stroke="url(#dg-line)" stroke-width="2"/>
+        <rect x="424" y="64" width="128" height="82" rx="8" fill="#3568F5"/>
+        <text x="440" y="92" fill="#FFFFFF" font-size="13" font-weight="700">Tool Calls</text>
+        <text x="440" y="112" fill="#D9E5FF" font-size="10">APIs · Data</text>
+        <text x="440" y="129" fill="#D9E5FF" font-size="10">Knowledge</text>
+        <path d="M552 105H594" stroke="url(#dg-line)" stroke-width="2"/>
+        <rect x="600" y="64" width="88" height="82" rx="8" fill="#FFFFFF" stroke="#D5DDF0"/>
+        <text x="614" y="92" fill="#101B3D" font-size="13" font-weight="700">Verify</text>
+        <text x="614" y="112" fill="#6B7280" font-size="10">Outcome</text>
+        <path d="M644 146V204H294V146" stroke="#7958E8" stroke-width="1.8" stroke-dasharray="5 5"/>
+        <rect x="212" y="204" width="164" height="62" rx="8" fill="#F0EDFE" stroke="#CFC2FA"/>
+        <text x="228" y="230" fill="#4D37A8" font-size="12" font-weight="700">Human Approval Gate</text>
+        <text x="228" y="249" fill="#6B7280" font-size="10">Write actions &amp; escalation</text>
+        <rect x="424" y="204" width="264" height="62" rx="8" fill="#FFFFFF" stroke="#D5DDF0"/>
+        <text x="440" y="230" fill="#101B3D" font-size="12" font-weight="700">Policy, Logging &amp; Rollback</text>
+        <text x="440" y="249" fill="#6B7280" font-size="10">Action scope · Audit · Failure handling</text>
+        <text x="32" y="316" fill="#6B7280" font-size="11">Agents execute bounded steps and pause at defined approval gates before high-impact actions.</text>
+      </g>
+    )}
+
+    {variant === 'data' && (
+      <g font-family="Inter, sans-serif">
+        <text x="32" y="36" fill="#6B7280" font-size="11" font-weight="700" letter-spacing="1.5">CONNECTED DATA INTELLIGENCE LAYER</text>
+        <rect x="32" y="66" width="128" height="48" rx="7" fill="#FFFFFF" stroke="#D5DDF0"/>
+        <text x="46" y="95" fill="#101B3D" font-size="12" font-weight="700">Applications</text>
+        <rect x="32" y="128" width="128" height="48" rx="7" fill="#FFFFFF" stroke="#D5DDF0"/>
+        <text x="46" y="157" fill="#101B3D" font-size="12" font-weight="700">Exports &amp; Files</text>
+        <rect x="32" y="190" width="128" height="48" rx="7" fill="#FFFFFF" stroke="#D5DDF0"/>
+        <text x="46" y="219" fill="#101B3D" font-size="12" font-weight="700">External Data</text>
+        <path d="M160 90H204V152H222M160 152H222M160 214H204V152" stroke="url(#dg-line)" stroke-width="2"/>
+        <rect x="228" y="82" width="164" height="140" rx="10" fill="#101B3D"/>
+        <text x="246" y="110" fill="#FFFFFF" font-size="13" font-weight="700">Integrate &amp; Prepare</text>
+        <text x="246" y="134" fill="#9BB2E8" font-size="10">Normalize fields</text>
+        <text x="246" y="153" fill="#9BB2E8" font-size="10">Resolve duplicates</text>
+        <text x="246" y="172" fill="#9BB2E8" font-size="10">Validate quality</text>
+        <text x="246" y="191" fill="#9BB2E8" font-size="10">Document definitions</text>
+        <path d="M392 152H434" stroke="url(#dg-line)" stroke-width="2"/>
+        <rect x="440" y="82" width="248" height="62" rx="8" fill="#FFFFFF" stroke="#D5DDF0"/>
+        <text x="456" y="108" fill="#101B3D" font-size="12" font-weight="700">Reporting &amp; Analytics</text>
+        <text x="456" y="127" fill="#6B7280" font-size="10">Consistent metrics · Exception views</text>
+        <rect x="440" y="160" width="248" height="62" rx="8" fill="#FFFFFF" stroke="#D5DDF0"/>
+        <text x="456" y="186" fill="#101B3D" font-size="12" font-weight="700">AI-Assisted Insights</text>
+        <text x="456" y="205" fill="#6B7280" font-size="10">Natural-language exploration</text>
+        <rect x="228" y="244" width="460" height="44" rx="8" fill="#F0EDFE" stroke="#D5CAFA"/>
+        <text x="246" y="271" fill="#4D37A8" font-size="12" font-weight="700">Data Quality, Lineage &amp; Access Governance</text>
+        <text x="32" y="320" fill="#6B7280" font-size="11">Shared definitions and validation keep reporting and AI outputs consistent and explainable.</text>
+      </g>
+    )}
+
+    {variant === 'integration' && (
+      <g font-family="Inter, sans-serif">
+        <text x="32" y="36" fill="#6B7280" font-size="11" font-weight="700" letter-spacing="1.5">ENTERPRISE INTEGRATION FABRIC</text>
+        <rect x="32" y="66" width="150" height="44" rx="7" fill="#FFFFFF" stroke="#D5DDF0"/>
+        <text x="48" y="93" fill="#101B3D" font-size="12" font-weight="700">CRM &amp; Help Desk</text>
+        <rect x="32" y="122" width="150" height="44" rx="7" fill="#FFFFFF" stroke="#D5DDF0"/>
+        <text x="48" y="149" fill="#101B3D" font-size="12" font-weight="700">ERP &amp; Finance</text>
+        <rect x="32" y="178" width="150" height="44" rx="7" fill="#FFFFFF" stroke="#D5DDF0"/>
+        <text x="48" y="205" fill="#101B3D" font-size="12" font-weight="700">Document Stores</text>
+        <path d="M182 88H226V144M182 144H226M182 200H226V144" stroke="url(#dg-line)" stroke-width="2"/>
+        <rect x="232" y="66" width="222" height="156" rx="10" fill="#101B3D"/>
+        <text x="250" y="94" fill="#FFFFFF" font-size="13" font-weight="700">Integration &amp; API Layer</text>
+        <text x="250" y="118" fill="#9BB2E8" font-size="10">Data contracts · Connectors</text>
+        <text x="250" y="137" fill="#9BB2E8" font-size="10">Identity &amp; access propagation</text>
+        <text x="250" y="156" fill="#9BB2E8" font-size="10">Retries · Rate limits · Logs</text>
+        <rect x="250" y="176" width="186" height="28" rx="6" fill="#243A78"/>
+        <text x="266" y="194" fill="#D9E5FF" font-size="10" font-weight="600">Scoped Credentials &amp; Secrets</text>
+        <path d="M454 144H496" stroke="url(#dg-line)" stroke-width="2"/>
+        <rect x="502" y="66" width="186" height="70" rx="8" fill="#3568F5"/>
+        <text x="518" y="94" fill="#FFFFFF" font-size="12" font-weight="700">AI Capabilities</text>
+        <text x="518" y="114" fill="#D9E5FF" font-size="10">Provider-agnostic access</text>
+        <rect x="502" y="152" width="186" height="70" rx="8" fill="#FFFFFF" stroke="#D5DDF0"/>
+        <text x="518" y="180" fill="#101B3D" font-size="12" font-weight="700">Business Workflows</text>
+        <text x="518" y="200" fill="#6B7280" font-size="10">Embedded in daily tools</text>
+        <text x="32" y="316" fill="#6B7280" font-size="11">Reusable interfaces let AI connect to existing systems without duplicating data or access models.</text>
+      </g>
+    )}
+  </svg>
+</div>
+
+<style>
+  .diagram-wrap { width: 100%; }
+  .diagram-wrap svg { width: 100%; height: auto; display: block; }
+</style>

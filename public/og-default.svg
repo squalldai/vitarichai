@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#101B3D"/><stop offset="0.6" stop-color="#182B62"/><stop offset="1" stop-color="#2B286E"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="980" cy="300" r="220" stroke="#8FB2FF" stroke-opacity="0.2" stroke-dasharray="4 10"/>
+  <circle cx="980" cy="300" r="140" stroke="#B6A2FF" stroke-opacity="0.3"/>
+  <path d="M980 190L1075 245V355L980 410L885 355V245Z" stroke="#8FB2FF" stroke-width="2" fill="#3568F5" fill-opacity="0.12"/>
+  <path d="M980 190V300L1075 245M980 300L885 245M980 300V410" stroke="#B6A2FF" stroke-width="2"/>
+  <circle cx="980" cy="300" r="10" fill="#FFFFFF"/>
+  <rect x="80" y="225" width="44" height="44" rx="9" fill="#3568F5"/>
+  <path d="M92 237V257M92 247L103 237M92 247L103 257" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M103 237L114 247L103 257" stroke="#DCD3FF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="140" y="258" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="38" font-weight="800" letter-spacing="-1">VITARICHAI</text>
+  <text x="80" y="340" fill="#E4ECFF" font-family="Arial, sans-serif" font-size="42" font-weight="700">Make Intelligence Work for Your Business.</text>
+  <text x="80" y="395" fill="#9EB2DF" font-family="Arial, sans-serif" font-size="22">Intelligent Technology. Practical Innovation. Business Transformation.</text>
+</svg>

@@ -1,0 +1,85 @@
+---
+import Button from './Button.astro';
+import Container from './Container.astro';
+
+interface Props {
+  eyebrow?: string;
+  title?: string;
+  text?: string;
+  primaryLabel?: string;
+  primaryHref?: string;
+  secondaryLabel?: string;
+  secondaryHref?: string;
+}
+const {
+  eyebrow = 'Start a Conversation',
+  title = 'Ready to Explore What AI Can Do for Your Business?',
+  text = 'Start a conversation about your business objectives, technology challenges, and opportunities for intelligent transformation.',
+  primaryLabel = 'Contact Our Team',
+  primaryHref = '/contact',
+  secondaryLabel,
+  secondaryHref,
+} = Astro.props;
+---
+<section class="cta-section">
+  <Container>
+    <div class="cta-panel" data-reveal>
+      <div class="cta-grid" aria-hidden="true"></div>
+      <div class="cta-glow" aria-hidden="true"></div>
+      <div class="cta-content">
+        <span class="eyebrow eyebrow--light">{eyebrow}</span>
+        <h2>{title}</h2>
+        <p>{text}</p>
+        <div class="cta-actions">
+          <Button href={primaryHref} variant="light" size="lg" class="btn-full-mobile">{primaryLabel}</Button>
+          {secondaryLabel && secondaryHref && (
+            <Button href={secondaryHref} variant="secondary" size="lg" class="btn-full-mobile cta-ghost">{secondaryLabel}</Button>
+          )}
+        </div>
+        <p class="cta-next"><strong>What happens next</strong> A short note from you → a working session with the people who do the work → a written summary of what we would try first.</p>
+      </div>
+      <svg class="cta-art" viewBox="0 0 300 260" fill="none" aria-hidden="true">
+        <circle cx="180" cy="130" r="96" stroke="#8FB2FF" stroke-opacity="0.22" stroke-dasharray="3 7"/>
+        <circle cx="180" cy="130" r="64" stroke="#B6A2FF" stroke-opacity="0.3"/>
+        <path d="M180 76L226 103V157L180 184L134 157V103Z" stroke="#8FB2FF" stroke-width="1.5" fill="#FFFFFF" fill-opacity="0.04"/>
+        <path d="M180 76V130L226 103M180 130L134 103M180 130V184" stroke="#B6A2FF" stroke-width="1.5"/>
+        <circle cx="180" cy="130" r="8" fill="#FFFFFF"/>
+        <circle cx="86" cy="72" r="4" fill="#8FB2FF"/>
+        <circle cx="268" cy="90" r="4" fill="#B6A2FF"/>
+        <circle cx="254" cy="206" r="4" fill="#8FB2FF"/>
+      </svg>
+    </div>
+  </Container>
+</section>
+
+<style>
+  .cta-section { padding-block: clamp(48px, 6vw, 96px); }
+  .cta-panel {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(125deg, #101B3D 0%, #182B62 58%, #26256B 100%);
+    border-radius: 16px;
+    padding: clamp(36px, 5vw, 72px);
+    color: #FFFFFF;
+  }
+  .cta-grid {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+    background-size: 34px 34px;
+  }
+  .cta-glow {
+    position: absolute; right: -60px; top: -80px; width: 420px; height: 380px;
+    background: radial-gradient(circle, rgba(121,88,232,0.4) 0%, rgba(53,104,245,0) 70%);
+  }
+  .cta-content { position: relative; z-index: 2; max-width: 680px; }
+  h2 { color: #FFFFFF; font-size: clamp(28px, 3.3vw, 42px); margin: 14px 0 0; }
+  p { color: #C2D0EE; font-size: 16.5px; margin: 18px 0 0; max-width: 610px; line-height: 1.7; }
+  .cta-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
+  .cta-next { margin: 22px 0 0; font-size: 12.5px; line-height: 1.65; color: #9FB2DE; max-width: 58ch; }
+  .cta-next strong { display: inline-block; margin-right: 8px; font-size: 10.5px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #8FB2FF; }
+  .cta-ghost { background: rgba(255,255,255,0.08); color: #FFFFFF; border-color: rgba(255,255,255,0.28); }
+  .cta-ghost:hover { background: rgba(255,255,255,0.16); color: #FFFFFF; border-color: rgba(255,255,255,0.5); }
+  .cta-art { position: absolute; right: 4%; top: 50%; transform: translateY(-50%); width: 300px; opacity: 0.85; z-index: 1; }
+  @media (max-width: 900px) { .cta-art { display: none; } }
+  @media (max-width: 480px) { .cta-actions .btn { width: 100%; } }
+</style>

@@ -1,0 +1,104 @@
+---
+import ArticleArt from './illustrations/ArticleArt.astro';
+
+interface Props {
+  article: {
+    slug: string;
+    title: string;
+    subtitle: string;
+    category: string;
+    pubDate: Date;
+    readingTime: string;
+    description?: string;
+  };
+  variant?: 'default' | 'featured' | 'compact';
+}
+const { article, variant = 'default' } = Astro.props;
+const dateStr = article.pubDate.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' });
+const iso = article.pubDate.toISOString().slice(0, 10);
+---
+<article class:list={['article-card', `article-card--${variant}`]}>
+  <a href={`/insights/${article.slug}`} class="article-link">
+    <div class="article-art">
+      <ArticleArt slug={article.slug} />
+    </div>
+    <div class="article-body">
+      <div class="article-meta">
+        <span class="article-cat">{article.category}</span>
+        <span class="article-dot" aria-hidden="true">·</span>
+        <time datetime={iso}>{dateStr}</time>
+        <span class="article-dot" aria-hidden="true">·</span>
+        <span>{article.readingTime}</span>
+      </div>
+      <h3>{article.title}</h3>
+      <p class="article-desc">{article.description || article.subtitle}</p>
+      <span class="article-more">Read article <span aria-hidden="true">→</span></span>
+    </div>
+  </a>
+</article>
+
+<style>
+  .article-card { min-width: 0; }
+  .article-link { display: flex; flex-direction: column; height: 100%; text-decoration: none; }
+  .article-art { border-radius: 11px; overflow: hidden; border: 1px solid var(--color-line); background: #F5F7FC; }
+  .article-art :global(svg) { transition: transform 0.5s var(--ease-out); }
+  .article-link:hover .article-art :global(svg) { transform: scale(1.025); }
+  .article-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin-top: 16px; font-size: 11.5px; color: var(--color-muted); font-weight: 500; }
+  .article-cat { color: var(--color-blue); font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; font-size: 10.5px; }
+  .article-dot { color: #C4CCE0; }
+  h3 { font-size: clamp(18px, 1.65vw, 22px); line-height: 1.28; margin: 9px 0 0; transition: color 0.2s ease; }
+  .article-desc { margin: 10px 0 0; font-size: 14px; color: var(--color-muted); line-height: 1.65; }
+  .article-more { display: inline-flex; align-items: center; gap: 5px; margin-top: auto; padding-top: 16px; font-size: 13px; font-weight: 700; color: var(--color-blue); }
+  .article-more span { display: inline-block; transition: transform 0.2s ease; }
+  .article-link:hover h3 { color: var(--color-blue); }
+  .article-link:hover .article-more span { transform: translateX(4px); }
+
+  /* Compact — used beside a featured story */
+  .article-card--compact .article-link { flex-direction: row; gap: 18px; align-items: flex-start; height: auto; padding: 18px 0; border-top: 1px solid var(--color-line); }
+  .article-card--compact:first-child .article-link { border-top: 0; padding-top: 0; }
+  .article-card--compact .article-art { width: 132px; flex-shrink: 0; border-radius: 8px; }
+  .article-card--compact .article-meta { margin-top: 0; gap: 5px; font-size: 10.5px; }
+  .article-card--compact h3 { font-size: 16.5px; margin-top: 6px; }
+  .article-card--compact .article-desc { display: none; }
+  .article-card--compact .article-more { padding-top: 10px; font-size: 12px; }
+
+  /* Featured — dark editorial panel */
+  .article-card--featured .article-link {
+    display: grid;
+    grid-template-columns: 1.04fr 0.96fr;
+    background: #101B3D;
+    border-radius: 14px;
+    overflow: hidden;
+    min-height: 330px;
+  }
+  .article-card--featured .article-body {
+    padding: clamp(26px, 3.4vw, 44px);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .article-card--featured .article-art {
+    border: 0;
+    border-radius: 0;
+    display: flex;
+    align-items: center;
+    background: #0C1530;
+    padding: clamp(16px, 2vw, 26px);
+  }
+  .article-card--featured .article-art :global(svg) { border-radius: 10px; }
+  .article-card--featured .article-meta { margin-top: 0; color: #9EB2DF; font-size: 12px; }
+  .article-card--featured .article-cat { color: #9BBBFF; }
+  .article-card--featured h3 { color: #FFFFFF; font-size: clamp(22px, 2.15vw, 30px); line-height: 1.22; margin-top: 14px; }
+  .article-card--featured .article-desc { color: #B7C5E6; font-size: 14.5px; line-height: 1.7; }
+  .article-card--featured .article-more { color: #9BBBFF; font-size: 13.5px; }
+  .article-card--featured .article-link:hover h3 { color: #C7DAFF; }
+
+  @media (max-width: 880px) {
+    .article-card--featured .article-link { grid-template-columns: 1fr; min-height: 0; }
+    .article-card--featured .article-art { order: -1; padding: 0; }
+  }
+  @media (max-width: 520px) {
+    .article-card--compact .article-art { width: 96px; }
+    .article-card--compact h3 { font-size: 15.5px; }
+  }
+</style>

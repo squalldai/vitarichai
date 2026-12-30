@@ -1,0 +1,31 @@
+---
+import { getCollection, render } from 'astro:content';
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+
+export async function getStaticPaths() {
+  const entries = (await getCollection('insights')).filter((a) => !a.data.draft);
+  const sorted = entries.sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
+  return sorted.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry, related: sorted.filter((e) => e.id !== entry.id).slice(0, 3) },
+  }));
+}
+
+const { entry, related } = Astro.props;
+const { Content, headings } = await render(entry);
+const relatedArticles = related.map((r) => ({ slug: r.id, ...r.data }));
+const h2s = headings.filter((h) => h.depth === 2);
+---
+<ArticleLayout
+  slug={entry.id}
+  title={entry.data.title}
+  subtitle={entry.data.subtitle}
+  description={entry.data.description}
+  category={entry.data.category}
+  pubDate={entry.data.pubDate}
+  readingTime={entry.data.readingTime}
+  related={relatedArticles}
+>
+  {h2s.map((h) => <a slot="toc" href={`#${h.slug}`}>{h.text}</a>)}
+  <Content />
+</ArticleLayout>

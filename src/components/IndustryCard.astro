@@ -1,0 +1,50 @@
+---
+import type { Industry } from '../data/industries';
+import IndustryVisual from './illustrations/IndustryVisual.astro';
+
+interface Props { industry: Industry; index?: number; }
+const { industry, index } = Astro.props;
+---
+<a href={`/industries#${industry.id}`} class="industry-card" data-reveal>
+  <div class="ic-visual">
+    <IndustryVisual variant={industry.visual} />
+  </div>
+  <div class="ic-body">
+    <div class="ic-top">
+      {index !== undefined && <span class="ic-num">{String(index + 1).padStart(2, '0')}</span>}
+      <span class="ic-kicker">Entry point · {industry.entryPoint}</span>
+    </div>
+    <h3>{industry.title}</h3>
+    <p>{industry.summary}</p>
+    <span class="ic-link">Applications and boundaries <span aria-hidden="true">→</span></span>
+  </div>
+</a>
+
+<style>
+  .industry-card {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    padding-top: 18px;
+    border-top: 1px solid var(--color-line);
+    min-width: 0;
+  }
+  .ic-visual {
+    border: 1px solid var(--color-line);
+    border-radius: 11px;
+    overflow: hidden;
+    background: #F5F7FC;
+  }
+  .ic-visual :global(svg) { transition: transform 0.5s var(--ease-out); }
+  .industry-card:hover .ic-visual :global(svg) { transform: scale(1.025); }
+  .ic-body { padding-top: 18px; display: flex; flex-direction: column; flex: 1; }
+  .ic-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; }
+  .ic-num { font-family: var(--font-display); font-size: 11px; font-weight: 800; letter-spacing: 0.1em; color: var(--color-blue); }
+  .ic-kicker { font-size: 10.5px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: #8B97B0; line-height: 1.5; }
+  h3 { font-size: clamp(19px, 1.85vw, 23px); line-height: 1.22; margin: 10px 0 8px; transition: color 0.2s ease; }
+  .industry-card:hover h3 { color: var(--color-blue); }
+  p { margin: 0; font-size: 14px; color: var(--color-muted); line-height: 1.68; max-width: 52ch; }
+  .ic-link { margin-top: auto; padding-top: 16px; font-size: 13px; font-weight: 700; color: var(--color-blue); }
+  .ic-link span { display: inline-block; transition: transform 0.2s ease; }
+  .industry-card:hover .ic-link span { transform: translateX(4px); }
+</style>

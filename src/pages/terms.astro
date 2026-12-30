@@ -1,0 +1,112 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Container from '../components/Container.astro';
+import PageHero from '../components/PageHero.astro';
+import { SITE } from '../data/navigation';
+
+const sections = [
+  {
+    id: 'usage',
+    title: '1. Website Usage',
+    paragraphs: [
+      'By accessing vitarichai.com, you agree to use this website for lawful purposes and in a way that does not interfere with its operation or the ability of others to use it. You should not attempt to gain unauthorized access to any part of the site, its infrastructure, or connected systems.',
+      'The website is provided for general business information about VITARICHAI and its proposed solution and service offerings. Nothing on this site constitutes an offer, contract, or binding commitment to provide specific services.',
+    ],
+  },
+  {
+    id: 'ip',
+    title: '2. Intellectual Property',
+    paragraphs: [
+      'The text, layout, original illustrations, diagrams, brand marks, and design elements on this website are presented as the intellectual property of VITARICHAI or its respective licensors, unless otherwise indicated. You may view and reference pages for internal business evaluation, but may not reproduce, redistribute, or republish site content without prior written permission.',
+      'Third-party names, product names, or technology references that may appear in informational content belong to their respective owners and do not imply affiliation or endorsement.',
+    ],
+  },
+  {
+    id: 'informational',
+    title: '3. Informational Content',
+    paragraphs: [
+      'Content on this website, including solution descriptions, industry notes, and Insights articles, is provided for general informational purposes. It describes potential approaches and capabilities rather than guaranteed outcomes. Actual project scope, technical feasibility, timelines, and delivery commitments are established only after business consultation and written agreement.',
+      'We aim to keep information accurate and current, but do not warrant that all content is complete, error-free, or applicable to every organization. You should evaluate suitability for your own context before acting on general information.',
+    ],
+  },
+  {
+    id: 'third-party',
+    title: '4. Third-Party Links',
+    paragraphs: [
+      'This website may reference third-party websites or services in the future. Such links are provided for convenience and do not indicate endorsement or control over the linked content. We are not responsible for the practices, availability, or content of third-party sites.',
+    ],
+  },
+  {
+    id: 'liability',
+    title: '5. Limitation of Liability',
+    paragraphs: [
+      'To the extent permitted by applicable law, VITARICHAI is not liable for indirect, incidental, special, consequential, or punitive damages arising from use of this website or reliance on its informational content. Nothing in these terms limits liability where limitation is not permitted by applicable law.',
+      'These terms do not create a service-level agreement, professional advisory relationship, or warranty of any kind regarding website availability or results.',
+    ],
+  },
+  {
+    id: 'changes',
+    title: '6. Changes to These Terms',
+    paragraphs: [
+      'These terms may be updated as the website or business practices evolve. The effective date shown above indicates the current draft version. Continued use of the website after changes are published constitutes acceptance of the updated terms.',
+    ],
+  },
+  {
+    id: 'contact',
+    title: '7. Contact Information',
+    paragraphs: [
+      `Questions about these terms may be directed through the <a href="/contact">Contact page</a>. Company address on file: ${SITE.address.street}, ${SITE.address.city}, ${SITE.address.country}. The telephone number shown on the Contact page is a fictional demonstration number and is not an operational business line.`,
+    ],
+  },
+];
+---
+<BaseLayout
+  title="Terms of Use"
+  description="Draft terms of use for vitarichai.com covering website usage, intellectual property, informational content, third-party links, and limitation of liability."
+  canonical="/terms"
+>
+  <PageHero
+    eyebrow="Legal · Draft Document"
+    title="Terms of Use"
+    lead="Terms governing use of the VITARICHAI website. This is a draft document, not legal advice."
+    breadcrumb={[{ label: 'Terms of Use', href: '/terms' }]}
+  />
+  <section class="section-space-sm">
+    <Container>
+      <div class="legal-grid">
+        <aside class="legal-toc" aria-label="On this page">
+          <span class="legal-toc-label">Contents</span>
+          <ol>{sections.map((s) => <li><a href={`#${s.id}`}>{s.title}</a></li>)}</ol>
+          <p class="effective">Effective date: Draft — pending review before publication</p>
+        </aside>
+        <div class="legal-body">
+          <div class="draft-banner">Draft website document. Review with qualified legal counsel and verify all operational details before publishing.</div>
+          {sections.map((s) => (
+            <article id={s.id} class="legal-section">
+              <h2>{s.title}</h2>
+              {s.paragraphs.map((p) => <p set:html={p} />)}
+            </article>
+          ))}
+        </div>
+      </div>
+    </Container>
+  </section>
+</BaseLayout>
+
+<style>
+  .legal-grid { display: grid; grid-template-columns: 260px 1fr; gap: clamp(32px, 5vw, 72px); align-items: start; }
+  .legal-toc { position: sticky; top: calc(var(--header-height) + 24px); }
+  .legal-toc-label { display: block; font-size: 11px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-muted); margin-bottom: 12px; }
+  .legal-toc ol { list-style: none; margin: 0; padding: 0; }
+  .legal-toc li { border-top: 1px solid var(--color-line); }
+  .legal-toc a { display: block; padding: 9px 0; font-size: 13px; color: var(--color-ink); text-decoration: none; }
+  .legal-toc a:hover { color: var(--color-blue); }
+  .effective { margin-top: 20px; font-size: 12px; color: var(--color-muted); line-height: 1.6; }
+  .draft-banner { padding: 16px 18px; background: #FFF8E8; border: 1px solid #F0D69B; border-radius: 8px; font-size: 13.5px; color: #7A5813; line-height: 1.6; margin-bottom: 34px; }
+  .legal-section { padding-bottom: 28px; margin-bottom: 28px; border-bottom: 1px solid var(--color-line); scroll-margin-top: 110px; }
+  .legal-body h2 { font-size: 22px; margin: 0 0 12px; }
+  .legal-body p { font-size: 15px; line-height: 1.85; color: var(--color-muted); margin: 0 0 14px; }
+  .legal-body p:last-child { margin-bottom: 0; }
+  .legal-body a { color: var(--color-blue); font-weight: 600; }
+  @media (max-width: 860px) { .legal-grid { grid-template-columns: 1fr; } .legal-toc { position: static; } }
+</style>

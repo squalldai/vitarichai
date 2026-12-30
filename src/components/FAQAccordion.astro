@@ -1,0 +1,57 @@
+---
+interface Props {
+  items: { question: string; answer: string }[];
+  title?: string;
+}
+const { items, title = 'Frequently Asked Questions' } = Astro.props;
+---
+<section class="faq-section">
+  <div class="faq-head" data-reveal>
+    <span class="eyebrow">Questions &amp; Answers</span>
+    <h2>{title}</h2>
+  </div>
+  <div class="faq-list" data-reveal>
+    {items.map((item, i) => (
+      <div class="faq-item" data-faq>
+        <button type="button" class="faq-trigger" aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`faq-panel-${i}`}>
+          <span>{item.question}</span>
+          <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 4v12M4 10h12" stroke-linecap="round"/></svg>
+        </button>
+        <div class="faq-panel" id={`faq-panel-${i}`} hidden={i !== 0}>
+          <p>{item.answer}</p>
+        </div>
+      </div>
+    ))}
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll('[data-faq]').forEach((item) => {
+    const trigger = item.querySelector<HTMLButtonElement>('.faq-trigger');
+    const panel = item.querySelector<HTMLElement>('.faq-panel');
+    trigger?.addEventListener('click', () => {
+      const expanded = trigger.getAttribute('aria-expanded') === 'true';
+      trigger.setAttribute('aria-expanded', String(!expanded));
+      if (panel) panel.hidden = expanded;
+      item.classList.toggle('is-open', !expanded);
+    });
+  });
+</script>
+
+<style>
+  .faq-section { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: clamp(32px, 5vw, 72px); align-items: start; }
+  .faq-head h2 { font-size: clamp(28px, 3vw, 38px); margin: 14px 0 0; }
+  .faq-list { border-top: 1px solid var(--color-line); }
+  .faq-item { border-bottom: 1px solid var(--color-line); }
+  .faq-trigger {
+    width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 20px;
+    padding: 20px 0; background: none; border: 0; text-align: left; cursor: pointer;
+    font-family: var(--font-display); font-size: 16.5px; font-weight: 700; color: var(--color-navy);
+  }
+  .faq-trigger:hover { color: var(--color-blue); }
+  .faq-trigger svg { flex-shrink: 0; color: var(--color-blue); transition: transform 0.2s ease; }
+  .faq-item.is-open .faq-trigger svg { transform: rotate(45deg); }
+  .faq-panel p { margin: 0 0 22px; color: var(--color-muted); font-size: 15px; line-height: 1.75; max-width: 62ch; }
+  .faq-panel[hidden] { display: none; }
+  @media (max-width: 860px) { .faq-section { grid-template-columns: 1fr; } }
+</style>

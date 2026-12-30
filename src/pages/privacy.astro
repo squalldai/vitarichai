@@ -1,0 +1,119 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Container from '../components/Container.astro';
+import PageHero from '../components/PageHero.astro';
+import { SITE } from '../data/navigation';
+
+const sections = [
+  {
+    id: 'overview',
+    title: '1. Overview',
+    paragraphs: [
+      'This draft Privacy Policy explains how VITARICHAI ("VITARICHAI", "we", "us") intends to handle information submitted through the contact form on vitarichai.com. It is a website draft document, not legal advice, and should be reviewed by qualified counsel before publication.',
+      'We do not make claims of compliance with specific laws or regulations in this document. Where applicable requirements exist in a jurisdiction where we operate or serve customers, they should be assessed and addressed before this site goes live.',
+    ],
+  },
+  {
+    id: 'information',
+    title: '2. Information Collected Through Contact Forms',
+    paragraphs: [
+      'When you submit the business inquiry form, the fields collected are: full name, business email address, company name, industry, area of interest, and your message. The form also records your consent selection. A hidden anti-spam field is used to reduce automated submissions and is not intended to collect personal information.',
+      'At the time this site is built as a static website, no inquiry information is transmitted or stored until a secure external form provider or API endpoint is configured. Once configured, submitted inquiry data will be handled according to the provider’s terms and the configuration described in the site README.',
+    ],
+  },
+  {
+    id: 'use',
+    title: '3. How Inquiry Information Is Used',
+    paragraphs: [
+      'Inquiry information is intended to be used to review and respond to your business question, understand the context of your request, and follow up about services or solutions you expressed interest in. We do not intend to sell inquiry information or use it for unrelated marketing without a separate, clear basis.',
+      'If you include confidential or regulated information in a message, please consider whether it should be shared through a more appropriate secure channel after an initial discussion.',
+    ],
+  },
+  {
+    id: 'retention',
+    title: '4. Data Retention Considerations',
+    paragraphs: [
+      'Inquiry records should be retained only as long as needed to respond to the request, maintain a reasonable business record of the conversation, and meet applicable legal or operational obligations. Specific retention periods should be defined once the form integration and mail or CRM storage are configured.',
+      'The contact form integration should avoid storing unnecessary personal information in browser storage or client-side logs.',
+    ],
+  },
+  {
+    id: 'providers',
+    title: '5. Third-Party Service Providers',
+    paragraphs: [
+      'This website loads typography resources from Google Fonts and may use a third-party form provider or API endpoint once configured. Such providers process data according to their own privacy terms. Before publishing, list the specific providers, their purposes, and any relevant data-handling details here.',
+      'No third-party analytics, advertising, or social media tracking scripts are included in the current site build.',
+    ],
+  },
+  {
+    id: 'rights',
+    title: '6. User Privacy Rights and Contact Procedures',
+    paragraphs: [
+      'Depending on your location, you may have rights to access, correct, delete, or restrict the processing of personal information you have submitted, and to withdraw consent where consent is the basis for processing. To make such a request, use the contact details published on the Contact page once operational contact channels are verified.',
+      'Because this is a draft document, the exact procedures, response timeframes, and verification steps should be finalized before the site is published.',
+    ],
+  },
+  {
+    id: 'updates',
+    title: '7. Updates to This Policy',
+    paragraphs: [
+      'This policy may be updated to reflect changes in the website, form integration, or business practices. The current version is identified by the effective date shown above. Material changes should be reflected clearly on this page.',
+    ],
+  },
+];
+---
+<BaseLayout
+  title="Privacy Policy"
+  description="Draft privacy policy for VITARICHAI describing contact form information, intended use, retention considerations, service providers, and privacy rights."
+  canonical="/privacy"
+>
+  <PageHero
+    eyebrow="Legal · Draft Document"
+    title="Privacy Policy"
+    lead="How inquiry information submitted through this website is intended to be handled. This is a draft document, not legal advice."
+    breadcrumb={[{ label: 'Privacy Policy', href: '/privacy' }]}
+  />
+  <section class="section-space-sm">
+    <Container>
+      <div class="legal-grid">
+        <aside class="legal-toc" aria-label="On this page">
+          <span class="legal-toc-label">Contents</span>
+          <ol>{sections.map((s) => <li><a href={`#${s.id}`}>{s.title}</a></li>)}</ol>
+          <p class="effective">Effective date: Draft — pending review before publication</p>
+        </aside>
+        <div class="legal-body">
+          <div class="draft-banner">Draft website document. Review with qualified legal counsel and verify all operational details before publishing.</div>
+          {sections.map((s) => (
+            <article id={s.id} class="legal-section">
+              <h2>{s.title}</h2>
+              {s.paragraphs.map((p) => <p>{p}</p>)}
+            </article>
+          ))}
+          <div class="legal-contact">
+            <h2>Contact</h2>
+            <p>Questions about this draft policy can be directed through the <a href="/contact">Contact page</a>. Company address on file: {SITE.address.street}, {SITE.address.city}, {SITE.address.country}.</p>
+          </div>
+        </div>
+      </div>
+    </Container>
+  </section>
+</BaseLayout>
+
+<style>
+  .legal-grid { display: grid; grid-template-columns: 260px 1fr; gap: clamp(32px, 5vw, 72px); align-items: start; }
+  .legal-toc { position: sticky; top: calc(var(--header-height) + 24px); }
+  .legal-toc-label { display: block; font-size: 11px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-muted); margin-bottom: 12px; }
+  .legal-toc ol { list-style: none; margin: 0; padding: 0; }
+  .legal-toc li { border-top: 1px solid var(--color-line); }
+  .legal-toc a { display: block; padding: 9px 0; font-size: 13px; color: var(--color-ink); text-decoration: none; }
+  .legal-toc a:hover { color: var(--color-blue); }
+  .effective { margin-top: 20px; font-size: 12px; color: var(--color-muted); line-height: 1.6; }
+  .draft-banner { padding: 16px 18px; background: #FFF8E8; border: 1px solid #F0D69B; border-radius: 8px; font-size: 13.5px; color: #7A5813; line-height: 1.6; margin-bottom: 34px; }
+  .legal-section { padding-bottom: 28px; margin-bottom: 28px; border-bottom: 1px solid var(--color-line); scroll-margin-top: 110px; }
+  .legal-body h2 { font-size: 22px; margin: 0 0 12px; }
+  .legal-body p { font-size: 15px; line-height: 1.85; color: var(--color-muted); margin: 0 0 14px; }
+  .legal-body p:last-child { margin-bottom: 0; }
+  .legal-body a { color: var(--color-blue); font-weight: 600; }
+  .legal-contact h2 { font-size: 22px; }
+  @media (max-width: 860px) { .legal-grid { grid-template-columns: 1fr; } .legal-toc { position: static; } }
+</style>
