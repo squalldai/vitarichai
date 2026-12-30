@@ -136,3 +136,19 @@ ROUTES=/cases/invoice-intake-shared-services ONLY_VIEWPORT=mobile-390 SKIP_SHOT=
 ```
 
 `preview.mjs` environment variables: `ROUTES` (comma-separated), `ONLY_VIEWPORT` (`desktop-1440`, `tablet-1024`, `tablet-768`, `mobile-390`, `mobile-375`), `FULL_PAGE`, `SKIP_SHOT`, `SHOT_DIR`, `PREVIEW_URL`. On Windows Git Bash prefix with `MSYS_NO_PATHCONV=1` so route arguments are not converted to filesystem paths.
+
+## Deployment
+
+| Item | Value |
+| --- | --- |
+| GitHub repository | `squalldai/vitarichai`, production branch `main` |
+| Hosting | Cloudflare Pages project `vitarichai`, Git integration (GitHub App) |
+| Build command | `npm run build` |
+| Output directory | `dist` |
+| Node version | `NODE_VERSION=22` (Pages environment variable) |
+| Default URL | `https://vitarichai.pages.dev` |
+| Custom domains | `https://vitarichai.com`, `https://www.vitarichai.com` (CNAME → `vitarichai.pages.dev`, proxied) |
+
+Workflow: change files, commit and push to `main` on GitHub. Cloudflare Pages picks up the push automatically, runs `npm run build`, and publishes `dist` to production. No manual upload step is needed; pull requests get preview deployments.
+
+DNS note: the zone `vitarichai.com` is on Cloudflare nameservers (`anna`/`julian.ns.cloudflare.com`). Web traffic uses two proxied CNAME records; mail records (Zoho MX, SPF, DKIM, DMARC, MTA-STS) are left untouched.
