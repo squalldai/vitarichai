@@ -1,0 +1,127 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Container from '../components/Container.astro';
+
+const links = [
+  { href: '/solutions', label: 'AI solutions', note: 'Five capability areas, from document automation to enterprise integration.' },
+  { href: '/cases', label: 'Case studies', note: 'Six illustrative scenarios with context, design choices and guardrails.' },
+  { href: '/insights', label: 'Insights', note: 'Practical writing on automation, agents, data readiness and adoption.' },
+  { href: '/contact', label: 'Contact', note: 'Tell us what process is slowing the team down.' },
+];
+---
+
+<BaseLayout
+  title="Page not found"
+  description="The page you requested does not exist. Browse VITARICHAI solutions, case studies, insights or contact the team."
+  noIndex
+>
+  <section class="nf">
+    <Container>
+      <div class="nf-inner">
+        <p class="nf-code">Error 404</p>
+        <h1>This page is not on the map.</h1>
+        <p class="nf-lead">
+          The address may be mistyped, or the page may have moved. Start again from one of the
+          sections below, or send us a note and we will point you to the right place.
+        </p>
+        <ul class="nf-links">
+          {links.map((l) => (
+            <li>
+              <a href={l.href}>
+                <span class="nf-label">{l.label}</span>
+                <span class="nf-arrow" aria-hidden="true">→</span>
+              </a>
+              <p>{l.note}</p>
+            </li>
+          ))}
+        </ul>
+        <a href="/" class="nf-home">Back to the homepage</a>
+      </div>
+    </Container>
+  </section>
+</BaseLayout>
+
+<style>
+  .nf {
+    background:
+      radial-gradient(900px 420px at 85% -10%, rgba(121, 88, 232, 0.28), transparent 60%),
+      linear-gradient(135deg, #101B3D 0%, #1A2956 100%);
+    color: #FFFFFF;
+    padding-block: clamp(64px, 9vw, 120px) clamp(72px, 10vw, 132px);
+    min-height: 60vh;
+  }
+  .nf-inner { max-width: 860px; }
+  .nf-code {
+    margin: 0 0 14px;
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #A9C0FF;
+  }
+  h1 {
+    color: #FFFFFF;
+    font-size: clamp(34px, 4.6vw, 58px);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    margin: 0;
+    max-width: 16ch;
+  }
+  .nf-lead {
+    color: #C2D0EE;
+    font-size: clamp(16px, 1.3vw, 19px);
+    line-height: 1.7;
+    margin: 22px 0 0;
+    max-width: 60ch;
+  }
+  .nf-links {
+    list-style: none;
+    margin: 44px 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 44px;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+  }
+  .nf-links li {
+    padding: 20px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  }
+  .nf-links a {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 10px;
+    color: #FFFFFF;
+    text-decoration: none;
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 700;
+  }
+  .nf-links a:hover .nf-label { text-decoration: underline; text-underline-offset: 4px; }
+  .nf-arrow { color: #8FB2FF; font-size: 16px; }
+  .nf-links p {
+    margin: 8px 0 0;
+    color: #A9B8D8;
+    font-size: 14px;
+    line-height: 1.65;
+    max-width: 46ch;
+  }
+  .nf-home {
+    display: inline-flex;
+    align-items: center;
+    margin-top: 36px;
+    padding: 13px 22px;
+    border-radius: 10px;
+    background: #FFFFFF;
+    color: #101B3D;
+    font-weight: 600;
+    font-size: 14.5px;
+    text-decoration: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .nf-home:hover { transform: translateY(-1px); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22); }
+  @media (max-width: 720px) {
+    .nf-links { grid-template-columns: 1fr; }
+  }
+</style>

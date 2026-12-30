@@ -54,6 +54,25 @@ for (const route of allRoutes) {
   }
 }
 
+if (!fs.existsSync(path.join(DIST, '404.html'))) problems.push('MISSING 404 PAGE: dist/404.html');
+
+// Cloudflare Pages canonicalizes directory pages with a trailing slash; internal links and
+// canonical tags must already use that form to avoid an extra redirect on every navigation.
+for (const route of allRoutes) {
+  const file = htmlPath(route);
+  if (!fs.existsSync(file)) continue;
+  const html = fs.readFileSync(file, 'utf8');
+  const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1] || '';
+  if (route !== '/' && !canonical.endsWith('/')) problems.push(`CANONICAL WITHOUT TRAILING SLASH: ${route} -> ${canonical}`);
+  for (const m of html.matchAll(/href="(\/[^"#?]*)"/g)) {
+    const target = m[1];
+    if (target === '/' || target.startsWith('/_astro/')) continue;
+    const last = target.split('/').pop() || '';
+    if (last.includes('.')) continue;
+    if (!target.endsWith('/')) problems.push(`LINK WITHOUT TRAILING SLASH on ${route}: ${target}`);
+  }
+}
+
 // Article word counts from source markdown
 for (const slug of articleSlugs) {
   const file = path.join('src/content/insights', `${slug}.md`);
